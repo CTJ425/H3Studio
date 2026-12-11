@@ -37,8 +37,13 @@ const MODES: { id: ModeId, label: string, hint: string }[] = [
 const promptWriter = ref('')
 const custom = ref(localStorage.getItem(CUSTOM) ?? '')
 const current = ref<ModeId>('prompt')
-const frameKey = ref(0)
-const frameSrc = ref('/chat/')
+/** The chat UI reads its settings once, when it starts, so a mode change loads a fresh copy: it loads hidden behind
+ *  the one on screen, and replaces it only once its message box is there, so the switch shows no blank page. */
+const frames = ref<{ id: number, src: string }[]>([{ id: 0, src: '/chat/' }])
+const active = ref(0)
+const switching = ref(false)
+const elements = new Map<number, HTMLIFrameElement>()
+let nextId = 1
 const editing = ref(false)
 const draft = ref('')
 
@@ -111,14 +116,41 @@ async function pick(id: ModeId) {
   localStorage.setItem(OVERRIDES, JSON.stringify([...set]))
   current.value = id
   // A new conversation, in a freshly loaded UI so it reads the setting again.
-  frameSrc.value = '/chat/#/'
-  frameKey.value++
+  frames.value = [...frames.value.filter(f => f.id === active.value), { id: nextId++, src: '/chat/#/' }]
+  switching.value = true
+}
+
+function setElement(id: number, el: unknown) {
+  if (el)
+    elements.set(id, el as HTMLIFrameElement)
+  else
+    elements.delete(id)
+}
+/** The chat UI on screen. */
+const shown = () => elements.get(active.value)
+
+async function loaded(id: number) {
+  const el = elements.get(id)
+  if (!el)
+    return
+  if (id === active.value) {
+    attach(el)
+    return
+  }
+  // Wait (up to 10 s) for the new copy to draw its message box, then swap it in.
+  for (let i = 0; i < 100 && !el.contentDocument?.querySelector('[contenteditable=true], textarea'); i++)
+    await new Promise(r => setTimeout(r, 100))
+  if (!frames.value.some(f => f.id === id))
+    return
+  attach(el)
+  active.value = id
+  frames.value = frames.value.filter(f => f.id === id)
+  switching.value = false
 }
 
 // ---- 送到分鏡 ----
 // The chat UI is same-origin, so this page can reach into it: a 送到分鏡 button goes next to each finished code
 // block's copy button, and the bar's button sends the selected text (or, with nothing selected, the newest code block).
-const frame = ref<HTMLIFrameElement | null>(null)
 const sending = ref<string | null>(null)
 let observer: MutationObserver | null = null
 const ARROW = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 10 5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>'
@@ -144,9 +176,9 @@ function decorate(doc: Document) {
     actions.appendChild(btn)
   }
 }
-function attach() {
+function attach(el: HTMLIFrameElement) {
   observer?.disconnect()
-  const doc = frame.value?.contentDocument
+  const doc = el.contentDocument
   if (!doc?.body)
     return
   if (!doc.getElementById('h3-send-style')) {
@@ -171,13 +203,13 @@ function attach() {
 onBeforeUnmount(() => observer?.disconnect())
 
 function sendSelection() {
-  const win = frame.value?.contentWindow
+  const win = shown()?.contentWindow
   const picked = win?.getSelection()?.toString().trim()
   if (picked) {
     sending.value = picked
     return
   }
-  const blocks = [...(frame.value?.contentDocument?.querySelectorAll('.code-block-wrapper:not(.streaming-code-block)') ?? [])]
+  const blocks = [...(shown()?.contentDocument?.querySelectorAll('.code-block-wrapper:not(.streaming-code-block)') ?? [])]
   const last = blocks.at(-1)
   if (last && codeText(last)) {
     sending.value = codeText(last)
@@ -216,6 +248,7 @@ function saveCustom() {
           {{ m.label }}
         </button>
       </div>
+      <span v-if="switching" class="animate-pulse" data-testid="chat-switching">切換中…</span>
       <Button v-if="current === 'custom'" variant="ghost" size="xs" data-testid="chat-custom-edit" @click="editCustom">
         <Pencil /> 編輯自訂提示
       </Button>
@@ -228,7 +261,13 @@ function saveCustom() {
         <ExternalLink class="size-3.5" /> 新分頁開啟
       </a>
     </div>
-    <iframe ref="frame" :key="frameKey" :src="frameSrc" @load="attach" title="llama.cpp 聊天" class="w-full flex-1 border-0 bg-background" data-testid="chat-frame" allow="clipboard-write" />
+    <div class="relative flex-1">
+      <iframe
+        v-for="f in frames" :key="f.id" :ref="el => setElement(f.id, el)" :src="f.src" title="llama.cpp 聊天" allow="clipboard-write"
+        class="absolute inset-0 size-full border-0 bg-background" :class="f.id === active ? 'z-10' : 'pointer-events-none opacity-0'"
+        :data-testid="f.id === active ? 'chat-frame' : 'chat-frame-loading'" :aria-hidden="f.id !== active" @load="loaded(f.id)"
+      />
+    </div>
 
     <Dialog :open="sending !== null" @update:open="o => !o && (sending = null)">
       <DialogContent class="sm:max-w-xl">
