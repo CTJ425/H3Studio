@@ -8,6 +8,7 @@ import { sendToStoryboard, TARGETS } from '@/board-send'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } from '@/components/ui/dialog'
 import { Textarea } from '@/components/ui/textarea'
+import { followTheme, themeMode } from '@/theme'
 
 // llama.cpp's own chat UI, served by nginx at /chat/ (same origin, the API key is added on the server).
 // It copies its "system message" setting into each new conversation, and keeps that setting in localStorage
@@ -47,8 +48,6 @@ let nextId = 1
 const editing = ref(false)
 const draft = ref('')
 
-if (!localStorage.getItem('mode-watcher-mode'))
-  localStorage.setItem('mode-watcher-mode', 'dark')
 
 const textOf = (id: ModeId) => ({ prompt: promptWriter.value, vision: VISION, plain: '', custom: custom.value })[id]
 function readConfig(): Record<string, unknown> {
@@ -101,7 +100,7 @@ async function pick(id: ModeId) {
   cfg.systemMessage = text
   // Writing the setting before the chat UI's first visit would skip its server defaults: carry the two that matter.
   if (fresh)
-    Object.assign(cfg, { showMessageStats: true, theme: 'dark' })
+    Object.assign(cfg, { showMessageStats: true, theme: themeMode.value === 'auto' ? 'system' : themeMode.value })
   localStorage.setItem(CONFIG, JSON.stringify(cfg))
   let overrides: string[] = []
   try {
@@ -153,6 +152,7 @@ async function loaded(id: number) {
 // block's copy button, and the bar's button sends the selected text (or, with nothing selected, the newest code block).
 const sending = ref<string | null>(null)
 let observer: MutationObserver | null = null
+let themeWatcher: MutationObserver | null = null
 const ARROW = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 10 5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>'
 
 function codeText(wrapper: Element): string {
@@ -179,12 +179,14 @@ function decorate(doc: Document) {
 function attach(el: HTMLIFrameElement) {
   observer?.disconnect()
   const doc = el.contentDocument
+  themeWatcher?.disconnect()
+  themeWatcher = followTheme(doc)
   if (!doc?.body)
     return
   if (!doc.getElementById('h3-send-style')) {
     const style = doc.createElement('style')
     style.id = 'h3-send-style'
-    style.textContent = '.h3-send{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:6px;font-size:12px;color:inherit;opacity:.75;background:transparent;border:0;cursor:pointer}.h3-send:hover{opacity:1;background:rgba(255,255,255,.08)}'
+    style.textContent = '.h3-send{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:6px;font-size:12px;color:inherit;opacity:.75;background:transparent;border:0;cursor:pointer}.h3-send:hover{opacity:1;background:color-mix(in srgb,currentColor 10%,transparent)}'
     doc.head.appendChild(style)
   }
   let queued = false
@@ -200,7 +202,10 @@ function attach(el: HTMLIFrameElement) {
   observer.observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] })
   decorate(doc)
 }
-onBeforeUnmount(() => observer?.disconnect())
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  themeWatcher?.disconnect()
+})
 
 function sendSelection() {
   const win = shown()?.contentWindow
@@ -237,9 +242,9 @@ function saveCustom() {
 
 <template>
   <div class="flex h-[calc(100dvh-3.6rem)] flex-col">
-    <div class="flex flex-wrap items-center gap-2 border-b border-white/5 px-4 py-1.5 text-xs text-muted-foreground">
+    <div class="flex flex-wrap items-center gap-2 border-b border-foreground/5 px-4 py-1.5 text-xs text-muted-foreground">
       <span>模式</span>
-      <div class="flex flex-wrap rounded-lg bg-white/5 p-0.5" data-testid="chat-modes">
+      <div class="flex flex-wrap rounded-lg bg-foreground/5 p-0.5" data-testid="chat-modes">
         <button
           v-for="m in MODES" :key="m.id" :title="m.hint" :data-value="m.id" :data-active="current === m.id"
           class="rounded-md px-2.5 py-1 transition-colors" :class="current === m.id ? 'bg-primary text-primary-foreground' : 'hover:text-foreground'"
@@ -273,7 +278,7 @@ function saveCustom() {
       <DialogContent class="sm:max-w-xl">
         <DialogTitle>送到分鏡</DialogTitle>
         <DialogDescription>要填進「分鏡製作」的哪裡？</DialogDescription>
-        <p class="max-h-40 overflow-auto rounded-md bg-background/60 p-2 font-mono text-xs whitespace-pre-wrap ring-1 ring-white/10" data-testid="chat-send-preview">
+        <p class="max-h-40 overflow-auto rounded-md bg-background/60 p-2 font-mono text-xs whitespace-pre-wrap ring-1 ring-foreground/10" data-testid="chat-send-preview">
           {{ sending }}
         </p>
         <div class="grid gap-2 sm:grid-cols-2">

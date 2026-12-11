@@ -68,7 +68,7 @@ async function copyPrompt() {
 </script>
 
 <template>
-  <div class="rounded-xl border border-white/5 bg-card/60 p-3" data-testid="gen-job" :data-state="j.State">
+  <div class="rounded-xl border border-foreground/5 bg-card/60 p-3" data-testid="gen-job" :data-state="j.State">
     <div class="flex flex-wrap items-start gap-2">
       <Badge :variant="STATE[j.State]?.[1] as any" data-testid="gen-state">
         <Loader2 v-if="j.State === 'running'" class="animate-spin" />{{ STATE[j.State]?.[0] ?? j.State }}
@@ -92,12 +92,12 @@ async function copyPrompt() {
     </p>
 
     <div v-if="j.Outputs.length" class="mt-3 grid gap-2" :class="j.Kind === 'image' ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-1'">
-      <div v-for="(url, i) in j.Outputs" :key="url" class="group relative overflow-hidden rounded-lg border border-white/10 bg-black/30" data-testid="gen-output">
+      <div v-for="(url, i) in j.Outputs" :key="url" class="group relative overflow-hidden rounded-lg border border-foreground/10 bg-black/30" data-testid="gen-output">
         <video v-if="j.Kind === 'video'" :key="url" :src="url" controls playsinline preload="metadata" class="max-h-[60vh] w-full" data-testid="gen-video" />
         <button v-else class="block w-full" @click="zoom = url">
           <img :src="url" loading="lazy" alt="" class="aspect-auto w-full object-cover">
         </button>
-        <div class="flex flex-wrap gap-1 border-t border-white/5 bg-background/70 p-1">
+        <div class="flex flex-wrap gap-1 border-t border-foreground/5 bg-background/70 p-1">
           <Button as="a" :href="url" :download="`h3_${j.ID}_${i + 1}${j.Kind === 'video' ? '.mp4' : '.png'}`" variant="ghost" size="xs" title="下載">
             <Download />
           </Button>

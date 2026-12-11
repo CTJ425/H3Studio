@@ -4,6 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>H3 Studio</title>
+    <meta name="description" content="分鏡、生圖、生影片：MiniMax-H3 本機影片工作室">
+    <!-- Theme before the first paint (h3studio.theme: light | dark | auto), so there is no flash of the wrong one. -->
+    <script>
+      (function () {
+        try {
+          var m = localStorage.getItem('h3studio.theme') || 'dark'
+          var d = m === 'dark' || (m === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.toggle('dark', d)
+        } catch (e) {}
+      })()
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#f8f7fc" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f0d17" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="H3 Studio">
+    <meta property="og:description" content="分鏡、生圖、生影片：MiniMax-H3 本機影片工作室">
+    <meta property="og:image" content="/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
   </head>
   <body>
     <div id="app"></div>

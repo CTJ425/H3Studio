@@ -42,7 +42,7 @@ async function rewrite() {
 </script>
 
 <template>
-  <div class="rounded-lg border border-white/5 bg-background/40 p-3" data-testid="shot">
+  <div class="rounded-lg border border-foreground/5 bg-background/40 p-3" data-testid="shot">
     <div class="flex flex-wrap items-center gap-2">
       <span class="w-14 shrink-0 text-sm font-medium text-muted-foreground">第 {{ index + 1 }} 鏡</span>
       <Input v-model="shot.scene_zh" placeholder="這一鏡的中文摘要" class="min-w-48 flex-1" />

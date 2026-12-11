@@ -9,6 +9,7 @@ import MonitorDock from '@/components/MonitorDock.vue'
 import { Toaster } from '@/components/ui/sonner'
 import VideoStep from '@/components/VideoStep.vue'
 import { restoreGen } from '@/gen'
+import { resolvedTheme } from '@/theme'
 import { view } from '@/nav'
 import ChatPage from '@/pages/ChatPage.vue'
 import GenImagePage from '@/pages/GenImagePage.vue'
@@ -48,7 +49,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[radial-gradient(ellipse_at_top,oklch(0.3_0.08_290/0.35),transparent_60%)]">
+  <div class="min-h-screen bg-[radial-gradient(ellipse_at_top,oklch(0.9_0.07_290/0.55),transparent_60%)] dark:bg-[radial-gradient(ellipse_at_top,oklch(0.3_0.08_290/0.35),transparent_60%)]">
     <AppHeader />
     <GenImagePage v-if="view === 'image'" />
     <GenVideoPage v-if="view === 'video'" />
@@ -64,6 +65,6 @@ onMounted(async () => {
       </p>
     </main>
     <MonitorDock v-show="view !== 'monitor'" />
-    <Toaster position="top-center" rich-colors />
+    <Toaster position="top-center" rich-colors :theme="resolvedTheme" />
   </div>
 </template>

@@ -71,7 +71,7 @@ const n = (v: number | undefined, d = 0) => v === undefined || v === null ? '—
       <span class="text-sm text-muted-foreground" data-testid="mon-headline">{{ headline }}</span>
       <div class="flex-1" />
       <span v-if="error" class="text-xs text-destructive">讀取失敗：{{ error }}</span>
-      <span class="flex items-center gap-1.5 text-xs" :class="frozen ? 'text-muted-foreground' : 'text-emerald-400'">
+      <span class="flex items-center gap-1.5 text-xs" :class="frozen ? 'text-muted-foreground' : 'text-emerald-600 dark:text-emerald-400'">
         <span class="size-2 rounded-full" :class="frozen ? 'bg-muted-foreground' : 'animate-pulse bg-emerald-400'" />{{ frozen ? '已暫停' : '即時' }}
       </span>
       <Button variant="outline" size="sm" data-testid="mon-freeze" @click="frozen = !frozen">
@@ -84,13 +84,13 @@ const n = (v: number | undefined, d = 0) => v === undefined || v === null ? '—
     </p>
     <template v-else>
       <!-- LLM state -->
-      <section class="space-y-2 rounded-xl border border-white/5 bg-card/60 p-3" data-testid="mon-llm">
+      <section class="space-y-2 rounded-xl border border-foreground/5 bg-card/60 p-3" data-testid="mon-llm">
         <div class="flex flex-wrap items-center gap-2 text-sm">
           <span class="font-medium">Gemma（llama.cpp）</span>
           <span class="truncate font-mono text-xs text-muted-foreground">{{ llm?.model ?? '' }}</span>
           <div class="flex-1" />
           <span v-for="s in LLM_STATES" :key="s.id" class="rounded-md px-2 py-0.5 text-xs" :class="llm?.state === s.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'" :data-active="llm?.state === s.id">{{ s.label }}</span>
-          <span v-if="llm?.state === 'offline'" class="rounded-md bg-destructive/20 px-2 py-0.5 text-xs text-red-300">連不到</span>
+          <span v-if="llm?.state === 'offline'" class="rounded-md bg-destructive/20 px-2 py-0.5 text-xs text-red-600 dark:text-red-300">連不到</span>
         </div>
         <div v-if="llmPercent !== null" class="space-y-1">
           <div class="flex justify-between text-xs text-muted-foreground">
@@ -117,7 +117,7 @@ const n = (v: number | undefined, d = 0) => v === undefined || v === null ? '—
         <StatTile title="Gemma 速度" :value="`${n(llm?.tokens_per_second, 1)} tok/s`" :sub="llm?.state === 'generating' ? '現在' : '產生時才有數字'" testid="tile-speed">
           <Sparkline :values="series('TokensPerSecond')" :times="times" :max="30" unit="tok/s" :digits="1" />
         </StatTile>
-        <StatTile title="GPU 負載" :value="`${n(gpu?.load)} %`" :sub="gpu ? `${gpu.name} · ${gpu.freq_mhz} / ${gpu.freq_max_mhz} MHz` : '找不到 GPU'" testid="tile-gpu">
+        <StatTile title="GPU 負載" :value="`${n(gpu?.load)} %`" :sub="!gpu ? '找不到 GPU' : running && (gpu.load ?? 0) < 5 ? '有工作，但 GPU 待命：載入模型中' : `${gpu.name} · ${gpu.freq_mhz} / ${gpu.freq_max_mhz} MHz`" testid="tile-gpu">
           <Sparkline :values="series('Gpu')" :times="times" :max="100" unit="%" />
         </StatTile>
         <StatTile title="VRAM" :value="gpu ? `${n(gpu.vram_used_gb, 1)} / ${n(gpu.vram_total_gb, 1)} GB` : '—'" sub="ComfyUI 佔用" testid="tile-vram">
@@ -142,7 +142,7 @@ const n = (v: number | undefined, d = 0) => v === undefined || v === null ? '—
 
       <div class="grid gap-3 md:grid-cols-2">
         <!-- GPU queue and recent jobs -->
-        <section class="rounded-xl border border-white/5 bg-card/60 p-3" data-testid="mon-jobs">
+        <section class="rounded-xl border border-foreground/5 bg-card/60 p-3" data-testid="mon-jobs">
           <h3 class="mb-2 text-sm font-medium">
             GPU 工作
           </h3>
@@ -151,13 +151,13 @@ const n = (v: number | undefined, d = 0) => v === undefined || v === null ? '—
               <tr><th class="py-1 font-normal">類型</th><th class="font-normal">內容</th><th class="font-normal">狀態</th><th class="text-right font-normal">進度／時間</th></tr>
             </thead>
             <tbody>
-              <tr v-for="q in waiting" :key="`q${q.id}`" class="border-t border-white/5">
-                <td class="py-1">{{ KIND[q.kind] ?? q.kind }}</td><td class="max-w-48 truncate">{{ q.title }}</td><td class="text-amber-300">排隊</td><td class="text-right font-mono">{{ since(q.queued) }}</td>
+              <tr v-for="q in waiting" :key="`q${q.id}`" class="border-t border-foreground/5">
+                <td class="py-1">{{ KIND[q.kind] ?? q.kind }}</td><td class="max-w-48 truncate">{{ q.title }}</td><td class="text-amber-600 dark:text-amber-300">排隊</td><td class="text-right font-mono">{{ since(q.queued) }}</td>
               </tr>
-              <tr v-for="r in stats.recent" :key="r.id" class="border-t border-white/5">
+              <tr v-for="r in stats.recent" :key="r.id" class="border-t border-foreground/5">
                 <td class="py-1">{{ KIND[r.kind] ?? r.kind }}</td>
                 <td class="max-w-48 truncate" :title="r.title">{{ r.title }}</td>
-                <td :class="r.state === 'running' ? 'text-emerald-400' : r.state === 'failed' || r.state === 'interrupted' ? 'text-red-300' : 'text-muted-foreground'">{{ STATE[r.state] ?? r.state }}</td>
+                <td :class="r.state === 'running' ? 'text-emerald-600 dark:text-emerald-400' : r.state === 'failed' || r.state === 'interrupted' ? 'text-red-600 dark:text-red-300' : 'text-muted-foreground'">{{ STATE[r.state] ?? r.state }}</td>
                 <td class="text-right font-mono">{{ r.progress }}{{ r.seconds ? ` · ${fmt(Number(r.seconds))}` : '' }}</td>
               </tr>
               <tr v-if="!stats.recent.length && !waiting.length">
@@ -167,7 +167,7 @@ const n = (v: number | undefined, d = 0) => v === undefined || v === null ? '—
           </table>
         </section>
         <!-- LLM requests -->
-        <section class="rounded-xl border border-white/5 bg-card/60 p-3" data-testid="mon-requests">
+        <section class="rounded-xl border border-foreground/5 bg-card/60 p-3" data-testid="mon-requests">
           <h3 class="mb-2 text-sm font-medium">
             Gemma 最近的請求
           </h3>
@@ -176,7 +176,7 @@ const n = (v: number | undefined, d = 0) => v === undefined || v === null ? '—
               <tr><th class="py-1 font-normal">時間</th><th class="text-right font-normal">提示</th><th class="text-right font-normal">輸出</th><th class="text-right font-normal">tok/s</th><th class="text-right font-normal">耗時</th></tr>
             </thead>
             <tbody class="font-mono">
-              <tr v-for="(r, i) in stats.llm_requests" :key="i" class="border-t border-white/5">
+              <tr v-for="(r, i) in stats.llm_requests" :key="i" class="border-t border-foreground/5">
                 <td class="py-1">{{ clock(r.Time) }}</td><td class="text-right">{{ r.PromptTokens }}</td><td class="text-right">{{ r.OutputTokens }}</td><td class="text-right">{{ r.TokensPerSecond || '—' }}</td><td class="text-right">{{ r.Seconds }} s</td>
               </tr>
               <tr v-if="!stats.llm_requests.length">

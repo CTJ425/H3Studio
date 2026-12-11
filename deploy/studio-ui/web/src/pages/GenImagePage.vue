@@ -28,7 +28,7 @@ function onKey(e: KeyboardEvent) {
 
 <template>
   <div class="mx-auto flex max-w-5xl flex-col gap-5 px-4 py-6">
-    <section class="space-y-4 rounded-xl border border-white/5 bg-card/60 p-4">
+    <section class="space-y-4 rounded-xl border border-foreground/5 bg-card/60 p-4">
       <h2 class="flex items-center gap-2 text-lg font-semibold">
         <ImageIcon class="size-5 text-primary" /> 生圖（T2I）
       </h2>
@@ -68,7 +68,7 @@ function onKey(e: KeyboardEvent) {
               <Input id="img-cfg" :model-value="gen.image.cfgscale" type="number" step="0.1" class="w-24" @update:model-value="v => gen.image.cfgscale = num(v, IMAGE_DEFAULTS.cfgscale, 0, 20)" />
             </div>
           </div>
-          <dl class="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-1 rounded-lg border border-white/5 bg-background/40 p-3 text-xs" data-testid="img-combo">
+          <dl class="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-1 rounded-lg border border-foreground/5 bg-background/40 p-3 text-xs" data-testid="img-combo">
             <dt class="text-muted-foreground">模型</dt><dd class="font-mono break-all">{{ IMAGE_DEFAULTS.model }}</dd>
             <dt class="text-muted-foreground">Qwen 編碼器</dt><dd class="font-mono break-all">{{ QWEN_NAMES[QWEN_SAKURA] }}<br>{{ QWEN_SAKURA }}</dd>
             <dt class="text-muted-foreground">取樣</dt><dd class="font-mono">{{ gen.image.steps }} 步、CFG {{ gen.image.cfgscale }}、{{ IMAGE_DEFAULTS.sampler }}／{{ IMAGE_DEFAULTS.scheduler }}</dd>

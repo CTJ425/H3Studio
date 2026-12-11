@@ -47,7 +47,7 @@ onUnmounted(() => clearInterval(timer))
     <div class="flex flex-col gap-2" data-testid="jobs">
       <button
         v-for="job in jobs" :key="job.id" type="button"
-        class="flex items-center gap-3 rounded-lg border border-white/5 bg-background/40 px-3 py-2.5 text-left transition-colors hover:border-primary/60"
+        class="flex items-center gap-3 rounded-lg border border-foreground/5 bg-background/40 px-3 py-2.5 text-left transition-colors hover:border-primary/60"
         @click="studio.dialogJob = job.id"
       >
         <Badge :variant="badgeVariant(job.state)" class="shrink-0">

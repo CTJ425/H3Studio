@@ -42,6 +42,6 @@ function move(e: MouseEvent) {
       <rect v-for="(b, i) in bars" :key="i" :x="b.x" :y="H - b.h" :width="b.w" :height="b.h" rx="1"
             :class="hover === i ? 'fill-foreground' : 'fill-primary/80'" />
     </svg>
-    <span v-if="readout" class="pointer-events-none absolute -top-6 right-0 rounded bg-popover px-1.5 py-0.5 font-mono text-[11px] text-popover-foreground ring-1 ring-white/10">{{ readout }}</span>
+    <span v-if="readout" class="pointer-events-none absolute -top-6 right-0 rounded bg-popover px-1.5 py-0.5 font-mono text-[11px] text-popover-foreground ring-1 ring-foreground/10">{{ readout }}</span>
   </div>
 </template>

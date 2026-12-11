@@ -26,7 +26,7 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <dl class="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-1 rounded-lg border border-white/5 bg-background/40 p-3 text-xs" data-testid="preset-combo">
+  <dl class="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-1 rounded-lg border border-foreground/5 bg-background/40 p-3 text-xs" data-testid="preset-combo">
     <dt class="col-span-2 mb-1 text-sm font-medium">
       「{{ preset?.label }}」的組合：{{ preset?.title }}
     </dt>

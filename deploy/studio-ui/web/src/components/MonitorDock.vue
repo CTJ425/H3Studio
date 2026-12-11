@@ -131,6 +131,8 @@ const llm = computed(() => s.value?.now.llm)
 const running = computed(() => s.value?.queue.find(q => q.started) ?? null)
 const waiting = computed(() => s.value?.queue.filter(q => !q.started).length ?? 0)
 const jobPercent = computed(() => running.value ? Math.round(running.value.percent * 100) : 0)
+/** A job holds the GPU but the GPU is not computing: SwarmUI/ComfyUI is loading a model (or preparing inputs). */
+const gpuWaiting = computed(() => !!running.value && (gpu.value?.load ?? 0) < 5)
 const temp = computed(() => gpu.value?.temp_pkg)
 const tempLevel = computed(() => temp.value === undefined ? 'ok' : temp.value >= TEMP_BAD ? 'bad' : temp.value >= TEMP_WARN ? 'warn' : 'ok')
 const llmActive = computed(() => ['reading', 'generating', 'loading'].includes(llm.value?.state ?? ''))
@@ -164,7 +166,7 @@ const pillLabel = computed(() => {
     return '監控離線'
   const parts: string[] = []
   if (running.value)
-    parts.push(`${KIND_LABEL[running.value.kind] ?? running.value.kind} ${jobPercent.value}%${waiting.value ? ` · 排隊 ${waiting.value}` : ''}`)
+    parts.push(`${KIND_LABEL[running.value.kind] ?? running.value.kind} ${jobPercent.value}%${gpuWaiting.value ? ' · 載入模型' : ''}${waiting.value ? ` · 排隊 ${waiting.value}` : ''}`)
   if (llmText.value)
     parts.push(llmText.value)
   if (!parts.length)
@@ -199,21 +201,21 @@ const n = (v: number | undefined, d = 0) => v === undefined || v === null ? '—
     <button
       ref="pill" type="button" :aria-label="ariaLabel" :aria-expanded="open" data-testid="dock-pill"
       class="flex h-10 touch-none items-center gap-2 rounded-full border bg-card/90 px-3 text-xs shadow-lg backdrop-blur transition-colors hover:bg-card"
-      :class="tempLevel === 'bad' ? 'border-red-400/60' : tempLevel === 'warn' ? 'border-amber-300/50' : 'border-white/10'"
+      :class="tempLevel === 'bad' ? 'border-red-400/60' : tempLevel === 'warn' ? 'border-amber-500/60' : 'border-foreground/10'"
       @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="drag = null"
     >
       <span class="relative grid size-5 shrink-0 place-items-center">
         <svg viewBox="0 0 20 20" class="absolute inset-0 -rotate-90">
-          <circle cx="10" cy="10" r="8" fill="none" stroke-width="2.5" class="stroke-white/10" />
+          <circle cx="10" cy="10" r="8" fill="none" stroke-width="2.5" class="stroke-foreground/10" />
           <circle
             v-if="running" cx="10" cy="10" r="8" fill="none" stroke-width="2.5" stroke-linecap="round" class="stroke-primary transition-[stroke-dashoffset] duration-700"
             :stroke-dasharray="ring.c" :stroke-dashoffset="ring.offset"
           />
         </svg>
-        <Check v-if="finished && !running" class="size-3 text-emerald-400" />
+        <Check v-if="finished && !running" class="size-3 text-emerald-600 dark:text-emerald-400" />
         <span v-else-if="!running" class="size-2 rounded-full" :class="offline ? 'bg-red-400' : llmActive ? 'animate-pulse bg-primary' : 'bg-muted-foreground/60'" />
       </span>
-      <span v-if="tempLevel !== 'ok'" class="flex items-center gap-0.5 font-mono" :class="tempLevel === 'bad' ? 'text-red-300' : 'text-amber-300'" data-testid="dock-temp">
+      <span v-if="tempLevel !== 'ok'" class="flex items-center gap-0.5 font-mono" :class="tempLevel === 'bad' ? 'text-red-600 dark:text-red-300' : 'text-amber-600 dark:text-amber-300'" data-testid="dock-temp">
         <TriangleAlert class="size-3.5" />{{ temp }}°C
       </span>
       <span class="hidden max-w-[22rem] truncate font-mono tabular-nums sm:inline" :class="running || llmActive ? 'text-foreground' : 'text-muted-foreground'" data-testid="dock-label">{{ pillLabel }}</span>
@@ -224,7 +226,7 @@ const n = (v: number | undefined, d = 0) => v === undefined || v === null ? '—
     <div v-if="narrow() && open && !pinned" class="fixed inset-0 -z-10 bg-black/40" />
     <section
       v-if="open" :class="panelClass" data-testid="dock-panel"
-      class="space-y-3 rounded-xl border border-white/10 bg-popover/95 p-3 text-xs text-popover-foreground shadow-2xl backdrop-blur"
+      class="space-y-3 rounded-xl border border-foreground/10 bg-popover/95 p-3 text-xs text-popover-foreground shadow-2xl backdrop-blur"
       @pointerdown.stop
     >
       <p v-if="offline" class="text-muted-foreground">
@@ -242,6 +244,9 @@ const n = (v: number | undefined, d = 0) => v === undefined || v === null ? '—
               {{ KIND_LABEL[running.kind] ?? running.kind }}「{{ running.title }}」
             </p>
             <FillBar :percent="jobPercent" />
+            <p v-if="gpuWaiting" class="text-muted-foreground" data-testid="dock-gpu-waiting">
+              GPU 待命中：正在載入模型或準備資料（剛切換生圖／影片模型時約 1～4 分鐘），這段時間 GPU 使用率接近 0%，進度也會停住。
+            </p>
             <p class="flex justify-between font-mono text-muted-foreground tabular-nums">
               <span>{{ jobPercent }}%{{ partText ? ` · ${partText}` : '' }}{{ running.step > 0 && running.step < 1 ? ` · 這一步 ${Math.round(running.step * 100)}%` : '' }}</span>
               <span>{{ elapsed }}</span>
@@ -253,11 +258,11 @@ const n = (v: number | undefined, d = 0) => v === undefined || v === null ? '—
         </div>
 
         <!-- Gemma -->
-        <div class="space-y-1.5 border-t border-white/5 pt-2.5" data-testid="dock-llm">
+        <div class="space-y-1.5 border-t border-foreground/5 pt-2.5" data-testid="dock-llm">
           <div class="flex items-center gap-1">
             <span class="mr-auto font-medium">Gemma</span>
             <span v-for="st in LLM_STATES" :key="st.id" class="rounded px-1.5 py-0.5" :class="llm?.state === st.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'" :data-active="llm?.state === st.id">{{ st.label }}</span>
-            <span v-if="llm?.state === 'offline'" class="rounded bg-destructive/20 px-1.5 py-0.5 text-red-300">連不到</span>
+            <span v-if="llm?.state === 'offline'" class="rounded bg-destructive/20 px-1.5 py-0.5 text-red-600 dark:text-red-300">連不到</span>
           </div>
           <template v-if="llm?.state === 'generating'">
             <div class="flex justify-between font-mono tabular-nums">
@@ -279,7 +284,7 @@ const n = (v: number | undefined, d = 0) => v === undefined || v === null ? '—
         </div>
 
         <!-- hardware -->
-        <div class="grid grid-cols-2 gap-x-3 gap-y-2 border-t border-white/5 pt-2.5" data-testid="dock-hw">
+        <div class="grid grid-cols-2 gap-x-3 gap-y-2 border-t border-foreground/5 pt-2.5" data-testid="dock-hw">
           <div>
             <p class="flex justify-between">
               <span class="text-muted-foreground">GPU</span><span class="font-mono tabular-nums">{{ n(gpu?.load) }}%</span>
@@ -295,7 +300,7 @@ const n = (v: number | undefined, d = 0) => v === undefined || v === null ? '—
           <div>
             <p class="flex justify-between">
               <span class="flex items-center gap-1 text-muted-foreground"><ThermometerSun class="size-3.5" />溫度</span>
-              <span class="font-mono tabular-nums" :class="tempLevel === 'bad' ? 'text-red-300' : tempLevel === 'warn' ? 'text-amber-300' : ''">{{ n(temp) }}°C</span>
+              <span class="font-mono tabular-nums" :class="tempLevel === 'bad' ? 'text-red-600 dark:text-red-300' : tempLevel === 'warn' ? 'text-amber-600 dark:text-amber-300' : ''">{{ n(temp) }}°C</span>
             </p>
             <FillBar :percent="(temp ?? 0) / 105 * 100" />
           </div>
@@ -308,7 +313,7 @@ const n = (v: number | undefined, d = 0) => v === undefined || v === null ? '—
         </div>
       </template>
 
-      <div class="flex items-center justify-between border-t border-white/5 pt-2">
+      <div class="flex items-center justify-between border-t border-foreground/5 pt-2">
         <button type="button" class="flex items-center gap-1 text-muted-foreground hover:text-foreground" :aria-pressed="pinned" data-testid="dock-pin" @click="pinned = !pinned">
           <PinOff v-if="pinned" class="size-3.5" /><Pin v-else class="size-3.5" />{{ pinned ? '取消固定' : '固定展開' }}
         </button>

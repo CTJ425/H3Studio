@@ -29,12 +29,12 @@ async function take(files: FileList | null | undefined) {
     <span class="text-sm text-muted-foreground">{{ label }}</span>
     <div
       class="relative flex h-28 w-40 items-center justify-center overflow-hidden rounded-lg border border-dashed transition-colors"
-      :class="[over ? 'border-primary bg-primary/10' : 'border-white/15 bg-background/40', disabled ? 'opacity-40' : '']"
+      :class="[over ? 'border-primary bg-primary/10' : 'border-foreground/15 bg-background/40', disabled ? 'opacity-40' : '']"
       @dragover.prevent="over = !disabled" @dragleave="over = false" @drop.prevent="over = false; !disabled && take($event.dataTransfer?.files)"
     >
       <template v-if="model">
         <img :src="model" class="size-full object-cover" alt="" data-testid="slot-image">
-        <button class="absolute right-1 top-1 rounded-full bg-background/80 p-0.5 text-muted-foreground ring-1 ring-white/15 hover:text-foreground" title="移除" data-testid="slot-clear" @click="model = null">
+        <button class="absolute right-1 top-1 rounded-full bg-background/80 p-0.5 text-muted-foreground ring-1 ring-foreground/15 hover:text-foreground" title="移除" data-testid="slot-clear" @click="model = null">
           <X class="size-3.5" />
         </button>
       </template>

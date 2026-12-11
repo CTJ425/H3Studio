@@ -55,7 +55,7 @@ function redrawAll() {
 <template>
   <StepCard :n="3" :title="keyframe ? '角色與關鍵影格' : '起始畫面（選填）'">
     <div class="flex items-start gap-4">
-      <div class="flex h-36 w-28 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-dashed border-white/10 bg-background/60 text-xs text-muted-foreground" data-testid="reference">
+      <div class="flex h-36 w-28 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-dashed border-foreground/10 bg-background/60 text-xs text-muted-foreground" data-testid="reference">
         <img v-if="studio.board.reference" :src="studio.board.reference" alt="參考圖" class="size-full object-cover">
         <span v-else>沒有參考圖</span>
       </div>
@@ -95,10 +95,10 @@ function redrawAll() {
       </div>
       <div v-if="studio.board.shots.length" class="grid gap-3" :class="portrait ? 'grid-cols-[repeat(auto-fill,minmax(110px,1fr))]' : 'grid-cols-[repeat(auto-fill,minmax(160px,1fr))]'">
         <div v-for="(url, i) in studio.board.keyframes" :key="i" class="flex flex-col gap-1.5" data-testid="frame">
-          <a v-if="url" :href="url" target="_blank" class="block overflow-hidden rounded-md border border-white/5" :class="portrait ? 'aspect-[9/16]' : 'aspect-video'">
+          <a v-if="url" :href="url" target="_blank" class="block overflow-hidden rounded-md border border-foreground/5" :class="portrait ? 'aspect-[9/16]' : 'aspect-video'">
             <img :src="url" :alt="`影格 ${i}`" class="size-full object-cover transition-transform hover:scale-105">
           </a>
-          <div v-else class="flex items-center justify-center rounded-md border border-dashed border-white/10 bg-background/60 text-xs text-muted-foreground" :class="[portrait ? 'aspect-[9/16]' : 'aspect-video', studio.kfBusy.includes(i) && 'animate-pulse']">
+          <div v-else class="flex items-center justify-center rounded-md border border-dashed border-foreground/10 bg-background/60 text-xs text-muted-foreground" :class="[portrait ? 'aspect-[9/16]' : 'aspect-video', studio.kfBusy.includes(i) && 'animate-pulse']">
             {{ studio.kfBusy.includes(i) ? '繪製中…' : '尚未畫' }}
           </div>
           <div class="flex items-center justify-between text-xs text-muted-foreground">

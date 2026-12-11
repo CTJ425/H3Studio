@@ -28,7 +28,7 @@ function onKey(e: KeyboardEvent) {
 
 <template>
   <div class="mx-auto flex max-w-5xl flex-col gap-5 px-4 py-6">
-    <section class="space-y-4 rounded-xl border border-white/5 bg-card/60 p-4">
+    <section class="space-y-4 rounded-xl border border-foreground/5 bg-card/60 p-4">
       <h2 class="flex items-center gap-2 text-lg font-semibold">
         <Film class="size-5 text-primary" /> 生影片（T2V／圖生影片）
       </h2>

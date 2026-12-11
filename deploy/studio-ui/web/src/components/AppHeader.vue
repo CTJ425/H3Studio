@@ -4,6 +4,8 @@ import { Clapperboard, FilePlus2, Film, FolderOpen, ImageIcon, MessagesSquare, S
 import { onMounted, ref } from 'vue'
 import { toast } from 'vue-sonner'
 import { api } from '@/api/swarm'
+import BrandMark from '@/components/BrandMark.vue'
+import ThemeToggle from '@/components/ThemeToggle.vue'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { go, view } from '@/nav'
@@ -61,13 +63,13 @@ defineExpose({ loadList })
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b border-white/5 bg-background/80 backdrop-blur">
+  <header class="sticky top-0 z-40 border-b border-foreground/5 bg-background/80 backdrop-blur">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
       <div class="flex items-center gap-2">
-        <span class="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground"><Clapperboard class="size-4" /></span>
+        <BrandMark class="size-8 shrink-0" />
         <span class="text-lg font-semibold tracking-tight">H3 Studio</span>
       </div>
-      <nav class="flex max-w-full overflow-x-auto rounded-lg bg-white/5 p-0.5 text-sm" data-testid="nav">
+      <nav class="flex max-w-full overflow-x-auto rounded-lg bg-foreground/5 p-0.5 text-sm" data-testid="nav">
         <button
           v-for="t in TABS" :key="t.id"
           class="flex shrink-0 items-center gap-1.5 rounded-md px-3 py-1 transition-colors" :class="view === t.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'"
@@ -76,7 +78,7 @@ defineExpose({ loadList })
           <component :is="t.icon" class="size-3.5" /> {{ t.label }}
         </button>
       </nav>
-      <span class="text-xs" :class="studio.connected ? 'text-emerald-400' : 'text-destructive'" data-testid="conn">
+      <span class="text-xs" :class="studio.connected ? 'text-emerald-600 dark:text-emerald-400' : 'text-destructive'" data-testid="conn">
         {{ studio.connected ? '● 已連線' : studio.connectError ? `無法連到 SwarmUI：${studio.connectError}` : '連線中…' }}
       </span>
       <div class="flex-1" />
@@ -99,6 +101,7 @@ defineExpose({ loadList })
         <FilePlus2 /> 新的
       </Button>
       </template>
+      <ThemeToggle />
     </div>
   </header>
 </template>
