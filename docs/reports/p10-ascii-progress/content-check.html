@@ -1,0 +1,28 @@
+<p>每支影片都抽取多張畫面，逐張人工核對是否符合提示詞。分鏡影片每鏡各取中段與結尾兩張（上排是中段、下排是結尾，由左到右為第 1–4 鏡）。</p>
+<table>
+<thead><tr><th>情境</th><th>結論</th><th>核對內容</th></tr></thead>
+<tbody>
+<tr><th>一般 MiniMax-H3<br>「小貓在爬樹然後遇到樹上有北極熊」</th><td class="ok">✅ 吻合</td><td>橘色小貓沿長苔的樹幹往上爬（第 0、60 幀）→ 爬上樹枝，北極熊出現在同一根粗枝上（第 121 幀）→ 小貓與北極熊在枝上對望（第 182、242 幀）。順序與擴寫後的提示詞一致。小瑕疵：後段的北極熊比例接近站在大樹根上，「在樹上」的感覺比較弱。</td></tr>
+<tr><th>一般 LTX-2.5<br>同上</th><td class="ok">✅ 吻合</td><td>小貓趴在樹枝上，北極熊從畫面右側出現，最後兩隻並排坐在同一根樹枝上。動物與「在樹上相遇」都對；「爬樹」的動作不明顯，開場時小貓已經在枝上。</td></tr>
+<tr><th>分鏡 MiniMax-H3<br>「小狗在爬樹，然後遇到小貓」<br>角色「幼德國狼犬，且垂耳」</th><td class="ok">✅ 吻合</td><td>四鏡都是同一隻黑棕配色、垂耳的幼德國狼犬，角色一致：① 用前腳攀著樹幹往上爬 → ② 在樹枝上看到趴著的橘色小貓 → ③ 近距離對望 → ④ 並肩坐在高處的樹枝上看夕陽。故事完整。</td></tr>
+<tr><th>分鏡 LTX-2.5<br>同上</th><td class="bad">⚠️ 部分不符</td><td>Gemma 產生的四鏡英文提示詞是對的：每鏡都寫明 <em>German Shepherd puppy with floppy ears</em>，第 2 鏡爬樹、第 3 鏡橘色小貓出現；藍圖另外加了追蝴蝶與分享紅蘋果的情節，屬於 LLM 自由發揮。<br>問題在 LTX-2.5 的算圖：<br>① 狗是紅棕色長毛垂耳幼犬，<b>不是德國狼犬的黑棕配色</b>。<br>② 第 2 鏡只是坐在樹杈間，看不出「爬」的動作。<br>③ 第 3 鏡的「小貓」被畫成一隻帶鬍鬚的狗臉動物，<b>小貓沒有正確出現</b>。<br>④ 第 4 鏡只有幼犬與蘋果。<br>判定：管線與提示詞正確，落差來自 LTX-2.5（Q4 GGUF）對多角色與犬種細節的遵從度。同一份大綱下，MiniMax-H3 的結果正確。這不屬於本次進度條功能的範圍，未改動模型或提示詞。<b>已改善</b>，見下方「分鏡 LTX-2.5 改善」。</td></tr>
+<tr><th>分鏡 LTX-2.5（改善後）</th><td class="ok">✅ 吻合</td><td>四鏡都是黑棕配色、垂耳的德國狼犬幼犬：① 走向大樹 → ② 攀在樹杈上 → ③ 與一隻真正的橘色小貓（貓臉、尖耳、綠眼、鬍鬚）在樹枝上對望 → ④ 並肩坐著、中間掛著紅蘋果，小貓蹭著幼犬。小瑕疵：第 1 鏡的狗看起來偏成犬；第 2 鏡是「攀在樹上」，往上爬的動作仍不明顯。</td></tr>
+</tbody>
+</table>
+<h3>畫面對照</h3>
+<p>一般 MiniMax-H3</p><img src="media/normal-minimax-sheet.jpg" style="max-width:100%">
+<p>一般 LTX-2.5</p><img src="media/normal-ltx-sheet.jpg" style="max-width:100%">
+<p>分鏡 MiniMax-H3（每鏡中段／結尾）</p><img src="media/sb-minimax-mid.jpg" style="max-width:100%">
+<p>分鏡 LTX-2.5，改善前（每鏡中段／結尾）</p><img src="media/sb-ltx-mid.jpg" style="max-width:100%">
+
+<h3 id="sb-ltx-improve">分鏡 LTX-2.5 改善</h3>
+<p>做法（腳本 <code>scripts/e2e/improve-sb-ltx.mjs</code>，透過 app 的 <code>storyboard_save</code> 與 <code>storyboard_render_shot</code> 執行）：</p>
+<ul>
+<li>每鏡的英文提示詞都改用同一段明確的角色描述：<em>German Shepherd puppy with the classic black-and-tan coat: black saddle, tan legs and cheeks, black muzzle, soft floppy ears, small red collar</em>。</li>
+<li>出現小貓的第 3、4 鏡加上 <em>clearly a cat, round feline face, short pointed upright cat ears, green cat eyes, whiskers, striped tail</em>，並把兩隻動物的位置分開寫（左邊／右邊），避免模型把兩個角色混在一起。</li>
+<li>第 2 鏡的提示詞強調攀爬動作（前腳抓著樹皮、後腳蹬）。</li>
+<li>每鏡換新的 seed 重算後重新匯出成片。先只重算第 3 鏡驗證有效，再套用到其他三鏡。</li>
+</ul>
+<p>結果：每鏡算圖約 4–5 分鐘（246／263／281／275 秒）。成片 484 幀、20.167 秒、640×384、h264＋AAC 音軌（log：<code>evidence/improve-sb-ltx-*.log</code>）。</p>
+<video controls preload="metadata" src="media/sb-ltx-v2.mp4" style="max-width:640px;width:100%"></video>
+<p>改善後（每列一鏡，由左到右為該鏡的開頭→結尾）</p><img src="media/sb-ltx-v2-sheet.jpg" style="max-width:100%">

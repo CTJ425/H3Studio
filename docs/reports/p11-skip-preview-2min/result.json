@@ -1,0 +1,3741 @@
+{
+  "scenario": "p11-skip-preview-2min",
+  "resumed": true,
+  "steps": [
+    {
+      "name": "produce",
+      "seconds": 491,
+      "banner": "[produce_done] 一鍵產出結束：5 鏡失敗，其餘已存檔；調整後再按一次「一鍵產出」只會補做未完成的部分。"
+    }
+  ],
+  "checks": [
+    {
+      "name": "啟動預設為 ComfyUI",
+      "ok": true,
+      "detail": "{\"comfyActive\":true,\"planB\":true,\"planA\":false,\"ext\":false,\"diff\":\"minimax_h3_fl2va_pruned-Q4_K.gguf\",\"loras\":[\"G:\\\\comfy-models\\\\loras\\\\minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors\",\"G:\\\\comfy-models\\\\loras\\\\MysticXXX_MMH3-V5.safetensors\"]}"
+    },
+    {
+      "name": "僅保留方案 B（無方案 A／外部）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "預設主模型為 MiniMax-H3 FL2VA",
+      "ok": true,
+      "detail": "minimax_h3_fl2va_pruned-Q4_K.gguf"
+    },
+    {
+      "name": "啟動即自動載入 Turbo 4-step + MysticXXX_MMH3-V5",
+      "ok": true,
+      "detail": "G:\\comfy-models\\loras\\minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors, G:\\comfy-models\\loras\\MysticXXX_MMH3-V5.safetensors"
+    },
+    {
+      "name": "④ 一鍵產出摘要顯示「跳過預覽」",
+      "ok": true,
+      "detail": "補 0 鏡英文 · 跳過預覽 · 算 5 鏡影片"
+    },
+    {
+      "name": "確認框顯示「跳過預覽」",
+      "ok": true,
+      "detail": "一鍵產出將：補 0 鏡英文、跳過預覽、算 5 鏡影片，最後合成 MP4。確定開始？"
+    },
+    {
+      "name": "確實跳過預覽（0 張預覽圖）",
+      "ok": true,
+      "detail": "previews=0"
+    },
+    {
+      "name": "全部 12 鏡算圖成功（0 失敗、無斷管 Errno 22）",
+      "ok": false,
+      "detail": "7/12 Done"
+    },
+    {
+      "name": "最終成片 MP4 已自動匯出",
+      "ok": false,
+      "detail": "null"
+    }
+  ],
+  "startup_defaults": {
+    "comfyActive": true,
+    "planB": true,
+    "planA": false,
+    "ext": false,
+    "diff": "minimax_h3_fl2va_pruned-Q4_K.gguf",
+    "loras": [
+      "G:\\comfy-models\\loras\\minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+      "G:\\comfy-models\\loras\\MysticXXX_MMH3-V5.safetensors"
+    ]
+  },
+  "project_id": "sb_1796722097763",
+  "produce_confirm": "一鍵產出將：補 0 鏡英文、跳過預覽、算 5 鏡影片，最後合成 MP4。確定開始？",
+  "shots_summary": [
+    {
+      "index": 1,
+      "title": "街道上的追逐",
+      "status": "Done",
+      "frames": 241,
+      "job_id": "20261208-173115-1553",
+      "video_path": "G:\\h3\\out\\sb_sb179672_s001_f_75179.mp4",
+      "error": null
+    },
+    {
+      "index": 2,
+      "title": "驚險的瞬間",
+      "status": "Done",
+      "frames": 241,
+      "job_id": "20261208-173343-e8e9",
+      "video_path": "G:\\h3\\out\\sb_sb179672_s002_f_23367.mp4",
+      "error": null
+    },
+    {
+      "index": 3,
+      "title": "穿梭人群",
+      "status": "Done",
+      "frames": 241,
+      "job_id": "20261208-173743-8f6a",
+      "video_path": "G:\\h3\\out\\sb_sb179672_s003_f_63835.mp4",
+      "error": null
+    },
+    {
+      "index": 4,
+      "title": "奔向廣場",
+      "status": "Done",
+      "frames": 241,
+      "job_id": "20261208-174115-7f3f",
+      "video_path": "G:\\h3\\out\\sb_sb179672_s004_f_75887.mp4",
+      "error": null
+    },
+    {
+      "index": 5,
+      "title": "成功的獲取",
+      "status": "Done",
+      "frames": 241,
+      "job_id": "20261208-174448-5a08",
+      "video_path": "G:\\h3\\out\\sb_sb179672_s005_f_88830.mp4",
+      "error": null
+    },
+    {
+      "index": 6,
+      "title": "迷失的英雄",
+      "status": "Done",
+      "frames": 241,
+      "job_id": "20261208-174833-4cde",
+      "video_path": "G:\\h3\\out\\sb_sb179672_s006_f_13004.mp4",
+      "error": null
+    },
+    {
+      "index": 7,
+      "title": "疲憊的歸途",
+      "status": "Done",
+      "frames": 241,
+      "job_id": "20261208-175203-3eb1",
+      "video_path": "G:\\h3\\out\\sb_sb179672_s007_f_23179.mp4",
+      "error": null
+    },
+    {
+      "index": 8,
+      "title": "門前的迎接",
+      "status": "Failed",
+      "frames": 241,
+      "job_id": "20261208-204154-67a9",
+      "video_path": null,
+      "error": "引擎非正常結束（結束碼 1）"
+    },
+    {
+      "index": 9,
+      "title": "溫情的擁抱",
+      "status": "Failed",
+      "frames": 241,
+      "job_id": "20261208-204329-0bc6",
+      "video_path": null,
+      "error": "引擎非正常結束（結束碼 1）"
+    },
+    {
+      "index": 10,
+      "title": "溫水的洗滌",
+      "status": "Failed",
+      "frames": 241,
+      "job_id": "20261208-204446-a0e9",
+      "video_path": null,
+      "error": "引擎非正常結束（結束碼 1）"
+    },
+    {
+      "index": 11,
+      "title": "壁爐旁的安寧",
+      "status": "Failed",
+      "frames": 241,
+      "job_id": "20261208-204602-12f7",
+      "video_path": null,
+      "error": "引擎非正常結束（結束碼 1）"
+    },
+    {
+      "index": 12,
+      "title": "沉入夢鄉",
+      "status": "Failed",
+      "frames": 241,
+      "job_id": "20261208-204718-7608",
+      "video_path": null,
+      "error": "引擎非正常結束（結束碼 1）"
+    }
+  ],
+  "exported_video_path": null,
+  "ok": false,
+  "shots": [
+    {
+      "file": "01-startup-defaults.png",
+      "note": "檢查啟動預設（ComfyUI + 方案B + MiniMax + LoRAs）",
+      "t_s": 4,
+      "bars": []
+    },
+    {
+      "file": "02-before-produce.png",
+      "note": "補 0 鏡英文 · 跳過預覽 · 算 5 鏡影片",
+      "t_s": 6,
+      "bars": []
+    },
+    {
+      "file": "03-produce.png",
+      "note": "[============>       ] 8/12 · 本批 0s",
+      "t_s": 13,
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 0s",
+          "where": "storyboard-banner"
+        }
+      ]
+    },
+    {
+      "file": "04-produce.png",
+      "note": "[============>       ] 8/12 · 本批 121s",
+      "t_s": 134,
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 121s",
+          "where": "storyboard-banner"
+        }
+      ]
+    },
+    {
+      "file": "05-produce.png",
+      "note": "[==============>     ] 9/12 · 本批 ~0s/159s",
+      "t_s": 172,
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~0s/159s",
+          "where": "storyboard-banner"
+        }
+      ]
+    },
+    {
+      "file": "06-produce.png",
+      "note": "[===============>    ] 10/12 · 本批 ~2s/127s",
+      "t_s": 269,
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~2s/127s",
+          "where": "storyboard-banner"
+        }
+      ]
+    },
+    {
+      "file": "07-produce.png",
+      "note": "[=================>  ] 11/12 · 本批 ~0s/110s",
+      "t_s": 343,
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~0s/110s",
+          "where": "storyboard-banner"
+        }
+      ]
+    },
+    {
+      "file": "08-produce.png",
+      "note": "[====================] 12/12",
+      "t_s": 420,
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ]
+    },
+    {
+      "file": "09-produce.png",
+      "note": "[==========>         ] 7/12",
+      "t_s": 497,
+      "bars": [
+        {
+          "value": 58,
+          "tone": "normal",
+          "bar": "[==========>         ]",
+          "label": "7/12",
+          "where": "storyboard-banner"
+        }
+      ]
+    },
+    {
+      "file": "10-produce-done.png",
+      "note": "[produce_done] 一鍵產出結束：5 鏡失敗，其餘已存檔；調整後再按一次「一鍵產出」只會補做未完成的部分。",
+      "t_s": 505,
+      "bars": [
+        {
+          "value": 58,
+          "tone": "normal",
+          "bar": "[==========>         ]",
+          "label": "7/12",
+          "where": "storyboard-banner"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "t_s": 13,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 0s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI VAELoader)"
+    },
+    {
+      "t_s": 15,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 2s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 17,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 4s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 19,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 6s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 21,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 8s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 23,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 10s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 25,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 12s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 27,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 14s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 29,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 16s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 31,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 18s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 33,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 20s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 35,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 22s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 37,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 24s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 39,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 26s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 41,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 28s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 43,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 30s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 45,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 32s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 47,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 34s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 49,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 36s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 51,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 38s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 53,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 40s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 55,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 42s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 57,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 44s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 59,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 46s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 61,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 48s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 63,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 50s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 65,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 52s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 67,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 54s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 69,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 56s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 72,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 58s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 74,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 60s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 76,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 62s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 78,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 64s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 80,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 66s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 82,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 68s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 84,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 70s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 86,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 72s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 88,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 74s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 90,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 76s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 92,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 78s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 94,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 80s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 96,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 82s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 98,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 84s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 100,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 87s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 102,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 89s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 104,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 91s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 106,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 93s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 108,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 95s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 110,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 97s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 112,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 99s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 114,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 101s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 116,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 103s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 118,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 105s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 120,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 107s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 122,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 109s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 8/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 124,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 111s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 8/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 126,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 113s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 8/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 128,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 115s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 8/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 130,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 117s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 8/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 132,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 119s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 134,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 121s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 136,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 123s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 138,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 125s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 140,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 142,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 129s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 144,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 131s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 146,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 133s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 8/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 148,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 135s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 8/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 150,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 137s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 8/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 152,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 139s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 8/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 154,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 141s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 8/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 156,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 143s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 8/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 158,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 145s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 160,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 147s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 162,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 149s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 164,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 151s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 166,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 153s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 168,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 155s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 170,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 67,
+          "tone": "normal",
+          "bar": "[============>       ]",
+          "label": "8/12 · 本批 157s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 8/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 172,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~0s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 正在算圖第 9/12 鏡 [Final]：溫情的擁抱"
+    },
+    {
+      "t_s": 174,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~2s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 正在算圖第 9/12 鏡 [Final]：溫情的擁抱"
+    },
+    {
+      "t_s": 176,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~4s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 正在算圖第 9/12 鏡 [Final]：溫情的擁抱"
+    },
+    {
+      "t_s": 178,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~6s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 正在算圖第 9/12 鏡 [Final]：溫情的擁抱"
+    },
+    {
+      "t_s": 180,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~8s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 182,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~10s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 184,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~12s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 186,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~14s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 188,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~16s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 190,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~18s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 192,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~20s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 194,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~22s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 196,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~24s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 198,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~26s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 200,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~28s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 202,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~30s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 204,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~32s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 206,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~34s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 208,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~36s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 210,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~38s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 212,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~40s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 214,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~42s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 216,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~44s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 218,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~46s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 220,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~48s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 222,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~50s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 224,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~52s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 226,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~54s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 229,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~56s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 231,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~58s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 233,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~60s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 235,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~62s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 237,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~64s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 239,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~66s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 241,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~68s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 243,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~70s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 245,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~72s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 247,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~74s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 249,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~77s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 251,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~79s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 9/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 253,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~81s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI VAELoader)"
+    },
+    {
+      "t_s": 255,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~83s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 257,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~85s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 259,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~87s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 261,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~89s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 263,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~91s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 265,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~93s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 267,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 75,
+          "tone": "normal",
+          "bar": "[==============>     ]",
+          "label": "9/12 · 本批 ~95s/159s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 9/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 269,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~2s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 正在算圖第 10/12 鏡 [Final]：溫水的洗滌"
+    },
+    {
+      "t_s": 271,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~4s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 正在算圖第 10/12 鏡 [Final]：溫水的洗滌"
+    },
+    {
+      "t_s": 273,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~6s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 正在算圖第 10/12 鏡 [Final]：溫水的洗滌"
+    },
+    {
+      "t_s": 275,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~8s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 277,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~10s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 279,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~12s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 281,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~14s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 283,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~16s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 285,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~18s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 287,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~20s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 289,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~22s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 291,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~24s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 10/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 293,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~26s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 10/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 295,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~28s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 10/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 297,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~30s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 10/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 299,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~32s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 10/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 301,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~34s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 10/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 303,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~36s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI VAELoader)"
+    },
+    {
+      "t_s": 305,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~38s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 307,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~40s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 309,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~42s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 311,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~44s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 313,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~46s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 315,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~48s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 317,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~50s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 319,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~52s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 10/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 321,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~54s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 10/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 323,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~56s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 10/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 325,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~58s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 10/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 327,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~60s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 10/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 329,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~62s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 331,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~64s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 333,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~66s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 335,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~68s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 337,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~70s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 339,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~72s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 341,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 83,
+          "tone": "normal",
+          "bar": "[===============>    ]",
+          "label": "10/12 · 本批 ~74s/127s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 10/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 343,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~0s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 正在算圖第 11/12 鏡 [Final]：壁爐旁的安寧"
+    },
+    {
+      "t_s": 345,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~2s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 正在算圖第 11/12 鏡 [Final]：壁爐旁的安寧"
+    },
+    {
+      "t_s": 347,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~4s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 正在算圖第 11/12 鏡 [Final]：壁爐旁的安寧"
+    },
+    {
+      "t_s": 349,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~6s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 正在算圖第 11/12 鏡 [Final]：壁爐旁的安寧"
+    },
+    {
+      "t_s": 351,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~8s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 353,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~10s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 355,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~12s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 357,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~14s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 359,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~16s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 361,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~18s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 363,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~20s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 365,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~22s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 11/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 367,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~24s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 11/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 370,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~26s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 11/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 372,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~28s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 11/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 374,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~30s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 11/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 376,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~32s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 11/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 378,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~34s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 11/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 380,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~36s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 382,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~38s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 384,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~40s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 386,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~42s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 388,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~45s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 390,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~47s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 392,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~49s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 394,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~51s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 11/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 396,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~53s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 11/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 398,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~55s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 11/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 400,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~57s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 11/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 402,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~59s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 11/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 404,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~61s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 11/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 406,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~63s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 408,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~65s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 410,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~67s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 412,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~69s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 414,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~71s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 416,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~73s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 418,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 92,
+          "tone": "normal",
+          "bar": "[=================>  ]",
+          "label": "11/12 · 本批 ~75s/110s",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 11/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 420,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 正在算圖第 12/12 鏡 [Final]：沉入夢鄉"
+    },
+    {
+      "t_s": 422,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 正在算圖第 12/12 鏡 [Final]：沉入夢鄉"
+    },
+    {
+      "t_s": 424,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 正在算圖第 12/12 鏡 [Final]：沉入夢鄉"
+    },
+    {
+      "t_s": 426,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 正在算圖第 12/12 鏡 [Final]：沉入夢鄉"
+    },
+    {
+      "t_s": 428,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 430,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 432,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 434,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 436,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 438,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 440,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 442,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 12/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 444,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 12/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 446,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 12/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 448,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 12/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 450,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 12/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 452,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 12/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 454,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 12/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 456,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 458,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 460,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 462,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 464,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 466,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 468,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 470,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 12/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 472,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 12/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 474,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 12/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 476,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 12/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 478,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 12/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 480,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[recycle] 算影片 第 12/12 鏡算圖異常（疑似 GPU DEVICE_LOST），正在重啟 ComfyUI Worker 恢復 GPU 並重試..."
+    },
+    {
+      "t_s": 482,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 484,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 486,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI CLIPLoaderGGUF)"
+    },
+    {
+      "t_s": 488,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 490,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 492,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 494,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 100,
+          "tone": "normal",
+          "bar": "[====================]",
+          "label": "12/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[render] 算影片 第 12/12 鏡算圖中：0/0 (ComfyUI MiniMaxH3ImageToVideo)"
+    },
+    {
+      "t_s": 496,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 58,
+          "tone": "normal",
+          "bar": "[==========>         ]",
+          "label": "7/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[produce_done] 一鍵產出結束：5 鏡失敗，其餘已存檔；調整後再按一次「一鍵產出」只會補做未完成的部分。"
+    },
+    {
+      "t_s": 499,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 58,
+          "tone": "normal",
+          "bar": "[==========>         ]",
+          "label": "7/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[produce_done] 一鍵產出結束：5 鏡失敗，其餘已存檔；調整後再按一次「一鍵產出」只會補做未完成的部分。"
+    },
+    {
+      "t_s": 501,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 58,
+          "tone": "normal",
+          "bar": "[==========>         ]",
+          "label": "7/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[produce_done] 一鍵產出結束：5 鏡失敗，其餘已存檔；調整後再按一次「一鍵產出」只會補做未完成的部分。"
+    },
+    {
+      "t_s": 503,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 58,
+          "tone": "normal",
+          "bar": "[==========>         ]",
+          "label": "7/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[produce_done] 一鍵產出結束：5 鏡失敗，其餘已存檔；調整後再按一次「一鍵產出」只會補做未完成的部分。"
+    },
+    {
+      "t_s": 505,
+      "phase": "produce",
+      "bars": [
+        {
+          "value": 58,
+          "tone": "normal",
+          "bar": "[==========>         ]",
+          "label": "7/12",
+          "where": "storyboard-banner"
+        }
+      ],
+      "banner": "[produce_done] 一鍵產出結束：5 鏡失敗，其餘已存檔；調整後再按一次「一鍵產出」只會補做未完成的部分。"
+    }
+  ]
+}

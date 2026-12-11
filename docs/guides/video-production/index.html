@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H3 影片產出手冊</title>
+<meta name="claude:search" content="An operating manual for turning a storyboard into a finished AI video in a local image-generation web UI: the three-step route from planning to rendering, recommended settings, how long each length takes, the keyframe mode, where files land and how to fix common failures. Laid out as a route map with stations, tables and contact-sheet film strips. Includes the quick-setting buttons and the in-tab keyframe workflow. Also called a user guide, runbook or how-to.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work manual: steps first, numbers exact, nothing decorative
+   IDEA a production call sheet: one route from storyboard to final cut, each station with its time
+   PICTURE the route band at top: four stations with durations, the render station marked in red
+   COLOUR white, black ink, grease red #d7261e for the main path and warnings, green-grey #2f6b4f for "ok"
+   TYPE Noto Sans TC 900 + Noto Sans TC, Plex Mono for settings and paths
+   LAYOUT title + route across the top; then settings table, time table, mode comparison, troubleshooting */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#ececec);--mut:light-dark(#5d5d5d,#a8a8a8);--rule:light-dark(#dedede,#2e2e2e);--panel:light-dark(#f4f4f2,#1b1b1b);--red:light-dark(#d7261e,#ff5a4f);--ok:light-dark(#2f6b4f,#6fc39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-weight:900;font-size:clamp(32px,4.6vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-weight:900;font-size:clamp(24px,3vw,30px);line-height:1.2;margin:0 0 10px;text-wrap:balance}
+h3{font-size:18px;margin:22px 0 6px}
+p{max-width:70ch}
+.lede{font-size:18px;color:var(--mut);margin:0}
+.lede b{color:var(--ink)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;gap:4px 18px;flex-wrap:wrap;padding:10px 0}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:6px 0}
+nav a:hover{color:var(--red)}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:30px 0 6px;position:relative}
+.route::before{content:"";position:absolute;left:12%;right:12%;top:21px;height:4px;background:var(--ink)}
+.st{position:relative;text-align:center;padding:0 6px}
+.dot{width:46px;height:46px;border-radius:50%;background:var(--bg);border:4px solid var(--ink);margin:0 auto 10px;display:grid;place-items:center;font-weight:900;font-size:18px}
+.st.hot .dot{border-color:var(--red);background:var(--red);color:#fff}
+.st b{display:block;font-size:17px;line-height:1.3}
+.st span{display:block;color:var(--mut);font-size:14px}
+.st em{display:block;font:500 15px "IBM Plex Mono",monospace;font-style:normal;margin-top:4px;white-space:nowrap}
+.alt{background:var(--panel)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:10px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mut)}
+td.num{text-align:right;white-space:nowrap;font-family:"IBM Plex Mono",monospace}
+code{font-family:"IBM Plex Mono",monospace;font-size:13.5px;overflow-wrap:anywhere}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0}
+.steps li{counter-increment:s;position:relative;padding:12px 0 12px 52px;border-bottom:1px solid var(--rule)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900}
+.steps b{display:block}
+.steps span{color:var(--mut);font-size:15px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;margin-top:14px}
+.mode{border:1px solid var(--rule);border-radius:3px;padding:18px;background:var(--bg)}
+.mode h3{margin:0 0 4px}
+.tag{font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;border:1.5px solid currentColor;white-space:nowrap;margin-left:6px}
+.ok{color:var(--ok)}.warn{color:var(--red)}
+.mode ul{margin:8px 0 0;padding-left:20px;font-size:15px}
+.strip{background:#0d0d0d;padding:8px 0;margin:12px 0 4px;overflow-x:auto;border-radius:3px}
+.strip img{display:block;width:100%;min-width:780px;height:auto}
+.cap{font-size:14px;color:var(--mut);margin:0 0 8px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 6.5em;gap:10px;align-items:center;margin:8px 0}
+.track{height:20px;background:var(--rule);border-radius:2px;display:flex}
+.track i{display:block;height:100%}
+.v{font:500 15px "IBM Plex Mono",monospace;text-align:right;white-space:nowrap}
+.legend{font-size:14px;color:var(--mut);display:flex;gap:16px;flex-wrap:wrap}
+.legend i{display:inline-block;width:18px;height:10px;margin-right:6px;vertical-align:middle}
+@media(max-width:600px){.route{grid-template-columns:1fr;gap:14px}.route::before{left:22px;right:auto;top:10px;bottom:10px;width:4px;height:auto}.st{display:grid;grid-template-columns:46px 1fr;gap:0 14px;text-align:left;align-items:center}.dot{margin:0;grid-row:span 3}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0;text-align:left}.stack td::before{content:attr(data-l)"：";color:var(--mut);font-size:13px}.bar{grid-template-columns:5.5em minmax(0,1fr) 5.5em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<h1>從分鏡到成片：三步，兩分鐘片約 25 分鐘</h1>
+<p class="lede">全部在 SwarmUI 的 <b>H3 Storyboard</b> 分頁完成，包括關鍵影格。生成在伺服器端跑，<b>關掉網頁也會繼續</b>；只有重啟 SwarmUI 會中斷。</p>
+<div class="route">
+<div class="st"><div class="dot">1</div><b>寫分鏡</b><span>LLM 或匯入</span><em>3–4 分</em></div>
+<div class="st"><div class="dot">2</div><b>修分鏡</b><span>改寫、刪人、預覽</span><em>自訂</em></div>
+<div class="st hot"><div class="dot">3</div><b>生成</b><span>逐鏡接力</span><em>~1 分/5 秒鏡</em></div>
+<div class="st"><div class="dot">✓</div><b>成片</b><span>自動接成一支 mp4</span><em>Output/…</em></div>
+</div>
+</div></header>
+
+<nav><div class="wrap"><a href="#setup">設定</a><a href="#steps">操作步驟</a><a href="#time">時間估算</a><a href="#modes">兩種模式</a><a href="#files">檔案位置</a><a href="#fix">疑難排解</a></div></nav>
+
+<section class="band" id="setup"><div class="wrap">
+<h2>先按快捷設定，選好模型與參數</h2>
+<p>分鏡分頁會沿用 Generate 頁目前的設定。分頁最上方的快捷鍵一按就套用下表的組合（LoRA 會整組取代，不是疊加）；同樣的設定也存成 SwarmUI 預設，在 Generate 頁的 Presets 分頁可以找到。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>快捷鍵</th><th>套用內容</th><th>什麼時候用</th></tr></thead>
+<tbody>
+<tr><td><b>一般</b></td><td>pruned Q4＋Turbo，640×352</td><td>預設，最穩；指定連續動作時最聽話</td></tr>
+<tr><td><b>未審查</b></td><td>Sulphur-3 Q4＋Turbo，640×352</td><td>未審查內容；有路人、店員的鏡頭也比 pruned 不容易崩臉</td></tr>
+<tr><td><b>未審查＋Mystic</b></td><td>上一組再加 MysticXXX V5 0.8</td><td>要更強的人體風格時；動作貼合度會再降一點</td></tr>
+<tr><td><b>精修 960</b></td><td>只改解析度為 960×544</td><td>定稿；每鏡約 2.3–2.9 倍時間</td></tr>
+<tr><td><b>預覽 640</b></td><td>只改回 640×352</td><td>回到快速預覽</td></tr>
+</tbody></table></div>
+<h3>完整參數</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>參數</th><th>一般內容</th><th>未審查內容</th><th>備註</th></tr></thead>
+<tbody>
+<tr><td>Model</td><td><code>minimax_h3_fl2va_pruned-Q4_K</code></td><td><code>Sulphur-3-Q4_K_M</code></td><td>速度、角色一致性相近。Sulphur 路人鏡頭較穩，但首尾影格跳太大會疊影、連續動作較不聽話。Q3 版已移除</td></tr>
+<tr><td>LoRA</td><td><code>…fl2v_turbo_4step…</code> 1.0</td><td>Turbo 1.0（可加 MysticXXX 0.8）</td><td>Turbo 必加，否則要 20+ 步</td></tr>
+<tr><td>Steps / CFG</td><td>4 / 1</td><td>4 / 1</td><td>配 Turbo 的固定值</td></tr>
+<tr><td>Sampler / Scheduler</td><td>res_multistep / simple</td><td>同左</td><td></td></tr>
+<tr><td>解析度</td><td>640×352</td><td>640×352</td><td>精修用 960×544（約 2.9 倍時間）；寬高須是 32 的倍數</td></tr>
+<tr><td>FPS</td><td>24</td><td>24</td><td>幀數由每鏡秒數自動算</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band alt" id="steps"><div class="wrap">
+<h2>操作步驟</h2>
+<ol class="steps">
+<li><b>① 寫分鏡：輸入主題，設總長與每鏡秒數，模型選 Gemma4-26B，按「寫分鏡」</b><span>進度會即時顯示。第一次會花 1–2 分鐘載入 LLM。也可以跳過，直接在 ② 匯入。</span></li>
+<li><b>② 檢查分鏡表</b><span>填好標題、角色、風格、聲音；逐鏡看秒數、接力、動作、運鏡。不滿意的鏡頭按「重寫」並寫一句提示。</span></li>
+<li><b>按「預覽提示詞」</b><span>確認每一鏡實際送進模型的完整文字，特別是有沒有多出路人。</span></li>
+<li><b>按「存檔」</b><span>之後可用「讀取」叫回來，或「匯出 JSON」備份。</span></li>
+<li><b>（關鍵影格模式）勾「關鍵影格模式」，準備參考圖</b><span>按「上傳角色參考圖」，或「用角色描述生成參考圖」。只能一張，放角色本人就好。</span></li>
+<li><b>（關鍵影格模式）檢查開場畫面與每鏡的結尾畫面，按「畫缺少的影格」</b><span>影格尺寸用 1280×704（建議）；每張約 40 秒，13 張約 9 分鐘。單張不滿意按該列影格欄的「畫」重畫；全部重來按「全部重畫」。畫完記得再按一次「存檔」。</span></li>
+<li><b>③ 勾選「接力」，按「開始生成影片」</b><span>勾掉則每鏡都從文字重新生成（角色較易變）。關鍵影格模式下，缺任何一張影格都不會開始，會提示缺哪幾張。</span></li>
+<li><b>在工作列表點一下看進度</b><span>每鏡完成會記一行；失敗的鏡頭會自動重試 3 次。全部完成後自動接成一支影片。要停就按工作上的「取消」。</span></li>
+</ol>
+<h3>成片取樣：LLM 分鏡＋文字接力，24 鏡×5 秒</h3>
+<div class="strip"><img src="img/ours.jpg" alt="LLM 分鏡成片取樣"></div>
+</div></section>
+
+<section class="band" id="time"><div class="wrap">
+<h2>時間估算（B580，640×352，模型已載入）</h2>
+<div id="bars"></div>
+<div class="legend"><span><i style="background:var(--mut)"></i>寫分鏡</span><span><i style="background:var(--ok)"></i>畫關鍵影格</span><span><i style="background:var(--red)"></i>生成影片</span></div>
+<p class="cap">實測：5 秒鏡約 60 秒、10 秒鏡約 95 秒、關鍵影格每張約 38 秒。第一次載入影片模型另加 1–2 分鐘。</p>
+</div></section>
+
+<section class="band alt" id="modes"><div class="wrap">
+<h2>兩種模式：文字接力 vs 關鍵影格</h2>
+<div class="modes">
+<div class="mode"><h3>文字接力<span class="tag ok">分頁可用</span></h3>
+<p class="cap">每鏡從上一鏡最後一格開始，往下依文字生成。</p>
+<ul><li>步驟最少，分鏡寫好就能跑</li><li>短片、單一場景很好用</li><li class="warn">換場景後角色可能變（服裝、髮型）</li></ul></div>
+<div class="mode"><h3>關鍵影格<span class="tag ok">分頁可用</span></h3>
+<p class="cap">先用 H3-Image 依角色參考圖畫 N+1 張首尾影格，每鏡在兩張之間補間。</p>
+<ul><li class="ok">兩分鐘內角色完全一致，接縫無跳格</li><li>多一步畫影格（13 張約 9 分鐘），可單張重畫</li><li class="warn">用 Sulphur 時，相鄰影格的地點、姿勢不要跳太大，否則會出現半透明疊影</li></ul></div>
+</div>
+<h3>關鍵影格成片取樣（40 歲，12 鏡）</h3>
+<div class="strip"><img src="img/v40.jpg" alt="關鍵影格成片取樣"></div>
+<h3>鏡頭接縫：上一鏡結尾 → 下一鏡開頭</h3>
+<div class="strip"><img src="img/seam40.jpg" alt="鏡頭接縫"></div>
+</div></section>
+
+<section class="band" id="files"><div class="wrap">
+<h2>檔案在哪裡</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>內容</th><th>位置（SwarmUI 資料夾下）</th></tr></thead>
+<tbody>
+<tr><td>成片</td><td><code>Output/local/h3studio/storyboard_&lt;工作ID&gt;_&lt;時間&gt;.mp4</code></td></tr>
+<tr><td>每鏡片段、關鍵影格、參考圖</td><td><code>Output/local/raw/&lt;日期&gt;/</code></td></tr>
+<tr><td>存檔的分鏡</td><td><code>Output/local/h3studio/storyboards/&lt;名稱&gt;.json</code></td></tr>
+<tr><td>LLM 寫的分鏡（自動存）</td><td><code>Output/local/h3studio/storyboards/plan_&lt;ID&gt;.json</code></td></tr>
+<tr><td>LLM 連線設定</td><td><code>Data/H3Studio/llm.json</code></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band alt" id="fix"><div class="wrap">
+<h2>疑難排解</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>狀況</th><th>原因</th><th>處理</th></tr></thead>
+<tbody>
+<tr><td>工作顯示「中斷（SwarmUI 重啟）」</td><td>生成中重啟了 SwarmUI</td><td>重新按「開始生成影片」；已完成的片段仍在 Output</td></tr>
+<tr><td>路人、店員臉部崩壞或換性別</td><td>人物不在首尾影格裡，加上 640 解析度</td><td>分鏡只寫主角；或改用關鍵影格把配角畫進去；或改 960×544</td></tr>
+<tr><td>角色服裝、髮型中途改變</td><td>文字接力換場景時重新詮釋角色</td><td>角色描述寫得更具體；長片改用關鍵影格模式</td></tr>
+<tr><td>生成報 shape 錯誤</td><td>寬或高不是 32 的倍數（例如 528）</td><td>用 352、544、704 這類數值</td></tr>
+<tr><td>H3-Image 記憶體不足</td><td>放了兩張以上參考圖</td><td>12 GB 只能放一張角色參考圖</td></tr>
+<tr><td>寫分鏡很慢或卡住</td><td>LLM 在 CPU 上跑，閒置 10 分鐘後會休眠</td><td>第一次等 1–2 分鐘載入；可按「取消」重來</td></tr>
+<tr><td>後段鏡頭動作重複</td><td>LLM 重複（Qwen 較常見）</td><td>規劃器會自動改寫重複鏡頭；仍有就改用 Gemma，或對該鏡按「重寫」</td></tr>
+<tr><td>畫面出現半透明人影、同一人出現兩次</td><td>Sulphur 遇到首尾影格差太多，直接淡入淡出</td><td>中間多加一鏡過渡，或把結尾畫面改成只換一件事；或改用「一般」(pruned)</td></tr>
+<tr><td>影格狀態一直「排隊中」</td><td>GPU 正在跑其他影片工作</td><td>等它跑完會自動開始；不用重按</td></tr>
+<tr><td>LLM 寫的分鏡沒有開場／結尾畫面</td><td>SwarmUI 跑的是舊版擴充（改程式後沒重建）</td><td>刪掉 <code>src/bin/extensions/SwarmExtensionH3Studio</code> 和 <code>src/obj/extensions/SwarmExtensionH3Studio</code>，再 <code>systemctl --user restart swarmui</code></td></tr>
+</tbody></table></div>
+</div></section>
+
+<script>
+{
+const rows=[
+ {n:'30 秒短片',s:[0.5,0,6]},
+ {n:'2 分鐘（文字）',s:[3.75,0,25]},
+ {n:'2 分鐘（影格）',s:[0,8,19]},
+ {n:'5 分鐘（文字）',s:[9,0,60]},
+];
+const col=['var(--mut)','var(--ok)','var(--red)'];
+const mx=Math.max(...rows.map(r=>r.s.reduce((a,b)=>a+b,0)));
+document.getElementById('bars').innerHTML=rows.map(r=>{const t=r.s.reduce((a,b)=>a+b,0);return `<div class="bar"><div>${r.n}</div><div class="track">${r.s.map((v,i)=>v?`<i style="width:${v/mx*100}%;background:${col[i]}"></i>`:'').join('')}</div><div class="v">約 ${Math.round(t)} 分</div></div>`}).join('');
+}
+</script>
+</body>
+</html>

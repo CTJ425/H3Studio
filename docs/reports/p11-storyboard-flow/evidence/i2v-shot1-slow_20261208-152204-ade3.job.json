@@ -1,0 +1,64 @@
+{
+  "id": "20261208-152204-ade3",
+  "spec": {
+    "backend": "ComfyUi",
+    "model_dir_override": null,
+    "diffusion_model": "ltx25_uncensored_v1.1-Q4_K_M.gguf",
+    "text_encoder": "gemma4_12b_ltx25_uncensored-Q4_K_M.gguf",
+    "video_vae": "ltx25_uncensored_video_vae.safetensors",
+    "audio_vae": "ltx25_uncensored_audio_vae.safetensors",
+    "mode": "Fl2va",
+    "segments": [
+      {
+        "prompt": "[VISUAL]\nA wide 3D animation shot in a lush backyard garden during golden hour. A young German Shepherd puppy with a black and brown coat, a black muzzle, and floppy ears, wearing a red collar, is frantically chasing a glowing golden butterfly. The puppy scrambles up the rough, textured bark of a massive oak tree. Warm, amber sunlight filters through the leaves, creating a magical cinematic atmosphere. The camera pans slightly to follow the puppy's upward movement.\n\n[SPEECH]\nNone\n\n[SOUNDS]\nRustling leaves, the frantic paws of the puppy scratching against tree bark, distant birds chirping, unscored.",
+        "frames": 121
+      }
+    ],
+    "width": 640,
+    "height": 384,
+    "scheduler_points": null,
+    "seed": 1798696896886,
+    "rough_mode": "Exact",
+    "loras": [],
+    "keyframes": [
+      "C:\\Users\\Ivan\\AppData\\Roaming\\com.h3studio.app\\storyboards\\sb_1796713688629\\previews\\shot_1796713720984_1_1_1796713898511.png"
+    ],
+    "last_image": null,
+    "reference_audio": null,
+    "kv_cache_mib": null,
+    "output_format": "Webm",
+    "output_stem": "sb_sb179671_s001_f_24871"
+  },
+  "settings_snapshot": {
+    "exe_path": "G:\\h3\\h3-ncnn-vulkan-20261201-windows\\h3-ncnn-vulkan.exe",
+    "model_dir": "G:\\h3\\h3-ncnn-vulkan-20261201-windows\\models\\h3",
+    "lora_dir": null,
+    "comfy_model_dir": "G:\\comfy-models",
+    "comfy_api_url": "http://127.0.0.1:7821",
+    "comfy_profile": "Wildersa",
+    "comfy_opt_root": null,
+    "llm_exe_path": null,
+    "llm_model_path": "G:\\comfy-models\\llm\\gemma-4-12B-it-heretic-Q4_K_M.gguf",
+    "llm_use_gpu": true,
+    "gpu_index": 0,
+    "ram_budget_mib": 0,
+    "vram_budget_mib": 9216,
+    "weight_tmpdir": "G:\\h3\\tmp",
+    "output_dir": "G:\\h3\\out"
+  },
+  "command_display": "POST http://127.0.0.1:7821/prompt | mode=fl2va | diffusion=ltx25_uncensored_v1.1-Q4_K_M.gguf | clip=gemma4_12b_ltx25_uncensored-Q4_K_M.gguf | vae=ltx25_uncensored_video_vae.safetensors | audio_vae=ltx25_uncensored_audio_vae.safetensors | 640x384x121 | seed=1798696896886 | first=C:\\Users\\Ivan\\AppData\\Roaming\\com.h3studio.app\\storyboards\\sb_1796713688629\\previews\\shot_1796713720984_1_1_1796713898511.png",
+  "output_path": "G:\\h3\\out\\sb_sb179671_s001_f_24871.mp4",
+  "state": "Succeeded",
+  "created_at_ms": 1796714524875,
+  "started_at_ms": 1796714524882,
+  "finished_at_ms": 1796715452182,
+  "exit_code": 0,
+  "failure": null,
+  "last_progress": {
+    "stage": "ComfyUI SaveVideo",
+    "step": 8,
+    "total": 8,
+    "elapsed_ms": 925842,
+    "eta_ms": 0
+  }
+}

@@ -1,0 +1,47 @@
+{"stream":"Stdout","text":"[ComfyUI] Submitting workflow to http://127.0.0.1:7821/prompt ...","timestamp_ms":1796713283570}
+{"stream":"Stdout","text":"[ComfyUI] Queued prompt_id=5d05feff-1ea6-4e81-948f-1325fa03f8d0, waiting for GPU execution...","timestamp_ms":1796713283572}
+{"stream":"Stdout","text":"[ComfyUI] node VAELoader","timestamp_ms":1796713287240}
+{"stream":"Stdout","text":"[ComfyUI] node ManualSigmas","timestamp_ms":1796713287931}
+{"stream":"Stdout","text":"[ComfyUI] node KSamplerSelect","timestamp_ms":1796713287931}
+{"stream":"Stdout","text":"[ComfyUI] node RandomNoise","timestamp_ms":1796713287932}
+{"stream":"Stdout","text":"[ComfyUI] node EmptyLTXVLatentVideo","timestamp_ms":1796713287933}
+{"stream":"Stdout","text":"[ComfyUI] node VAELoader","timestamp_ms":1796713287936}
+{"stream":"Stdout","text":"[ComfyUI] node LTXVEmptyLatentAudio","timestamp_ms":1796713288212}
+{"stream":"Stdout","text":"[ComfyUI] node LTXVConcatAVLatent","timestamp_ms":1796713288212}
+{"stream":"Stdout","text":"[ComfyUI] node CLIPLoaderGGUF","timestamp_ms":1796713288212}
+{"stream":"Stdout","text":"[ComfyUI] node CLIPTextEncode","timestamp_ms":1796713290096}
+{"stream":"Stdout","text":"[ComfyUI] Still running (10s elapsed)...","timestamp_ms":1796713294007}
+{"stream":"Stdout","text":"[ComfyUI] Still running (20s elapsed)...","timestamp_ms":1796713304078}
+{"stream":"Stdout","text":"[ComfyUI] Still running (30s elapsed)...","timestamp_ms":1796713314134}
+{"stream":"Stdout","text":"[ComfyUI] Still running (40s elapsed)...","timestamp_ms":1796713324193}
+{"stream":"Stdout","text":"[ComfyUI] Still running (50s elapsed)...","timestamp_ms":1796713334240}
+{"stream":"Stdout","text":"[ComfyUI] node CLIPTextEncode","timestamp_ms":1796713337282}
+{"stream":"Stdout","text":"[ComfyUI] Still running (60s elapsed)...","timestamp_ms":1796713344308}
+{"stream":"Stdout","text":"[ComfyUI] Still running (70s elapsed)...","timestamp_ms":1796713354363}
+{"stream":"Stdout","text":"[ComfyUI] Still running (80s elapsed)...","timestamp_ms":1796713364409}
+{"stream":"Stdout","text":"[ComfyUI] Still running (90s elapsed)...","timestamp_ms":1796713374437}
+{"stream":"Stdout","text":"[ComfyUI] node LTXVConditioning","timestamp_ms":1796713378665}
+{"stream":"Stdout","text":"[ComfyUI] node UnetLoaderGGUF","timestamp_ms":1796713378665}
+{"stream":"Stdout","text":"[ComfyUI] node CFGGuider","timestamp_ms":1796713379253}
+{"stream":"Stdout","text":"[ComfyUI] node SamplerCustomAdvanced","timestamp_ms":1796713379253}
+{"stream":"Stdout","text":"[ComfyUI] Still running (100s elapsed)...","timestamp_ms":1796713384485}
+{"stream":"Stdout","text":"[ComfyUI] Still running (110s elapsed)...","timestamp_ms":1796713394530}
+{"stream":"Stdout","text":"[ComfyUI] step 1/8","timestamp_ms":1796713395483}
+{"stream":"Stdout","text":"[ComfyUI] step 2/8","timestamp_ms":1796713401069}
+{"stream":"Stdout","text":"[ComfyUI] Still running (121s elapsed)...","timestamp_ms":1796713404591}
+{"stream":"Stdout","text":"[ComfyUI] step 3/8","timestamp_ms":1796713406374}
+{"stream":"Stdout","text":"[ComfyUI] step 4/8","timestamp_ms":1796713411684}
+{"stream":"Stdout","text":"[ComfyUI] Still running (131s elapsed)...","timestamp_ms":1796713414631}
+{"stream":"Stdout","text":"[ComfyUI] step 5/8","timestamp_ms":1796713416992}
+{"stream":"Stdout","text":"[ComfyUI] step 6/8","timestamp_ms":1796713422299}
+{"stream":"Stdout","text":"[ComfyUI] Still running (141s elapsed)...","timestamp_ms":1796713424683}
+{"stream":"Stdout","text":"[ComfyUI] step 7/8","timestamp_ms":1796713427604}
+{"stream":"Stdout","text":"[ComfyUI] step 8/8","timestamp_ms":1796713432893}
+{"stream":"Stdout","text":"[ComfyUI] node LTXVSeparateAVLatent","timestamp_ms":1796713432896}
+{"stream":"Stdout","text":"[ComfyUI] node VAEDecodeTiled","timestamp_ms":1796713432896}
+{"stream":"Stdout","text":"[ComfyUI] Still running (151s elapsed)...","timestamp_ms":1796713434740}
+{"stream":"Stdout","text":"[ComfyUI] node LTXVAudioVAEDecode","timestamp_ms":1796713435147}
+{"stream":"Stdout","text":"[ComfyUI] node CreateVideo","timestamp_ms":1796713435644}
+{"stream":"Stdout","text":"[ComfyUI] node SaveVideo","timestamp_ms":1796713435644}
+{"stream":"Stdout","text":"[ComfyUI] Completed! Downloading H3Studio_LTX25_00103_.mp4 -> G:\\h3\\out\\sb_sb179671_s002_pv_83562.mp4","timestamp_ms":1796713436754}
+{"stream":"Stdout","text":"[ComfyUI] Saved 76716 bytes to G:\\h3\\out\\sb_sb179671_s002_pv_83562.mp4","timestamp_ms":1796713436757}

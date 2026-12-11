@@ -1,0 +1,221 @@
+{"stream":"Stdout","text":"[ComfyUI] Uploading first_frame: C:\\Users\\Ivan\\AppData\\Roaming\\com.h3studio.app\\storyboards\\sb_1796713688629\\previews\\shot_1796713720984_1_3_1796714523842.png ...","timestamp_ms":1796716440499}
+{"stream":"Stdout","text":"[ComfyUI] Uploaded first_frame -> shot_1796713720984_1_3_1796714523842.png","timestamp_ms":1796716440503}
+{"stream":"Stdout","text":"[ComfyUI] Submitting workflow to http://127.0.0.1:7821/prompt ...","timestamp_ms":1796716440504}
+{"stream":"Stdout","text":"[ComfyUI] Queued prompt_id=4b9a1102-4bc3-40ec-a4b6-c5c8e55b7793, waiting for GPU execution...","timestamp_ms":1796716440512}
+{"stream":"Stdout","text":"[ComfyUI] node VAELoader","timestamp_ms":1796716445731}
+{"stream":"Stdout","text":"[ComfyUI] node ManualSigmas","timestamp_ms":1796716446646}
+{"stream":"Stdout","text":"[ComfyUI] node KSamplerSelect","timestamp_ms":1796716446646}
+{"stream":"Stdout","text":"[ComfyUI] node RandomNoise","timestamp_ms":1796716446647}
+{"stream":"Stdout","text":"[ComfyUI] node EmptyLTXVLatentVideo","timestamp_ms":1796716446648}
+{"stream":"Stdout","text":"[ComfyUI] node LoadImage","timestamp_ms":1796716446649}
+{"stream":"Stdout","text":"[ComfyUI] node LTXVImgToVideoInplace","timestamp_ms":1796716446669}
+{"stream":"Stdout","text":"[ComfyUI] node VAELoader","timestamp_ms":1796716447151}
+{"stream":"Stdout","text":"[ComfyUI] node LTXVEmptyLatentAudio","timestamp_ms":1796716447520}
+{"stream":"Stdout","text":"[ComfyUI] node LTXVConcatAVLatent","timestamp_ms":1796716447521}
+{"stream":"Stdout","text":"[ComfyUI] node CLIPLoaderGGUF","timestamp_ms":1796716447522}
+{"stream":"Stdout","text":"[ComfyUI] node CLIPTextEncode","timestamp_ms":1796716450615}
+{"stream":"Stdout","text":"[ComfyUI] Still running (10s elapsed)...","timestamp_ms":1796716450666}
+{"stream":"Stdout","text":"[ComfyUI] Still running (20s elapsed)...","timestamp_ms":1796716460707}
+{"stream":"Stdout","text":"[ComfyUI] Still running (30s elapsed)...","timestamp_ms":1796716470769}
+{"stream":"Stdout","text":"[ComfyUI] Still running (40s elapsed)...","timestamp_ms":1796716480850}
+{"stream":"Stdout","text":"[ComfyUI] Still running (50s elapsed)...","timestamp_ms":1796716490898}
+{"stream":"Stdout","text":"[ComfyUI] Still running (60s elapsed)...","timestamp_ms":1796716500961}
+{"stream":"Stdout","text":"[ComfyUI] Still running (70s elapsed)...","timestamp_ms":1796716511020}
+{"stream":"Stdout","text":"[ComfyUI] node CLIPTextEncode","timestamp_ms":1796716513245}
+{"stream":"Stdout","text":"[ComfyUI] Still running (80s elapsed)...","timestamp_ms":1796716521285}
+{"stream":"Stdout","text":"[ComfyUI] Still running (90s elapsed)...","timestamp_ms":1796716531320}
+{"stream":"Stdout","text":"[ComfyUI] Still running (100s elapsed)...","timestamp_ms":1796716541386}
+{"stream":"Stdout","text":"[ComfyUI] Still running (110s elapsed)...","timestamp_ms":1796716551447}
+{"stream":"Stdout","text":"[ComfyUI] Still running (121s elapsed)...","timestamp_ms":1796716561510}
+{"stream":"Stdout","text":"[ComfyUI] node LTXVConditioning","timestamp_ms":1796716568065}
+{"stream":"Stdout","text":"[ComfyUI] node UnetLoaderGGUF","timestamp_ms":1796716568067}
+{"stream":"Stdout","text":"[ComfyUI] node CFGGuider","timestamp_ms":1796716569311}
+{"stream":"Stdout","text":"[ComfyUI] node SamplerCustomAdvanced","timestamp_ms":1796716569312}
+{"stream":"Stdout","text":"[ComfyUI] Still running (131s elapsed)...","timestamp_ms":1796716571542}
+{"stream":"Stdout","text":"[ComfyUI] Still running (141s elapsed)...","timestamp_ms":1796716581606}
+{"stream":"Stdout","text":"[ComfyUI] Still running (151s elapsed)...","timestamp_ms":1796716591665}
+{"stream":"Stdout","text":"[ComfyUI] Still running (161s elapsed)...","timestamp_ms":1796716601714}
+{"stream":"Stdout","text":"[ComfyUI] Still running (171s elapsed)...","timestamp_ms":1796716611772}
+{"stream":"Stdout","text":"[ComfyUI] Still running (181s elapsed)...","timestamp_ms":1796716621835}
+{"stream":"Stdout","text":"[ComfyUI] Still running (191s elapsed)...","timestamp_ms":1796716631896}
+{"stream":"Stdout","text":"[ComfyUI] Still running (201s elapsed)...","timestamp_ms":1796716641947}
+{"stream":"Stdout","text":"[ComfyUI] Still running (211s elapsed)...","timestamp_ms":1796716652009}
+{"stream":"Stdout","text":"[ComfyUI] Still running (221s elapsed)...","timestamp_ms":1796716662072}
+{"stream":"Stdout","text":"[ComfyUI] Still running (231s elapsed)...","timestamp_ms":1796716672119}
+{"stream":"Stdout","text":"[ComfyUI] Still running (241s elapsed)...","timestamp_ms":1796716682182}
+{"stream":"Stdout","text":"[ComfyUI] Still running (251s elapsed)...","timestamp_ms":1796716692241}
+{"stream":"Stdout","text":"[ComfyUI] Still running (261s elapsed)...","timestamp_ms":1796716702303}
+{"stream":"Stdout","text":"[ComfyUI] Still running (271s elapsed)...","timestamp_ms":1796716712369}
+{"stream":"Stdout","text":"[ComfyUI] step 1/8","timestamp_ms":1796716721337}
+{"stream":"Stdout","text":"[ComfyUI] Still running (281s elapsed)...","timestamp_ms":1796716722431}
+{"stream":"Stdout","text":"[ComfyUI] Still running (291s elapsed)...","timestamp_ms":1796716732495}
+{"stream":"Stdout","text":"[ComfyUI] Still running (302s elapsed)...","timestamp_ms":1796716742553}
+{"stream":"Stdout","text":"[ComfyUI] Still running (312s elapsed)...","timestamp_ms":1796716752602}
+{"stream":"Stdout","text":"[ComfyUI] Still running (322s elapsed)...","timestamp_ms":1796716762663}
+{"stream":"Stdout","text":"[ComfyUI] Still running (332s elapsed)...","timestamp_ms":1796716772726}
+{"stream":"Stdout","text":"[ComfyUI] Still running (342s elapsed)...","timestamp_ms":1796716782789}
+{"stream":"Stdout","text":"[ComfyUI] Still running (352s elapsed)...","timestamp_ms":1796716792869}
+{"stream":"Stdout","text":"[ComfyUI] Still running (362s elapsed)...","timestamp_ms":1796716802933}
+{"stream":"Stdout","text":"[ComfyUI] Still running (372s elapsed)...","timestamp_ms":1796716812993}
+{"stream":"Stdout","text":"[ComfyUI] Still running (382s elapsed)...","timestamp_ms":1796716823057}
+{"stream":"Stdout","text":"[ComfyUI] Still running (392s elapsed)...","timestamp_ms":1796716833111}
+{"stream":"Stdout","text":"[ComfyUI] Still running (402s elapsed)...","timestamp_ms":1796716843182}
+{"stream":"Stdout","text":"[ComfyUI] Still running (412s elapsed)...","timestamp_ms":1796716853242}
+{"stream":"Stdout","text":"[ComfyUI] Still running (422s elapsed)...","timestamp_ms":1796716863307}
+{"stream":"Stdout","text":"[ComfyUI] Still running (432s elapsed)...","timestamp_ms":1796716873369}
+{"stream":"Stdout","text":"[ComfyUI] Still running (442s elapsed)...","timestamp_ms":1796716883430}
+{"stream":"Stdout","text":"[ComfyUI] Still running (452s elapsed)...","timestamp_ms":1796716893494}
+{"stream":"Stdout","text":"[ComfyUI] Still running (463s elapsed)...","timestamp_ms":1796716903556}
+{"stream":"Stdout","text":"[ComfyUI] Still running (473s elapsed)...","timestamp_ms":1796716913618}
+{"stream":"Stdout","text":"[ComfyUI] Still running (483s elapsed)...","timestamp_ms":1796716923676}
+{"stream":"Stdout","text":"[ComfyUI] Still running (493s elapsed)...","timestamp_ms":1796716933738}
+{"stream":"Stdout","text":"[ComfyUI] Still running (503s elapsed)...","timestamp_ms":1796716943806}
+{"stream":"Stdout","text":"[ComfyUI] step 2/8","timestamp_ms":1796716948126}
+{"stream":"Stdout","text":"[ComfyUI] Still running (513s elapsed)...","timestamp_ms":1796716953883}
+{"stream":"Stdout","text":"[ComfyUI] Still running (523s elapsed)...","timestamp_ms":1796716963946}
+{"stream":"Stdout","text":"[ComfyUI] Still running (533s elapsed)...","timestamp_ms":1796716974008}
+{"stream":"Stdout","text":"[ComfyUI] Still running (543s elapsed)...","timestamp_ms":1796716984060}
+{"stream":"Stdout","text":"[ComfyUI] Still running (553s elapsed)...","timestamp_ms":1796716994123}
+{"stream":"Stdout","text":"[ComfyUI] Still running (563s elapsed)...","timestamp_ms":1796717004175}
+{"stream":"Stdout","text":"[ComfyUI] Still running (573s elapsed)...","timestamp_ms":1796717014219}
+{"stream":"Stdout","text":"[ComfyUI] Still running (583s elapsed)...","timestamp_ms":1796717024283}
+{"stream":"Stdout","text":"[ComfyUI] Still running (593s elapsed)...","timestamp_ms":1796717034347}
+{"stream":"Stdout","text":"[ComfyUI] Still running (603s elapsed)...","timestamp_ms":1796717044406}
+{"stream":"Stdout","text":"[ComfyUI] Still running (613s elapsed)...","timestamp_ms":1796717054469}
+{"stream":"Stdout","text":"[ComfyUI] Still running (624s elapsed)...","timestamp_ms":1796717064528}
+{"stream":"Stdout","text":"[ComfyUI] Still running (634s elapsed)...","timestamp_ms":1796717074597}
+{"stream":"Stdout","text":"[ComfyUI] Still running (644s elapsed)...","timestamp_ms":1796717084658}
+{"stream":"Stdout","text":"[ComfyUI] Still running (654s elapsed)...","timestamp_ms":1796717094713}
+{"stream":"Stdout","text":"[ComfyUI] Still running (664s elapsed)...","timestamp_ms":1796717104793}
+{"stream":"Stdout","text":"[ComfyUI] Still running (674s elapsed)...","timestamp_ms":1796717114857}
+{"stream":"Stdout","text":"[ComfyUI] Still running (684s elapsed)...","timestamp_ms":1796717124936}
+{"stream":"Stdout","text":"[ComfyUI] Still running (694s elapsed)...","timestamp_ms":1796717134983}
+{"stream":"Stdout","text":"[ComfyUI] Still running (704s elapsed)...","timestamp_ms":1796717145033}
+{"stream":"Stdout","text":"[ComfyUI] Still running (714s elapsed)...","timestamp_ms":1796717155094}
+{"stream":"Stdout","text":"[ComfyUI] Still running (724s elapsed)...","timestamp_ms":1796717165157}
+{"stream":"Stdout","text":"[ComfyUI] step 3/8","timestamp_ms":1796717174790}
+{"stream":"Stdout","text":"[ComfyUI] Still running (734s elapsed)...","timestamp_ms":1796717175220}
+{"stream":"Stdout","text":"[ComfyUI] Still running (744s elapsed)...","timestamp_ms":1796717185287}
+{"stream":"Stdout","text":"[ComfyUI] Still running (754s elapsed)...","timestamp_ms":1796717195349}
+{"stream":"Stdout","text":"[ComfyUI] Still running (764s elapsed)...","timestamp_ms":1796717205394}
+{"stream":"Stdout","text":"[ComfyUI] Still running (774s elapsed)...","timestamp_ms":1796717215430}
+{"stream":"Stdout","text":"[ComfyUI] Still running (784s elapsed)...","timestamp_ms":1796717225459}
+{"stream":"Stdout","text":"[ComfyUI] Still running (794s elapsed)...","timestamp_ms":1796717235496}
+{"stream":"Stdout","text":"[ComfyUI] Still running (805s elapsed)...","timestamp_ms":1796717245530}
+{"stream":"Stdout","text":"[ComfyUI] Still running (815s elapsed)...","timestamp_ms":1796717255577}
+{"stream":"Stdout","text":"[ComfyUI] Still running (825s elapsed)...","timestamp_ms":1796717265631}
+{"stream":"Stdout","text":"[ComfyUI] Still running (835s elapsed)...","timestamp_ms":1796717275699}
+{"stream":"Stdout","text":"[ComfyUI] Still running (845s elapsed)...","timestamp_ms":1796717285735}
+{"stream":"Stdout","text":"[ComfyUI] Still running (855s elapsed)...","timestamp_ms":1796717295779}
+{"stream":"Stdout","text":"[ComfyUI] Still running (865s elapsed)...","timestamp_ms":1796717305807}
+{"stream":"Stdout","text":"[ComfyUI] Still running (875s elapsed)...","timestamp_ms":1796717315847}
+{"stream":"Stdout","text":"[ComfyUI] Still running (885s elapsed)...","timestamp_ms":1796717325874}
+{"stream":"Stdout","text":"[ComfyUI] Still running (895s elapsed)...","timestamp_ms":1796717335915}
+{"stream":"Stdout","text":"[ComfyUI] Still running (905s elapsed)...","timestamp_ms":1796717345946}
+{"stream":"Stdout","text":"[ComfyUI] Still running (915s elapsed)...","timestamp_ms":1796717356002}
+{"stream":"Stdout","text":"[ComfyUI] Still running (925s elapsed)...","timestamp_ms":1796717366033}
+{"stream":"Stdout","text":"[ComfyUI] Still running (935s elapsed)...","timestamp_ms":1796717376080}
+{"stream":"Stdout","text":"[ComfyUI] step 4/8","timestamp_ms":1796717382782}
+{"stream":"Stdout","text":"[ComfyUI] Still running (945s elapsed)...","timestamp_ms":1796717386138}
+{"stream":"Stdout","text":"[ComfyUI] Still running (955s elapsed)...","timestamp_ms":1796717396193}
+{"stream":"Stdout","text":"[ComfyUI] Still running (965s elapsed)...","timestamp_ms":1796717406237}
+{"stream":"Stdout","text":"[ComfyUI] Still running (975s elapsed)...","timestamp_ms":1796717416301}
+{"stream":"Stdout","text":"[ComfyUI] Still running (985s elapsed)...","timestamp_ms":1796717426378}
+{"stream":"Stdout","text":"[ComfyUI] Still running (995s elapsed)...","timestamp_ms":1796717436457}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1006s elapsed)...","timestamp_ms":1796717446518}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1016s elapsed)...","timestamp_ms":1796717456582}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1026s elapsed)...","timestamp_ms":1796717466633}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1036s elapsed)...","timestamp_ms":1796717476675}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1046s elapsed)...","timestamp_ms":1796717486710}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1056s elapsed)...","timestamp_ms":1796717496760}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1066s elapsed)...","timestamp_ms":1796717506803}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1076s elapsed)...","timestamp_ms":1796717516854}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1086s elapsed)...","timestamp_ms":1796717526913}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1096s elapsed)...","timestamp_ms":1796717536973}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1106s elapsed)...","timestamp_ms":1796717547021}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1116s elapsed)...","timestamp_ms":1796717557086}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1126s elapsed)...","timestamp_ms":1796717567135}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1136s elapsed)...","timestamp_ms":1796717577197}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1146s elapsed)...","timestamp_ms":1796717587238}
+{"stream":"Stdout","text":"[ComfyUI] step 5/8","timestamp_ms":1796717589212}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1156s elapsed)...","timestamp_ms":1796717597287}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1166s elapsed)...","timestamp_ms":1796717607345}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1176s elapsed)...","timestamp_ms":1796717617392}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1186s elapsed)...","timestamp_ms":1796717627431}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1196s elapsed)...","timestamp_ms":1796717637490}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1207s elapsed)...","timestamp_ms":1796717647556}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1217s elapsed)...","timestamp_ms":1796717657576}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1227s elapsed)...","timestamp_ms":1796717667629}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1237s elapsed)...","timestamp_ms":1796717677670}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1247s elapsed)...","timestamp_ms":1796717687707}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1257s elapsed)...","timestamp_ms":1796717697753}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1267s elapsed)...","timestamp_ms":1796717707791}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1277s elapsed)...","timestamp_ms":1796717717841}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1287s elapsed)...","timestamp_ms":1796717727876}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1297s elapsed)...","timestamp_ms":1796717737919}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1307s elapsed)...","timestamp_ms":1796717747967}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1317s elapsed)...","timestamp_ms":1796717758018}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1327s elapsed)...","timestamp_ms":1796717768077}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1337s elapsed)...","timestamp_ms":1796717778118}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1347s elapsed)...","timestamp_ms":1796717788171}
+{"stream":"Stdout","text":"[ComfyUI] step 6/8","timestamp_ms":1796717795683}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1357s elapsed)...","timestamp_ms":1796717798199}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1367s elapsed)...","timestamp_ms":1796717808246}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1377s elapsed)...","timestamp_ms":1796717818299}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1387s elapsed)...","timestamp_ms":1796717828325}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1397s elapsed)...","timestamp_ms":1796717838361}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1407s elapsed)...","timestamp_ms":1796717848413}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1417s elapsed)...","timestamp_ms":1796717858455}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1428s elapsed)...","timestamp_ms":1796717868526}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1438s elapsed)...","timestamp_ms":1796717878578}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1448s elapsed)...","timestamp_ms":1796717888622}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1458s elapsed)...","timestamp_ms":1796717898681}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1468s elapsed)...","timestamp_ms":1796717908737}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1478s elapsed)...","timestamp_ms":1796717918766}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1488s elapsed)...","timestamp_ms":1796717928814}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1498s elapsed)...","timestamp_ms":1796717938851}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1508s elapsed)...","timestamp_ms":1796717948909}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1518s elapsed)...","timestamp_ms":1796717958962}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1528s elapsed)...","timestamp_ms":1796717969015}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1538s elapsed)...","timestamp_ms":1796717979061}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1548s elapsed)...","timestamp_ms":1796717989108}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1558s elapsed)...","timestamp_ms":1796717999158}
+{"stream":"Stdout","text":"[ComfyUI] step 7/8","timestamp_ms":1796718002065}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1568s elapsed)...","timestamp_ms":1796718009193}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1578s elapsed)...","timestamp_ms":1796718019254}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1588s elapsed)...","timestamp_ms":1796718029304}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1598s elapsed)...","timestamp_ms":1796718039366}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1608s elapsed)...","timestamp_ms":1796718049430}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1618s elapsed)...","timestamp_ms":1796718059492}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1629s elapsed)...","timestamp_ms":1796718069526}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1639s elapsed)...","timestamp_ms":1796718079570}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1649s elapsed)...","timestamp_ms":1796718089618}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1659s elapsed)...","timestamp_ms":1796718099677}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1669s elapsed)...","timestamp_ms":1796718109744}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1679s elapsed)...","timestamp_ms":1796718119817}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1689s elapsed)...","timestamp_ms":1796718129896}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1699s elapsed)...","timestamp_ms":1796718139958}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1709s elapsed)...","timestamp_ms":1796718150038}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1719s elapsed)...","timestamp_ms":1796718160115}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1729s elapsed)...","timestamp_ms":1796718170193}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1739s elapsed)...","timestamp_ms":1796718180271}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1749s elapsed)...","timestamp_ms":1796718190350}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1759s elapsed)...","timestamp_ms":1796718200427}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1769s elapsed)...","timestamp_ms":1796718210506}
+{"stream":"Stdout","text":"[ComfyUI] step 8/8","timestamp_ms":1796718219330}
+{"stream":"Stdout","text":"[ComfyUI] node LTXVSeparateAVLatent","timestamp_ms":1796718219336}
+{"stream":"Stdout","text":"[ComfyUI] node VAEDecodeTiled","timestamp_ms":1796718219338}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1780s elapsed)...","timestamp_ms":1796718220585}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1790s elapsed)...","timestamp_ms":1796718230662}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1800s elapsed)...","timestamp_ms":1796718240740}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1810s elapsed)...","timestamp_ms":1796718250805}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1820s elapsed)...","timestamp_ms":1796718260867}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1830s elapsed)...","timestamp_ms":1796718270920}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1840s elapsed)...","timestamp_ms":1796718280979}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1850s elapsed)...","timestamp_ms":1796718291043}
+{"stream":"Stdout","text":"[ComfyUI] node LTXVAudioVAEDecode","timestamp_ms":1796718299090}
+{"stream":"Stdout","text":"[ComfyUI] node CreateVideo","timestamp_ms":1796718300292}
+{"stream":"Stdout","text":"[ComfyUI] node SaveVideo","timestamp_ms":1796718300292}
+{"stream":"Stdout","text":"[ComfyUI] Still running (1860s elapsed)...","timestamp_ms":1796718301101}
+{"stream":"Stdout","text":"[ComfyUI] Completed! Downloading H3Studio_LTX25_00112_.mp4 -> G:\\h3\\out\\sb_sb179671_s003_f_40483.mp4","timestamp_ms":1796718303118}
+{"stream":"Stdout","text":"[ComfyUI] Saved 641337 bytes to G:\\h3\\out\\sb_sb179671_s003_f_40483.mp4","timestamp_ms":1796718303122}

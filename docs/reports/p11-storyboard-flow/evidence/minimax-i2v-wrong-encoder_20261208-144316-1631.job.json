@@ -1,0 +1,69 @@
+{
+  "id": "20261208-144316-1631",
+  "spec": {
+    "backend": "ComfyUi",
+    "model_dir_override": null,
+    "diffusion_model": "minimax_h3_fl2va_pruned-Q4_K.gguf",
+    "text_encoder": "qwen3-vl-32b-ultra-heretic-minimax-h3-q5_k_m.gguf",
+    "video_vae": "minimax_h3_video_vae_fp16.safetensors",
+    "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+    "mode": "Fl2va",
+    "segments": [
+      {
+        "prompt": "[VISUAL]\nClose-up on a thick oak branch. Cinematic 3D animation, high-fidelity fur, warm golden hour sunlight with dappled leaf shadows, lush backyard garden. Two different animals: on the left, a 3-month-old German Shepherd puppy with the classic black-and-tan coat: a black saddle on its back, tan legs, tan cheeks and a black muzzle, with soft floppy ears that hang down, wearing a small red collar; on the right, a small orange tabby kitten — clearly a cat, with a round feline face, short pointed upright cat ears, green cat eyes, long white whiskers and a thin striped tail. The kitten hops down from a higher branch and lands softly beside the puppy. The puppy turns its head and looks at the kitten with curious eyes; the kitten blinks back calmly.\n\n[SPEECH]\nNone\n\n[SOUNDS]\nSoft rustle of leaves, light paws landing on wood, distant birds, unscored.",
+        "frames": 22
+      }
+    ],
+    "width": 640,
+    "height": 384,
+    "scheduler_points": 4,
+    "seed": 1234,
+    "rough_mode": "Exact",
+    "loras": [
+      {
+        "path": "G:\\comfy-models\\loras\\minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+        "scale": 1.0
+      }
+    ],
+    "keyframes": [
+      "C:\\Users\\Ivan\\AppData\\Local\\Temp\\claude\\s\\755688812652\\scratchpad\\minimax-preview0.png"
+    ],
+    "last_image": null,
+    "reference_audio": null,
+    "kv_cache_mib": null,
+    "output_format": "Webm",
+    "output_stem": null
+  },
+  "settings_snapshot": {
+    "exe_path": "G:\\h3\\h3-ncnn-vulkan-20261201-windows\\h3-ncnn-vulkan.exe",
+    "model_dir": "G:\\h3\\h3-ncnn-vulkan-20261201-windows\\models\\h3",
+    "lora_dir": null,
+    "comfy_model_dir": "G:\\comfy-models",
+    "comfy_api_url": "http://127.0.0.1:7821",
+    "comfy_profile": "Wildersa",
+    "comfy_opt_root": null,
+    "llm_exe_path": null,
+    "llm_model_path": "G:\\comfy-models\\llm\\gemma-4-12B-it-heretic-Q4_K_M.gguf",
+    "llm_use_gpu": true,
+    "gpu_index": 0,
+    "ram_budget_mib": 0,
+    "vram_budget_mib": 9216,
+    "weight_tmpdir": "G:\\h3\\tmp",
+    "output_dir": "G:\\h3\\out"
+  },
+  "command_display": "POST http://127.0.0.1:7821/prompt | mode=fl2va | diffusion=minimax_h3_fl2va_pruned-Q4_K.gguf | clip=qwen3-vl-32b-ultra-heretic-minimax-h3-q5_k_m.gguf | vae=minimax_h3_video_vae_fp16.safetensors | audio_vae=minimax_h3_audio_vae_fp32.safetensors | 640x384x22 | seed=1234 | first=C:\\Users\\Ivan\\AppData\\Local\\Temp\\claude\\s\\755688812652\\scratchpad\\minimax-preview0.png",
+  "output_path": "G:\\h3\\out\\h3_20261208-144316-1631_1234.mp4",
+  "state": "Failed",
+  "created_at_ms": 1796712196287,
+  "started_at_ms": 1796712196289,
+  "finished_at_ms": 1796712200358,
+  "exit_code": 1,
+  "failure": "引擎非正常結束（結束碼 1）",
+  "last_progress": {
+    "stage": "ComfyUI MiniMaxH3ImageToVideo",
+    "step": 0,
+    "total": 0,
+    "elapsed_ms": 108,
+    "eta_ms": null
+  }
+}

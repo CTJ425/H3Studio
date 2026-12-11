@@ -1,0 +1,54 @@
+ComfyUI 方案 B (127.0.0.1:7821) GET /internal/logs, captured 2026-12-08 ~15:40 while the P11 LTX
+one-click production was rendering. The sidecar was restarted at 16:33, so the full log is gone;
+this is the excerpt filtered on model load/unload lines (B580, Total VRAM 11876 MB).
+
+Context: 15:19-15:22 = last LTX preview (9 frames, T2va, fast).
+         15:22-15:37 = shot 1 render (121 frames, Fl2va from preview) -> "Prompt executed in 00:15:20".
+         15:37-      = shot 2 render (121 frames, Fl2va).
+
+2026-12-08T15:19:22.895938 - [INFO] loaded partially; 7901.64 MB usable, 7859.45 MB loaded, 632.23 MB offloaded, 42.19 MB buffer reserved, lowvram patches: 0
+2026-12-08T15:20:10.804999 - [INFO] 0 models unloaded.
+2026-12-08T15:20:10.843499 - [INFO] Unloaded partially: 14.70 MB freed, 7844.75 MB remains loaded, 42.19 MB buffer reserved, lowvram patches: 0
+2026-12-08T15:20:54.747372 - [INFO] Requested to load LTXAV
+2026-12-08T15:21:09.580633 - [INFO] loaded partially; 9008.44 MB usable, 8999.42 MB loaded, 4637.11 MB offloaded, 9.02 MB buffer reserved, lowvram patches: 0
+2026-12-08T15:21:56.706701 - [INFO] Requested to load CausalDiffusionVAE
+2026-12-08T15:21:57.305898 - [INFO] Unloaded partially: 1511.08 MB freed, 7488.34 MB remains loaded, 9.03 MB buffer reserved, lowvram patches: 0
+2026-12-08T15:21:57.912421 - [INFO] loaded completely;  1403.92 MB loaded, full load: True
+2026-12-08T15:22:01.335560 - [INFO] Requested to load AudioVAE
+2026-12-08T15:22:01.696733 - [INFO] Unloaded partially: 644.59 MB freed, 6843.74 MB remains loaded, 13.14 MB buffer reserved, lowvram patches: 0
+2026-12-08T15:22:02.073740 - [INFO] loaded completely;  693.46 MB loaded, full load: True
+2026-12-08T15:22:02.418258 - [INFO] Prompt executed in 164.95 seconds
+--- shot 1 (Fl2va, 121 frames) ---
+2026-12-08T15:22:11.844694 - [INFO] VAE load device: xpu:0, offload device: cpu, dtype: torch.bfloat16
+2026-12-08T15:22:12.126149 - [INFO] Requested to load CausalDiffusionVAE          <- LTXVImgToVideoInplace encodes the first frame BEFORE sampling
+2026-12-08T15:22:12.525973 - [INFO] loaded completely;  1403.92 MB loaded, full load: True
+2026-12-08T15:22:13.968765 - [INFO] VAE load device: xpu:0, offload device: cpu, dtype: torch.float32
+2026-12-08T15:22:17.250553 - [INFO] CLIP/text encoder model load device: xpu:0, offload device: cpu, current: cpu, dtype: torch.float16
+2026-12-08T15:22:17.264572 - [INFO] Requested to load LTXAVTEModel_              <- Gemma-4 12B text encoder
+2026-12-08T15:22:22.163752 - [INFO] loaded partially; 7901.64 MB usable, 7859.45 MB loaded, 632.23 MB offloaded, 42.19 MB buffer reserved, lowvram patches: 0
+2026-12-08T15:23:14.237166 - [INFO] 0 models unloaded.                             <- second CLIPTextEncode (empty negative)
+2026-12-08T15:23:14.253600 - [INFO] Unloaded partially: 14.70 MB freed, 7844.75 MB remains loaded, 42.19 MB buffer reserved, lowvram patches: 0
+2026-12-08T15:24:03.710383 - [INFO] Requested to load LTXAV                       <- diffusion model; text encoder still ~7.8 GB "loaded"
+2026-12-08T15:24:12.320313 - [INFO] loaded partially; 9004.56 MB usable, 8995.55 MB loaded, 4640.98 MB offloaded, 9.02 MB buffer reserved, lowvram patches: 0
+2026-12-08T15:36:06.112707 - [INFO] Requested to load CausalDiffusionVAE          <- sampling took ~12 min (8 steps, ~87-95 s/step)
+2026-12-08T15:36:06.836905 - [INFO] Unloaded partially: 3262.55 MB freed, 5732.99 MB remains loaded, 32.02 MB buffer reserved, lowvram patches: 0
+2026-12-08T15:36:07.182854 - [INFO] loaded completely;  1403.92 MB loaded, full load: True
+2026-12-08T15:37:14.675258 - [INFO] Requested to load AudioVAE
+2026-12-08T15:37:15.286090 - [INFO] loaded completely;  693.46 MB loaded, full load: True
+2026-12-08T15:37:31.870355 - [INFO] Prompt executed in 00:15:20
+--- shot 2 (Fl2va, 121 frames): same pattern ---
+2026-12-08T15:37:39.258143 - [INFO] VAE load device: xpu:0, offload device: cpu, dtype: torch.bfloat16
+2026-12-08T15:37:39.518676 - [INFO] Requested to load CausalDiffusionVAE
+2026-12-08T15:37:39.938959 - [INFO] loaded completely;  1403.92 MB loaded, full load: True
+2026-12-08T15:37:40.294279 - [INFO] VAE load device: xpu:0, offload device: cpu, dtype: torch.float32
+2026-12-08T15:37:43.508602 - [INFO] CLIP/text encoder model load device: xpu:0, offload device: cpu, current: cpu, dtype: torch.float16
+2026-12-08T15:37:43.522820 - [INFO] Requested to load LTXAVTEModel_
+2026-12-08T15:37:48.310459 - [INFO] loaded partially; 7901.64 MB usable, 7859.45 MB loaded, 632.23 MB offloaded, 42.19 MB buffer reserved, lowvram patches: 0
+2026-12-08T15:38:41.859360 - [INFO] 0 models unloaded.
+2026-12-08T15:38:41.896346 - [INFO] Unloaded partially: 14.70 MB freed, 7844.75 MB remains loaded, 42.19 MB buffer reserved, lowvram patches: 0
+2026-12-08T15:39:33.251045 - [INFO] Requested to load LTXAV
+2026-12-08T15:39:47.912621 - [INFO] loaded partially; 9004.56 MB usable, 8995.55 MB loaded, 4640.98 MB offloaded, 9.02 MB buffer reserved, lowvram patches: 0
+
+Note: 7.8 GB (text encoder) + 9.0 GB (LTXAV) "loaded" on an 11.9 GB card. With
+--enable-dynamic-vram the accounting treats loaded weights as evictable; how that interacts with
+XPU shared memory is the open question (see ISSUES.md, H1).

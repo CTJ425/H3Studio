@@ -1,0 +1,74 @@
+[
+  {
+    "kind": "preview-1",
+    "name": "ltx",
+    "id": "20261208-143439-ab10",
+    "state": "Succeeded",
+    "frames": 9,
+    "secs": 262,
+    "output": "G:\\h3\\out\\h3_20261208-143439-ab10_1234.mp4",
+    "failure": null
+  },
+  {
+    "kind": "preview-2",
+    "name": "ltx",
+    "id": "20261208-143901-d843",
+    "state": "Succeeded",
+    "frames": 9,
+    "secs": 2,
+    "output": "G:\\h3\\out\\h3_20261208-143901-d843_1234.mp4",
+    "failure": null
+  },
+  {
+    "kind": "i2v-from-preview",
+    "name": "ltx",
+    "id": "20261208-143905-4b50",
+    "state": "Succeeded",
+    "frames": 25,
+    "secs": 88,
+    "output": "G:\\h3\\out\\h3_20261208-143905-4b50_1234.mp4",
+    "failure": null,
+    "compare": {
+      "mean_abs_diff": 4.08,
+      "video_size": [
+        640,
+        384
+      ],
+      "preview_size": [
+        640,
+        384
+      ]
+    }
+  },
+  {
+    "kind": "preview-1",
+    "name": "minimax",
+    "id": "20261208-144049-0030",
+    "state": "Succeeded",
+    "frames": 22,
+    "secs": 142,
+    "output": "G:\\h3\\out\\h3_20261208-144049-0030_1234.mp4",
+    "failure": null
+  },
+  {
+    "kind": "preview-2",
+    "name": "minimax",
+    "id": "20261208-144312-4d61",
+    "state": "Succeeded",
+    "frames": 22,
+    "secs": 2,
+    "output": "G:\\h3\\out\\h3_20261208-144312-4d61_1234.mp4",
+    "failure": null
+  },
+  {
+    "kind": "i2v-from-preview",
+    "name": "minimax",
+    "id": "20261208-144316-1631",
+    "state": "Failed",
+    "frames": 22,
+    "secs": 4,
+    "output": "G:\\h3\\out\\h3_20261208-144316-1631_1234.mp4",
+    "failure": "引擎非正常結束（結束碼 1）",
+    "compare": null
+  }
+]

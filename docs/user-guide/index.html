@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H3 Studio 使用說明</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --paper: #ffffff;
+    --ink: #1c2330;
+    --muted: #5b6675;
+    --line: #e3e7ee;
+    --accent: #0b74c4;
+    --accent-soft: #e8f2fb;
+    --warn: #9a5b00;
+    --warn-soft: #fff5e5;
+    --bad: #b42318;
+    --bad-soft: #fdeceb;
+    --good: #18794e;
+    --good-soft: #e9f7ef;
+    --code-bg: #0f1724;
+    --code-ink: #dbe7f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117;
+      --paper: #141b24;
+      --ink: #e6edf3;
+      --muted: #9aa7b6;
+      --line: #263241;
+      --accent: #4aa8f0;
+      --accent-soft: #10263a;
+      --warn: #f0b45a;
+      --warn-soft: #2b2112;
+      --bad: #ff8a80;
+      --bad-soft: #2e1614;
+      --good: #6fd6a0;
+      --good-soft: #12261c;
+      --code-bg: #0a0f16;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.75 "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    max-width: 1180px;
+    margin: 0 auto;
+    gap: 40px;
+    padding: 40px 24px 80px;
+  }
+  nav.toc {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    font-size: 14px;
+  }
+  nav.toc .brand { font-weight: 700; font-size: 18px; margin-bottom: 4px; }
+  nav.toc .sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  nav.toc li { counter-increment: s; }
+  nav.toc a {
+    display: block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  nav.toc a::before { content: counter(s) ". "; color: var(--muted); }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--ink); }
+  main { min-width: 0; }
+  header.hero { margin-bottom: 36px; }
+  header.hero h1 { font-size: 34px; line-height: 1.25; margin: 0 0 10px; }
+  header.hero p { color: var(--muted); margin: 0; max-width: 62ch; }
+  section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+  }
+  h2 { font-size: 23px; margin: 0 0 14px; scroll-margin-top: 20px; }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  p, li { max-width: 72ch; }
+  a { color: var(--accent); }
+  code {
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--accent-soft);
+    padding: 1px 6px;
+    border-radius: 4px;
+    word-break: break-all;
+  }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-ink);
+    padding: 14px 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font: 13.5px/1.6 "Cascadia Mono", Consolas, monospace;
+  }
+  pre code { background: none; padding: 0; color: inherit; word-break: normal; }
+  figure { margin: 18px 0; }
+  figure img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    display: block;
+  }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13.5px; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .note, .warn, .bad, .good {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    border-left: 4px solid;
+  }
+  .note { background: var(--accent-soft); border-color: var(--accent); }
+  .warn { background: var(--warn-soft); border-color: var(--warn); }
+  .bad { background: var(--bad-soft); border-color: var(--bad); }
+  .good { background: var(--good-soft); border-color: var(--good); }
+  .note p, .warn p, .bad p, .good p { margin: 4px 0; }
+  .steps { counter-reset: step; list-style: none; padding: 0; }
+  .steps > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 40px;
+    margin: 14px 0;
+  }
+  .steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 26px;
+  }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 10px 0; }
+  .kv dt { font-weight: 600; }
+  .kv dd { margin: 0; color: var(--muted); }
+  .faq dt { font-weight: 700; margin-top: 18px; }
+  .faq dd { margin: 4px 0 0; }
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 30px; }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.toc { position: static; }
+    section { padding: 22px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc" aria-label="目錄">
+    <div class="brand">H3 Studio</div>
+    <div class="sub">使用說明 · 2026-12-06</div>
+    <ol>
+      <li><a href="#overview">這是什麼</a></li>
+      <li><a href="#requirements">需求</a></li>
+      <li><a href="#install">安裝與下載模型</a></li>
+      <li><a href="#settings">第一次設定</a></li>
+      <li><a href="#generate">建立生成任務</a></li>
+      <li><a href="#fl2va">從圖片生成（FL2VA）</a></li>
+      <li><a href="#queue">佇列與進度</a></li>
+      <li><a href="#history">歷史紀錄與輸出</a></li>
+      <li><a href="#performance">B580 實測時間</a></li>
+      <li><a href="#troubleshooting">疑難排解</a></li>
+      <li><a href="#cli">對應的指令列</a></li>
+      <li><a href="#dev">給開發者</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <h1>H3 Studio 使用說明</h1>
+      <p>用 Intel Arc B580 在自己電腦上，從一段文字生成有聲短影片。H3 Studio 是
+        <code>h3-ncnn-vulkan</code> 的圖形介面：幫你檢查環境、組好參數、排隊執行、顯示進度，並保存每一支影片的紀錄。</p>
+    </header>
+
+    <section id="overview">
+      <h2>這是什麼</h2>
+      <p>H3 Studio 不自己做推論。它在背景執行 <code>h3-ncnn-vulkan.exe</code>（MiniMax-H3 的 ncnn / Vulkan 版本），把你在畫面上填的內容轉成引擎參數，並讀取引擎輸出來顯示進度與錯誤。</p>
+      <dl class="kv">
+        <dt>T2VA（文字生成影音）</dt><dd>只用提示詞生成影片和聲音。目前已完整驗證。</dd>
+        <dt>FL2VA（首尾幀生成影音）</dt><dd>給一張首幀圖（可再加尾幀），讓影片從圖開始動。需要額外下載約 2.9 GB 的模型檔。首幀模式已在 B580 實測；尾幀尚未實測。</dd>
+        <dt>Ref2VA</dt><dd>MVP 版本尚未開放。</dd>
+      </dl>
+      <div class="note">
+        <p>每次一個任務獨佔 GPU。多個任務會排進佇列依序執行，關掉 App 前請確認沒有執行中的任務（重開後它會被標記為「中斷」）。</p>
+      </div>
+    </section>
+
+    <section id="requirements">
+      <h2>需求</h2>
+      <table>
+        <tr><th>項目</th><th>本機實測環境</th><th>說明</th></tr>
+        <tr><td>顯示卡</td><td>Intel Arc B580 12 GB</td><td>Vulkan 裝置 0。內顯 UHD 770 是裝置 1，不要選它。</td></tr>
+        <tr><td>驅動</td><td>Intel 101.9033</td><td>本說明的數據都以這個版本實測。</td></tr>
+        <tr><td>系統記憶體</td><td>64 GB</td><td>832×480 的實際執行峰值約 39 GB。32 GB 以下會大量用到磁碟分頁、非常慢。</td></tr>
+        <tr><td>磁碟</td><td>約 120 GB 模型 + 暫存空間</td><td>T2VA 模型組 118.8 GiB；權重暫存目錄建議至少 40 GiB 可用、放在 NVMe。</td></tr>
+        <tr><td>系統</td><td>Windows 11 x64</td><td></td></tr>
+      </table>
+    </section>
+
+    <section id="install">
+      <h2>安裝與下載模型</h2>
+      <ol class="steps">
+        <li>
+          <strong>安裝 H3 Studio。</strong>執行 <code>H3 Studio_0.1.0_x64-setup.exe</code>（在專案的
+          <code>target\release\bundle\nsis\</code>）。安裝在目前使用者底下，不需要系統管理員權限。
+        </li>
+        <li>
+          <strong>下載引擎。</strong>從 h3-ncnn-vulkan 的 GitHub Releases 下載 Windows x86-64 ZIP（本機用的是 <code>20261201</code>），解壓到例如
+          <code>G:\h3\h3-ncnn-vulkan-20261201-windows\</code>。裡面只有一個 <code>h3-ncnn-vulkan.exe</code>。
+        </li>
+        <li>
+          <strong>下載 T2VA 模型（約 128 GB）。</strong>需要 Python 的 <code>huggingface_hub</code>（<code>pip install huggingface_hub</code>），在引擎資料夾執行：
+<pre><code>hf download nihui-szyl/h3-ncnn --local-dir models `
+    --include 'h3/LICENSE' --include 'h3/NOTICE' `
+    --include 'h3/processor/*' `
+    --include 'h3/text_encoder/*' `
+    --include 'h3/vae/decoder.ncnn.*' `
+    --include 'h3/audio_vae/decoder.ncnn.*' `
+    --include 'h3/transformer/fl2va/transformer-core.ncnn.*' `
+    --include 'h3/transformer/fl2va/fixed-build/modulations.ncnn.*' `
+    --include 'h3/transformer/fl2va/fixed-modulations-bf16-steps50-none.bin'</code></pre>
+          <p>未登入時速度約 10 MB/s，整組要好幾個小時；設定 <code>HF_TOKEN</code> 通常會快一些。下載中的檔案先放在 <code>models\.cache\huggingface\download\*.incomplete</code>，完成後才搬到正式位置，所以資料夾大小看起來會停住一陣子。</p>
+        </li>
+        <li>
+          <strong>（建議）下載 4 步加速 LoRA。</strong>沒有 LoRA 時預設跑 50 步，會慢上十倍以上。pi-H3 4-step 需要兩個檔案：
+          <ul>
+            <li>LoRA 本體：<code>Lakonik/pi-H3</code> 的 <code>pi_h3_4step_adapter/diffusion_pytorch_model.safetensors</code>（約 480 MB），放在任意位置，例如 <code>G:\h3\loras\pi-H3\</code>。</li>
+            <li>共用權重：<code>models\h3\transformer\pi-h3.safetensors</code>，以及 <code>models\h3\transformer\fl2va\fixed-modulations-bf16-pi-h3-4step-none.bin</code>。</li>
+          </ul>
+        </li>
+        <li>
+          <strong>（選用）FL2VA 額外檔案（約 2.9 GB）。</strong>
+<pre><code>hf download nihui-szyl/h3-ncnn --local-dir models `
+    --include 'h3/vision/*' `
+    --include 'h3/vae/encoder_spatial.ncnn.*' `
+    --include 'h3/transformer/fl2va/fixed-modulations-bf16-steps50-video.bin' `
+    --include 'h3/transformer/fl2va/fixed-modulations-bf16-pi-h3-4step-video.bin'</code></pre>
+          <p>前兩項是必要的（視覺編碼器約 1.1 GB、影像編碼器約 230 MB）；後兩項是 FL2VA 用的調變快取（50 步版約 1.4 GB、pi-H3 4 步版約 116 MB），引擎會依取樣方式自動選用。</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="settings">
+      <h2>第一次設定</h2>
+      <p>打開 H3 Studio，點左側「設定」，填好下面幾欄後按「儲存設定」，再按「檢查環境」。</p>
+      <figure>
+        <img src="img/01-settings.jpg" alt="設定頁：執行檔、模型目錄、輸出目錄、權重暫存目錄、GPU 編號、RAM / VRAM 預算，以及環境檢查結果">
+        <figcaption>設定頁與環境檢查結果。T2VA 就緒；FL2VA 會明確列出還缺哪些檔案。</figcaption>
+      </figure>
+      <table>
+        <tr><th>欄位</th><th>填什麼</th></tr>
+        <tr><td>h3-ncnn-vulkan 執行檔路徑</td><td><code>h3-ncnn-vulkan.exe</code> 的完整路徑。</td></tr>
+        <tr><td>模型目錄（-m）</td><td>指到 <code>models\h3</code>（裡面有 <code>processor</code>、<code>text_encoder</code>、<code>transformer</code>…）。</td></tr>
+        <tr><td>輸出目錄</td><td>影片存放的資料夾，必須已存在。</td></tr>
+        <tr><td>權重暫存目錄</td><td>對應 <code>H3_WEIGHT_TMPDIR</code>。選空間大、速度快的磁碟。</td></tr>
+        <tr><td>Vulkan GPU 編號（-g）</td><td>B580 填 <code>0</code>。</td></tr>
+        <tr><td>RAM 預算</td><td>保持 <code>0</code>（自動）。</td></tr>
+        <tr><td>VRAM 預算</td><td>預設 <code>9216</code>。不要改成 0：自動模式會把 12 GB 幾乎排滿，只要桌面上有其他程式用到顯存就會失敗。</td></tr>
+      </table>
+      <p>環境檢查會確認執行檔能跑 <code>-h</code>、每個模式需要的模型檔是否齊全，以及暫存磁碟的剩餘空間。最上方的綠點「環境就緒」表示可以開始生成。</p>
+    </section>
+
+    <section id="generate">
+      <h2>建立生成任務</h2>
+      <figure>
+        <img src="img/02-form.jpg" alt="生成頁：模式、提示詞、解析度、幀數、Scheduler 點數、Seed、LoRA 清單與按鈕">
+        <figcaption>生成頁。這個例子是 640×352、22 幀、pi-H3 4-step LoRA（-l 5）。</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><strong>選模式。</strong>T2VA 只需要提示詞；FL2VA 會多出首幀 / 尾幀圖片欄位。</li>
+        <li><strong>寫提示詞。</strong>描述畫面、鏡頭動作和聲音，例如「A young Japanese woman walks along a quiet Kyoto street at dusk, paper lanterns glowing, gentle footsteps and distant temple bell」。中文和英文都可以；含中文時，H3 Studio 會自動改用一份支援 UTF-8 的引擎副本（第一次會多花幾秒複製，放在 <code>%APPDATA%\com.h3studio.app\engine-utf8\</code>，原本的引擎不會被修改）。</li>
+        <li><strong>選解析度。</strong>可直接點 640×352、832×480、1280×736，或自行輸入（必須是 32 的倍數）。1280×736 尚未在 B580 上實測；依 832×480 的速度推估會非常慢（數小時以上），不建議。</li>
+        <li><strong>幀數。</strong>24 fps；引擎只接受 22、39、56…（17 的倍數加 5），輸入其他數字會自動對齊並顯示實際秒數。124 幀約 5.17 秒。</li>
+        <li><strong>加 LoRA（強烈建議）。</strong>按「新增 LoRA」會直接開檔案選擇器，選 <code>.safetensors</code> 檔（也可以之後在欄位裡改路徑）。加入後下方會出現步數預設，選 pi-H3 4-step、按「套用建議步數」，Scheduler 點數會變成 5（4 次 forward）。
+          <div class="note"><p>LoRA 清單是空的時候，表單會顯示黃字「尚未加入 LoRA：引擎會跑完整 50 步…」。這不會擋住送出，但同樣 640×352×73 的影片，有 pi-H3 4-step 約 15 分鐘，沒有 LoRA 預估約 2 小時。</p></div></li>
+        <li><strong>（選用）估算記憶體。</strong>呼叫引擎的 <code>--estimate-memory</code>，顯示這次會用到的 RAM / VRAM。</li>
+        <li><strong>（選用）預覽指令。</strong>顯示實際送給引擎的完整 PowerShell 指令，可複製到終端機自己跑。</li>
+        <li><strong>加入佇列。</strong>表單有錯誤（紅字）時按鈕會停用，修正後才能送出；黃字只是提醒。</li>
+      </ol>
+      <figure>
+        <img src="img/03-command-preview.jpg" alt="預覽指令：顯示含 H3_WEIGHT_TMPDIR、-g 0、-l 5、--vram-budget 9216、--lora 的完整指令">
+        <figcaption>「預覽指令」顯示 App 會執行的完整指令。</figcaption>
+      </figure>
+      <h3>進階選項</h3>
+      <dl class="kv">
+        <dt>Rough Mode</dt><dd>重用部分計算來加速，可能影響動作流暢度與聲音品質。預設「精確」。</dd>
+        <dt>KV Cache 上限</dt><dd>留空用引擎預設（6144 MiB）。</dd>
+        <dt>輸出格式</dt><dd><code>.webm</code>（VP9 + Opus，App 內可直接播放）或 <code>.mkv</code>（無損，需外部播放器）。</dd>
+        <dt>輸出檔名</dt><dd>留空會用 <code>h3_&lt;任務 ID&gt;_&lt;seed&gt;</code>，不會互相覆蓋。</dd>
+      </dl>
+    </section>
+
+    <section id="fl2va">
+      <h2>從圖片生成（FL2VA）</h2>
+      <p>FL2VA 讓影片從你給的圖片開始動：首幀圖片是必填，尾幀圖片選填（給了就會往那張圖收尾）。適合讓照片動起來，或接續上一支影片。需要先下載 FL2VA 額外檔案（見「安裝與下載模型」第 4 步），設定頁的環境檢查顯示 FL2VA 就緒後才能使用。</p>
+      <ol class="steps">
+        <li>生成頁選「FL2VA（首尾幀生成影音）」。</li>
+        <li>「首幀圖片」按「瀏覽…」選 PNG / JPG / WebP，或直接貼路徑。</li>
+        <li>寬高建議和圖片比例一致（例如 640×352 的圖就用 640×352），其他欄位和 T2VA 一樣，同樣建議加 pi-H3 4-step LoRA。</li>
+        <li>提示詞描述「接下來發生什麼」，例如鏡頭怎麼動、什麼東西開始動、有什麼聲音。</li>
+      </ol>
+      <p>實際範例：先用 T2VA 生成河堤落葉影片，再拿它的最後一幀當首幀，用 FL2VA 接著生成「一陣風吹起落葉、鏡頭沿著河堤往前」的後續畫面。</p>
+      <figure>
+        <img src="img/07-riverbank-t2va.jpg" alt="T2VA 河堤落葉影片的任務詳情：秋天河堤，紅葉樹沿岸排列，落葉飄落在河面">
+        <figcaption>第一步：T2VA 河堤落葉（640×352×73，pi-H3 4-step，約 14 分 47 秒）。</figcaption>
+      </figure>
+      <figure>
+        <img src="img/09-fl2va-first-frame.png" alt="FL2VA 首幀圖片：秋天河堤，紅黃色的樹沿著河岸排列，落葉飄在空中與河面">
+        <figcaption>首幀圖片（取自 T2VA 河堤影片的最後一幀，640×352）。</figcaption>
+      </figure>
+      <figure>
+        <img src="img/08-riverbank-fl2va.jpg" alt="FL2VA 任務詳情：影片從首幀圖片接續，落葉被風吹起飄向河面；指令含 -t fl2va 與 -i 首幀圖片">
+        <figcaption>FL2VA 結果。實際指令多了 <code>-t fl2va</code> 和 <code>-i 首幀圖片</code>。B580 上 640×352×73 約 16.5 分鐘。</figcaption>
+      </figure>
+      <p>FL2VA 比 T2VA 多兩個階段：「載入視覺編碼器（讀取首幀圖片）」和「載入影像編碼器（編碼首幀圖片）」，加起來只多十幾秒；DiT 每步比同尺寸的 T2VA 慢約 15%。</p>
+
+      <h3 id="segments">多段影片（超過 14 秒）</h3>
+      <p>引擎每段最多 345 幀（約 14.4 秒）。要更長，就在 FL2VA 把影片分成好幾段：每兩段之間放一張圖片當接點，引擎會在同一次執行中依序生成各段，輸出成一支影片。</p>
+      <ol class="steps">
+        <li>選好「首幀圖片」。第 1 段下方的「結尾圖片」只有一段時是選填。</li>
+        <li>按「新增段落」。原本第 1 段的結尾圖片會變成第 2 段的起點（必填）；新的最後一段也需要結尾圖片。</li>
+        <li>每段各自填提示詞（描述這段發生什麼）和幀數。表單下方會顯示總段數與總長度。</li>
+        <li>不要的段落按該段的「移除」，它的結尾圖片會一起移除。</li>
+      </ol>
+      <p>規則（2026-12-06 對引擎實測）：N 張圖片 = N − 1 段；每段一個 <code>-p</code>、一個 <code>-f</code>；最後一段的結尾圖片以 <code>--last-image</code> 送出。T2VA 只能一段。</p>
+      <div class="note"><p>每段都要一張你準備好的接點圖片（例如用 T2VA 或繪圖工具先做好）。時間大約是各段分開跑的總和再加一次模型載入，所以 5 分鐘的影片仍要非常久，建議先用 2 段、每段 39～73 幀試效果。</p></div>
+    </section>
+
+    <section id="queue">
+      <h2>佇列與進度</h2>
+      <p>「佇列」頁顯示正在執行和等待中的任務。執行中任務會依序經過這些階段：</p>
+      <table>
+        <tr><th>畫面上的階段</th><th>在做什麼</th><th class="num">832×480×124 實測</th></tr>
+        <tr><td>載入文字編碼器並編碼提示詞</td><td>讀入約 45 GB 的文字編碼器</td><td class="num">約 1 分 43 秒</td></tr>
+        <tr><td>載入 DiT 模型與 LoRA</td><td>讀入 DiT 核心並合併 LoRA</td><td class="num">約 2 分</td></tr>
+        <tr><td>DiT 取樣中（第 n / 4 步）</td><td>主要計算，進度條在這個階段前進</td><td class="num">每步約 18 分</td></tr>
+        <tr><td>載入影像 / 音訊解碼器、影像解碼 n/7</td><td>把結果解碼成影片與聲音並封裝</td><td class="num">約 4 分 38 秒</td></tr>
+      </table>
+      <p>「已用時間」每秒更新；「預估剩餘」在第一個 DiT 步驟完成後才會出現（之前顯示「計算中…」），之後會逐秒倒數，每完成一步再依實際速度修正。</p>
+      <figure>
+        <img src="img/04-queue-progress.jpg" alt="佇列頁：執行中任務顯示 DiT 取樣中、第 1 / 4 步、進度條 25%、已用時間 5:11、預估剩餘 2:19">
+        <figcaption>640×352×39 的真實任務：第 1 步完成後出現預估剩餘時間，之後每秒倒數。</figcaption>
+      </figure>
+      <p>按「取消」會立即結束引擎行程並刪除未完成的輸出檔。</p>
+    </section>
+
+    <section id="history">
+      <h2>歷史紀錄與輸出</h2>
+      <p>完成、失敗、取消的任務都會留在「歷史紀錄」，可依狀態篩選。點「查看詳情」可以播放影片、開啟輸出資料夾、看完整的引擎紀錄，或按「載入參數到表單」用相同參數再生成（例如只換 seed 或幀數）。</p>
+      <figure>
+        <img src="img/05-history.jpg" alt="歷史紀錄頁：卡片顯示縮圖、狀態、時間、尺寸與耗時，可依全部 / 已完成 / 失敗 / 已取消篩選">
+        <figcaption>歷史紀錄。完成的任務有縮圖；中斷或失敗的任務保留紀錄方便查原因。</figcaption>
+      </figure>
+      <figure>
+        <img src="img/06-detail.jpg" alt="任務詳情：內嵌播放器播放生成的京都街道影片，下方有載入參數到表單、開啟檔案所在資料夾、刪除紀錄">
+        <figcaption>任務詳情：內嵌播放、載入參數到表單（用同樣設定再生成一次）、開啟資料夾、刪除紀錄。下方還有實際執行的指令與完整引擎 Log。</figcaption>
+      </figure>
+      <div class="note"><p>不到 1 秒的短片，播放器會顯示 <code>0:00 / 0:00</code>（秒數無條件捨去），按播放後一下子就播完，這是正常的。</p></div>
+      <p>影片存在設定的輸出目錄，例如 <code>G:\h3\out\h3_&lt;任務 ID&gt;_42.webm</code>。</p>
+    </section>
+
+    <section id="performance">
+      <h2>B580 實測時間</h2>
+      <p>2026-12-05～06，Intel Arc B580 12 GB、64 GB RAM，pi-H3 4-step LoRA（<code>-l 5</code>），<code>--vram-budget 9216</code>。沒有 LoRA 時是 49 步，640×352×73 第 1 步就花了約 2.3 分鐘，App 預估總共約 2 小時（已取消，未跑完）。</p>
+      <table>
+        <tr><th>尺寸 × 幀數</th><th>影片長度</th><th class="num">文字編碼</th><th class="num">DiT 每步</th><th class="num">解碼與封裝</th><th class="num">總時間</th><th class="num">峰值 VRAM / RAM</th></tr>
+        <tr><td>640×352 × 22</td><td>0.92 秒</td><td class="num">99 s</td><td class="num">28 s</td><td class="num">26 s</td><td class="num">約 6 分</td><td class="num">—</td></tr>
+        <tr><td>640×352 × 39</td><td>1.63 秒</td><td class="num">95 s</td><td class="num">60 s</td><td class="num">45 s</td><td class="num">約 8 分 17 秒</td><td class="num">—</td></tr>
+        <tr><td>640×352 × 73（河堤落葉）</td><td>3.04 秒</td><td class="num">93 s</td><td class="num">148 s</td><td class="num">84 s</td><td class="num">約 14 分 47 秒</td><td class="num">9.2 / 39 GB</td></tr>
+        <tr><td>640×352 × 73，FL2VA</td><td>3.04 秒</td><td class="num">107 s</td><td class="num">170 s</td><td class="num">84 s</td><td class="num">約 16 分 28 秒</td><td class="num">9.2 / 39 GB</td></tr>
+        <tr><td>832×480 × 124</td><td>5.17 秒</td><td class="num">103 s</td><td class="num">1077 s</td><td class="num">278 s</td><td class="num">約 80 分</td><td class="num">9.6 / 39 GB</td></tr>
+      </table>
+      <p>每個任務都有約 3.5 分鐘的固定成本（文字編碼約 1.6 分 + 載入 DiT 約 1.9 分），之後才是 DiT 取樣。DiT 每步的時間隨畫面大小與幀數快速上升：640×352×22 每步 28 秒，832×480×124 每步約 18 分鐘。</p>
+      <div class="note"><p>建議先用 640×352、22～39 幀試提示詞（6～8 分鐘一支），滿意再用同樣的參數（「載入參數到表單」）改成 832×480、124 幀跑正式版。</p></div>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>疑難排解</h2>
+      <dl class="faq">
+        <dt>任務失敗：「available VRAM fell below the workspace required by …」</dt>
+        <dd>顯存不夠。確認「設定」的 VRAM 預算是 9216（不是 0），並關掉會用到 GPU 的程式（遊戲、瀏覽器影片、其他 AI 工具）。還是不行就改成 8192。</dd>
+        <dt>任務失敗：「the conditioning sequence must contain from 1 to 32768 tokens」</dt>
+        <dd>引擎沒讀到任何提示詞。舊版 H3 Studio 送中文提示詞時會這樣（引擎用 Big5 讀參數，中文全被丟掉）；2026-12-06 之後的版本已自動處理。若仍出現，確認提示詞不是空白，並看任務詳情的 log 第一行 <code>prompt = …</code> 是否顯示正常文字。</dd>
+
+        <dt>環境檢查顯示「缺少項目」</dt>
+        <dd>列出的路徑都相對於模型目錄。T2VA 缺檔請重跑上面的 T2VA 下載指令；FL2VA 缺 <code>vision</code>、<code>vae/encoder_spatial.ncnn.*</code> 時請下載 FL2VA 額外檔案。</dd>
+
+        <dt>出現「pi-H3 LoRA 需要共用權重 transformer/pi-h3.safetensors」</dt>
+        <dd>pi-H3 系列 LoRA 需要模型目錄裡的共用權重。把 <code>pi-h3.safetensors</code> 放到 <code>models\h3\transformer\</code>。</dd>
+
+        <dt>預估剩餘一直是「計算中…」</dt>
+        <dd>第一個 DiT 步驟完成前無法估算，這是正常的。要先等約 3.5 分鐘的文字編碼與載入，再加上一整步（640×352×22 約 28 秒，832×480×124 約 18 分鐘）。</dd>
+
+        <dt>任務被標成「失敗：interrupted」</dt>
+        <dd>任務執行時 App 被關閉或當掉。重開後它會標成中斷、刪掉不完整的檔案，佇列會暫停，按「繼續佇列」即可接著跑等待中的任務。</dd>
+
+        <dt>下載模型時資料夾大小一直不變</dt>
+        <dd>大檔案在下載完成前寫在 <code>models\.cache</code> 的暫存檔裡，完成才搬過去；Windows 也不會即時更新開啟中檔案的大小。</dd>
+
+        <dt>選錯顯示卡</dt>
+        <dd>多顯示卡的電腦一定要在設定裡指定 GPU 編號。不確定時在終端機執行 <code>h3-ncnn-vulkan.exe -p x --estimate-memory</code>，開頭會列出每個裝置的編號與名稱。</dd>
+      </dl>
+    </section>
+
+    <section id="cli">
+      <h2>對應的指令列</h2>
+      <p>App 做的事都可以用指令列重現。上面 832×480 的例子等同於：</p>
+<pre><code>$env:H3_WEIGHT_TMPDIR = 'G:\h3\tmp'
+G:\h3\h3-ncnn-vulkan-20261201-windows\h3-ncnn-vulkan.exe `
+  -t t2va -p 'A young Japanese woman walks along a Tokyo street' `
+  -s 832,480 -f 124 -r 42 -l 5 -g 0 `
+  -m G:\h3\h3-ncnn-vulkan-20261201-windows\models\h3 `
+  --vram-budget 9216 `
+  --lora G:\h3\loras\pi-H3\pi_h3_4step_adapter\diffusion_pytorch_model.safetensors --lora-scale 1 `
+  -o G:\h3\out\example.webm</code></pre>
+      <p>進度與耗時會印在 stderr（例如 <code>DiT 1/4 1077.53 s</code>）；成功時 stdout 只印出輸出檔路徑。</p>
+    </section>
+
+    <section id="dev">
+      <h2>給開發者</h2>
+      <table>
+        <tr><th>要做的事</th><th>指令（在專案根目錄）</th></tr>
+        <tr><td>開發模式啟動</td><td><code>.\ui\node_modules\.bin\tauri.cmd dev</code></td></tr>
+        <tr><td>全部檢查（格式、lint、測試、建置）</td><td><code>.\scripts\verify.ps1</code></td></tr>
+        <tr><td>更新 TS bindings</td><td><code>.\scripts\gen-bindings.ps1</code></td></tr>
+        <tr><td>打包安裝程式</td><td><code>.\ui\node_modules\.bin\tauri.cmd build</code></td></tr>
+      </table>
+      <p>引擎輸出的解析規則以真實輸出為準，測試資料在 <code>crates/h3-core/tests/fixtures/real/</code>。進度紀錄與已知問題見 <code>docs/PROGRESS.md</code>。</p>
+    </section>
+
+    <footer>H3 Studio 0.1.0 · 使用說明依 2026-12-05 在 Intel Arc B580 上的實際操作撰寫</footer>
+  </main>
+</div>
+</body>
+</html>

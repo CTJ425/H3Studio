@@ -1,0 +1,17 @@
+
+ RUN  v3.2.7 C:/Users/Ivan/Documents/SideProject/h3image/ui
+
+ ✓ src/lib/stores/llmTiming.test.ts (5 tests) 5ms
+ ✓ src/lib/utils/asciiBar.test.ts (8 tests) 5ms
+ ✓ src/lib/utils/format.test.ts (6 tests) 3ms
+ ✓ src/lib/stores/stores.test.ts (14 tests) 30ms
+ ✓ src/App.test.ts (1 test) 37ms
+ ✓ src/smoke.test.ts (2 tests) 108ms
+ ✓ src/components/progress.test.ts (9 tests) 177ms
+ ✓ src/components/views.test.ts (9 tests) 309ms
+
+ Test Files  8 passed (8)
+      Tests  54 passed (54)
+   Start at  11:16:11
+   Duration  3.24s (transform 1.27s, setup 1.90s, collect 5.49s, tests 673ms, environment 9.01s, prepare 2.03s)
+

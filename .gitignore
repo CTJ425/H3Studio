@@ -1,0 +1,24 @@
+# Models, ComfyUI data and outputs (large, local only)
+/models/
+/comfy-data/
+
+# Secrets
+.env
+*.env
+deploy/llm/.env
+
+# Build and tool output
+node_modules/
+dist/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+
+# Generated images and videos in the docs (reports, reviews, guides) stay local
+/docs/**/*.mp4
+/docs/**/*.webm
+/docs/**/*.jpg
+/docs/**/*.jpeg
+/docs/**/*.png
+/docs/**/*.webp
+/docs/**/*.gif

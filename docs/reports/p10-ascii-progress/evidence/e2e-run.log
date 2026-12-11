@@ -1,0 +1,102 @@
+01:59:06 === 一般模式 MiniMax-H3 ===
+01:59:12   ComfyUI 方案 B 未啟動 → 自行啟動
+01:59:12   📸 01-comfy-not-running.png ComfyUI 尚未啟動 （送出任務時將自動啟動預設方案 B，或按右側一鍵啟動） 方案 B（推薦） 方案 A 外部 重新偵測
+01:59:21   📸 02-comfy-ready.png 方案 B（wildersa OmniXPU） H3 Studio 自動託管 · PyTorch 2.13.0+xpu · DynamicVRAM ✓ · VRAM 11.3/11.6 GB 方案 B（推薦） 方案 A 外部 停止釋放顯存 重新偵測
+01:59:21   ComfyUI ready (9s): 方案 B（wildersa OmniXPU） H3 Studio 自動託管 · PyTorch 2.13.0+xpu · DynamicVRAM ✓ · VRAM 11.3/11.6 GB 方案 B（推薦） 方案 A 外部 停止釋放顯存 重新偵測
+01:59:23   📸 03-form-filled.png 填好中文提示詞
+01:59:23   📸 04-expand.png [                    ] 0% · 0s / ~15s
+01:59:24   📸 05-expand.png [>                   ] 7% · 1s / ~15s
+01:59:25   📸 06-expand.png [==>                 ] 15% · 2s / ~15s
+01:59:26   📸 07-expand.png [===>                ] 22% · 3s / ~15s
+01:59:27   📸 08-expand.png [====>               ] 29% · 4s / ~15s
+01:59:28   📸 09-expand.png [======>             ] 37% · 6s / ~15s
+01:59:29   📸 10-expand.png [=======>            ] 44% · 7s / ~15s
+01:59:30   📸 11-expand.png [=========>          ] 52% · 8s / ~15s
+01:59:32   📸 12-expand.png [==========>         ] 59% · 9s / ~15s
+01:59:33   📸 13-expand.png [============>       ] 66% · 10s / ~15s
+01:59:39   📸 14-expand-done.png 擴寫完成，進度條消失
+01:59:41   📸 15-before-enqueue.png 241 幀 ≈ 10 秒
+01:59:41   job 20261208-095941-109c
+01:59:41   📸 16-render.png [                    ] 0% · 經過 0:00 · 剩 計算中…
+02:00:27   📸 17-render.png [                    ] 0% · 經過 0:45 · 剩 計算中…
+02:01:12   📸 18-render.png [                    ] 0% · 經過 1:31 · 剩 計算中…
+02:01:54   📸 19-render.png [====>               ] 25% · 第 1 / 4 步 · 經過 2:13 · 剩 2:09
+02:02:13   📸 20-render.png [=========>          ] 50% · 第 2 / 4 步 · 經過 2:31 · 剩 1:00
+02:02:31   📸 21-render.png [==============>     ] 75% · 第 3 / 4 步 · 經過 2:49 · 剩 0:25
+02:02:49   📸 22-render.png [====================] 100% · 第 4 / 4 步 · 經過 3:07 · 剩 0:00
+02:03:16   📸 23-job-finished.png Succeeded
+02:03:16 === 一般模式 MiniMax-H3: OK ===
+02:03:16 === 一般模式 LTX-2.5 ===
+02:03:21   📸 01-comfy-ready.png 方案 B（wildersa OmniXPU） H3 Studio 自動託管 · PyTorch 2.13.0+xpu · DynamicVRAM ✓ · VRAM 8.0/11.6 GB 方案 B（推薦） 方案 A 外部 停止釋放顯存 重新偵測
+02:03:21   ComfyUI ready (0s): 方案 B（wildersa OmniXPU） H3 Studio 自動託管 · PyTorch 2.13.0+xpu · DynamicVRAM ✓ · VRAM 8.0/11.6 GB 方案 B（推薦） 方案 A 外部 停止釋放顯存 重新偵測
+02:03:23   📸 02-form-filled.png 填好中文提示詞
+02:03:23   📸 03-expand.png [                    ] 0% · 0s / ~15s
+02:03:24   📸 04-expand.png [>                   ] 7% · 1s / ~15s
+02:03:26   📸 05-expand.png [=>                  ] 14% · 2s / ~15s
+02:03:27   📸 06-expand.png [===>                ] 22% · 3s / ~15s
+02:03:28   📸 07-expand.png [====>               ] 29% · 4s / ~15s
+02:03:29   📸 08-expand.png [======>             ] 37% · 6s / ~15s
+02:03:30   📸 09-expand.png [=======>            ] 44% · 7s / ~15s
+02:03:31   📸 10-expand.png [=========>          ] 52% · 8s / ~15s
+02:03:32   📸 11-expand.png [==========>         ] 59% · 9s / ~15s
+02:03:33   📸 12-expand.png [============>       ] 66% · 10s / ~15s
+02:03:56   📸 13-expand-done.png 擴寫完成，進度條消失
+02:03:58   📸 14-before-enqueue.png 241 幀 ≈ 10 秒
+02:04:07   job 20261208-100407-1993
+02:04:08   📸 15-render.png [                    ] 0% · 經過 0:00 · 剩 計算中…
+02:04:53   📸 16-render.png [                    ] 0% · 經過 0:45 · 剩 計算中…
+02:05:38   📸 17-render.png 
+02:06:23   📸 18-render.png 
+02:07:09   📸 19-render.png 
+02:07:54   📸 20-render.png 
+02:08:39   📸 21-render.png 
+02:09:24   📸 22-render.png 
+02:10:10   📸 23-render.png 
+02:10:37   📸 24-job-finished.png Succeeded
+02:10:37 === 一般模式 LTX-2.5: OK ===
+02:10:37 === 分鏡模式 MiniMax-H3 ===
+02:10:42   📸 01-comfy-ready.png 方案 B（wildersa OmniXPU） H3 Studio 自動託管 · PyTorch 2.13.0+xpu · DynamicVRAM ✓ · VRAM 4.1/11.6 GB 方案 B（推薦） 方案 A 外部 停止釋放顯存 重新偵測
+02:10:42   ComfyUI ready (0s): 方案 B（wildersa OmniXPU） H3 Studio 自動託管 · PyTorch 2.13.0+xpu · DynamicVRAM ✓ · VRAM 4.1/11.6 GB 方案 B（推薦） 方案 A 外部 停止釋放顯存 重新偵測
+02:10:46   📸 02-project-setup.png 20 秒：4 鏡 × 121 幀
+02:10:46   ▶ 1A. 產生場次藍圖
+02:10:46   ❌ page error: Error: no enabled button: 1A. 產生場次藍圖
+    at Object.click (<anonymous>:20:21)
+    at <anonymous>:1:7
+02:10:46   📸 03-error.png page error: Error: no enabled button: 1A. 產生場次藍圖
+    at Object.click (<anonymous>:20:21)
+    at <anonymous>:1:7
+02:10:46 === 分鏡模式 MiniMax-H3: FAIL ===
+02:10:46 === 分鏡模式 LTX-2.5 ===
+02:10:52   📸 01-comfy-ready.png 方案 B（wildersa OmniXPU） H3 Studio 自動託管 · PyTorch 2.13.0+xpu · DynamicVRAM ✓ · VRAM 4.1/11.6 GB 方案 B（推薦） 方案 A 外部 停止釋放顯存 重新偵測
+02:10:52   ComfyUI ready (0s): 方案 B（wildersa OmniXPU） H3 Studio 自動託管 · PyTorch 2.13.0+xpu · DynamicVRAM ✓ · VRAM 4.1/11.6 GB 方案 B（推薦） 方案 A 外部 停止釋放顯存 重新偵測
+02:10:56   📸 02-project-setup.png 20 秒：4 鏡 × 121 幀
+02:10:56   ▶ 1A. 產生場次藍圖
+02:10:56   ❌ page error: Error: no enabled button: 1A. 產生場次藍圖
+    at Object.click (<anonymous>:20:21)
+    at <anonymous>:1:7
+02:10:56   📸 03-error.png page error: Error: no enabled button: 1A. 產生場次藍圖
+    at Object.click (<anonymous>:20:21)
+    at <anonymous>:1:7
+02:10:56 === 分鏡模式 LTX-2.5: FAIL ===
+[
+  {
+    "scenario": "normal-minimax",
+    "ok": true,
+    "error": null
+  },
+  {
+    "scenario": "normal-ltx",
+    "ok": true,
+    "error": null
+  },
+  {
+    "scenario": "sb-minimax",
+    "ok": false,
+    "error": "page error: Error: no enabled button: 1A. 產生場次藍圖\n    at Object.click (<anonymous>:20:21)\n    at <anonymous>:1:7"
+  },
+  {
+    "scenario": "sb-ltx",
+    "ok": false,
+    "error": "page error: Error: no enabled button: 1A. 產生場次藍圖\n    at Object.click (<anonymous>:20:21)\n    at <anonymous>:1:7"
+  }
+]

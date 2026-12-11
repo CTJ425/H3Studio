@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H3 長片測試報告</title>
+<meta name="claude:search" content="A test report for a long-form AI video workflow: keyframe chaining, LLM storyboard writers and video model variants compared on one GPU. Mostly contact-sheet film strips, timing bars and short verdicts, laid out like a photographer's contact sheet with red grease-pencil marks. Also includes a browser test checklist. Also called a benchmark write-up or model comparison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a lab report for one engineer, findings first, few words
+   IDEA a photographer's contact sheet: film strips on a light table, red grease-pencil verdicts
+   PICTURE the strips themselves; the first screen is the age-20 / age-40 keyframe sheets
+   COLOUR white table, black film, grease red #d7261e for verdicts, green-grey #2f6b4f only for "pass"
+   TYPE Noto Sans TC 900 titles + Noto Sans TC text, Plex Mono for numbers in bars
+   LAYOUT title + verdict row across the top, strips full width beneath; phone: same order, strips scroll sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#ececec);--mut:light-dark(#5d5d5d,#a8a8a8);--rule:light-dark(#dedede,#2c2c2c);--film:#0d0d0d;--red:light-dark(#d7261e,#ff5a4f);--ok:light-dark(#2f6b4f,#6fc39a);--panel:light-dark(#f4f4f2,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:900;font-size:clamp(32px,4.6vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-weight:900;font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+.lede{font-size:18px;max-width:62ch;margin:0;color:var(--mut)}
+.lede b{color:var(--ink)}
+.sub{color:var(--mut);margin:0 0 18px;max-width:70ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:4px 18px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:6px 0}
+nav a:hover{color:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:26px}
+.figs div{background:var(--bg);padding:14px 16px}
+.figs b{display:block;font-size:clamp(26px,3vw,34px);font-weight:900;line-height:1.1;white-space:nowrap}
+.figs span{color:var(--mut);font-size:14px}
+.pass{color:var(--ok)}.fail{color:var(--red)}
+.strip{background:var(--film);padding:10px 0;margin:14px 0 4px;overflow-x:auto;border-radius:3px;position:relative}
+.strip img{display:block;height:auto;max-width:none;width:100%;min-width:900px}
+.strip.tall img{min-width:780px}
+.cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:18px}
+.mark{color:var(--red);font-weight:700}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.duo>div>.strip{margin-top:6px}
+.lbl{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lbl strong{font-size:18px}
+.tag{font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;border:1.5px solid currentColor;white-space:nowrap}
+.alt{background:var(--panel)}
+.bars{display:grid;gap:10px;margin:18px 0}
+.row{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 5.2em;gap:12px;align-items:center}
+.row .n{font-size:15px;line-height:1.3}
+.row .n small{display:block;color:var(--mut);font-size:13px}
+.track{height:22px;background:var(--rule);border-radius:2px;position:relative}
+.fill{height:100%;background:var(--ink);border-radius:2px}
+.fill.hot{background:var(--red)}
+.cold{position:absolute;top:0;height:100%;border:1.5px dashed var(--mut);border-left:0;border-radius:0 2px 2px 0}
+.v{font:500 15px "IBM Plex Mono",monospace;text-align:right;white-space:nowrap}
+.legend{font-size:14px;color:var(--mut);display:flex;gap:18px;flex-wrap:wrap}
+.legend i{display:inline-block;width:22px;height:10px;vertical-align:middle;margin-right:6px;background:var(--ink)}
+.legend i.d{background:none;border:1.5px dashed var(--mut)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:700}
+td.num{text-align:right;white-space:nowrap;font-family:"IBM Plex Mono",monospace}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.recs div{background:var(--bg);padding:18px}
+.recs h3{margin:0 0 6px;font-size:18px}
+.recs p{margin:0;color:var(--mut);font-size:15px}
+.recs .k{color:var(--red);font-weight:900;margin-right:6px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
+video{width:100%;background:#000;border-radius:3px;display:block;aspect-ratio:640/352}
+.vids p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+code{font-family:"IBM Plex Mono",monospace;font-size:13px;overflow-wrap:anywhere}
+.refs{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.refs figure{margin:0;flex:1 1 220px;max-width:360px}
+.refs img{width:100%;display:block;border-radius:3px}
+.refs figcaption{font-size:14px;color:var(--mut)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 4.6em}.row .track{grid-column:1/-1;grid-row:2}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<h1>關鍵影格接力：兩分鐘內角色不飄移</h1>
+<p class="lede"><b>H3-Image 先畫首尾影格，FL2VA 補中間</b>，20 歲與 40 歲兩位角色各 12 鏡、約 2 分鐘，臉、髮型、服裝、包包全程一致。分鏡寫手用 <b>Gemma4-26B</b> 最好；模型維持 <b>pruned＋Turbo</b>，Sulphur-3 與 HyperFlow 列為可選。<b>Sulphur 深測 16 項全過</b>，路人鏡頭比 pruned 穩，但首尾影格差太大時會疊影。</p>
+<div class="figs">
+<div><b class="pass">一致</b><span>角色飄移（20／40 歲）</span></div>
+<div><b>121.5 秒</b><span>每支影片，12 鏡接縫無斷點</span></div>
+<div><b>225 秒</b><span>Gemma 寫完 24 鏡分鏡</span></div>
+<div><b>36–64 秒</b><span>每個 5 秒鏡頭（640×352，已載入）</span></div>
+</div>
+</div></header>
+
+<nav><div class="wrap">
+<a href="#kf">關鍵影格</a><a href="#ab">破圖原因</a><a href="#llm">分鏡寫手</a><a href="#model">模型比較</a><a href="#sulphur">Sulphur 深測</a><a href="#ui">UI 測試</a><a href="#rec">建議</a><a href="#video">影片</a>
+</div></nav>
+
+<section class="band" id="kf"><div class="wrap">
+<h2>角色參考圖 → 13 張關鍵影格 → 12 段補間</h2>
+<p class="sub">每鏡的尾影格就是下一鏡的首影格。H3-Image 只能塞一張參考圖（兩張會 OOM），所以參考圖只放角色本人。</p>
+<div class="refs">
+<figure><img src="img/ref20.jpg" alt="20 歲角色參考圖"><figcaption>20 歲參考圖</figcaption></figure>
+<figure><img src="img/ref40.jpg" alt="40 歲角色參考圖"><figcaption>40 歲參考圖</figcaption></figure>
+</div>
+<div class="duo" style="margin-top:22px">
+<div><div class="lbl"><strong>20 歲・關鍵影格</strong><span class="tag pass">一致</span></div><div class="strip"><img src="img/sheet20a.jpg" alt="20 歲關鍵影格"></div></div>
+<div><div class="lbl"><strong>40 歲・關鍵影格</strong><span class="tag pass">一致</span></div><div class="strip"><img src="img/sheet40.jpg" alt="40 歲關鍵影格"></div></div>
+</div>
+<div class="lbl" style="margin-top:18px"><strong>成片取樣・20 歲</strong></div>
+<div class="strip tall"><img src="img/v20.jpg" alt="20 歲成片取樣"></div>
+<div class="lbl"><strong>成片取樣・40 歲</strong></div>
+<div class="strip tall"><img src="img/v40.jpg" alt="40 歲成片取樣"></div>
+<div class="lbl"><strong>接縫特寫（上一鏡結尾 → 下一鏡開頭）</strong><span class="tag pass">無跳格</span></div>
+<div class="strip"><img src="img/seam40.jpg" alt="鏡頭接縫"></div>
+<div class="cap"><span>小缺點：姿勢偏擺拍、購物袋等道具偶爾換手、補間中途會自己加路人。</span><span class="mark">→ 分鏡只描述首尾影格裡有的人</span></div>
+</div></section>
+
+<section class="band alt" id="ab"><div class="wrap">
+<h2>破圖不是 Q4 造成的，是「影格外的路人」＋低解析度</h2>
+<p class="sub">40 歲咖啡店那鏡，店員中途變成女性、臉部崩壞。同一鏡做 A/B：</p>
+<div class="strip"><img src="img/ab_all.jpg" alt="A/B 測試三列"></div>
+<div class="cap"><span>上：640×352 原提示（店員崩）　中：960×544 原提示（店員臉乾淨）　下：640×352 只描述她一人（問題消失）</span></div>
+<div class="strip tall"><img src="img/faces.jpg" alt="店員臉部放大"></div>
+<div class="cap"><span>放大：上 640、下 960。960 可用，但每 10 秒鏡頭 272 秒（2.9 倍）。</span><span class="mark">→ 預設維持 640，路人改由關鍵影格畫出來</span></div>
+</div></section>
+
+<section class="band" id="llm"><div class="wrap">
+<h2>分鏡寫手：我們的規劃器＋Gemma 又快又完整</h2>
+<p class="sub">同一題目（下北澤午後散步、目標 120 秒），llama.cpp CPU 推論。</p>
+<div class="bars" id="llmbars"></div>
+<div class="legend"><span><i></i>規劃耗時（分鐘）</span></div>
+<div class="scroll" style="margin-top:18px"><table class="stack">
+<thead><tr><th>寫手</th><th>LLM</th><th>鏡數</th><th>總長</th><th>結果</th></tr></thead>
+<tbody id="llmtab"></tbody>
+</table></div>
+<div class="duo" style="margin-top:26px">
+<div><div class="lbl"><strong>我們＋Gemma・成片</strong><span class="tag pass">角色穩</span></div><div class="strip tall"><img src="img/ours.jpg" alt="我們的分鏡成片"></div></div>
+<div><div class="lbl"><strong>impacifist＋Qwen・成片</strong><span class="tag fail">服裝飄移</span></div><div class="strip tall"><img src="img/impac.jpg" alt="impacifist 分鏡成片"></div></div>
+</div>
+<div class="lbl" style="margin-top:18px"><strong>impacifist＋Gemma・成片</strong><span class="tag fail">角色嚴重飄移</span></div>
+<div class="strip tall"><img src="img/impac_g.jpg" alt="impacifist Gemma 成片"></div>
+<div class="cap"><span>impacifist 的運鏡語言較豐富（仰角、前景遮擋、平交道收尾），但純文字接力會飄：Qwen 版牛仔褲變白洋裝，Gemma 版 T 恤→襯衫→水手服；且每次要 22–44 分鐘、常被自己的驗證擋下。</span><span class="mark">→ 借它的運鏡寫法，不整合</span></div>
+</div></section>
+
+<section class="band alt" id="model"><div class="wrap">
+<h2>模型：速度差不多，畫質差異在 640 下看不太出來</h2>
+<p class="sub">同一鏡（40 歲、走出咖啡店，k06→k07），5 秒、640×352、Turbo LoRA。實線＝模型已載入；虛線＝含首次載入。</p>
+<div class="bars" id="modbars"></div>
+<div class="legend"><span><i></i>已載入</span><span><i class="d"></i>首次載入</span></div>
+<div class="lbl" style="margin-top:22px"><strong>pruned / Sulphur Q4 / Sulphur Q4＋MysticXXX</strong></div>
+<div class="strip"><img src="img/m_C123.jpg" alt="C1 C2 C3 取樣"></div>
+<div class="strip tall" style="max-width:900px"><img src="img/f_C123.jpg" alt="C1 C2 C3 臉部"></div>
+<div class="lbl" style="margin-top:18px"><strong>Sulphur Q4 vs Q3</strong><span class="tag fail">Q3 臉部變糊</span></div>
+<div class="strip"><img src="img/m_C24.jpg" alt="Sulphur Q4 Q3 取樣"></div>
+<div class="strip tall" style="max-width:600px"><img src="img/f_C24.jpg" alt="Sulphur Q4 Q3 臉部"></div>
+<div class="lbl" style="margin-top:18px"><strong>Sulphur Q4 / HyperFlow Q4 6 步 / HyperFlow Q4 4 步</strong></div>
+<div class="strip"><img src="img/m_HF.jpg" alt="HyperFlow 取樣"></div>
+<div class="strip tall" style="max-width:900px"><img src="img/f_HF.jpg" alt="HyperFlow 臉部"></div>
+<div class="lbl" style="margin-top:18px"><strong>HyperFlow Q4 vs Q3（6 步）</strong><span class="tag pass">Q3 可用</span></div>
+<div class="strip"><img src="img/m_HF34.jpg" alt="HyperFlow Q4 Q3 取樣"></div>
+<div class="strip tall" style="max-width:600px"><img src="img/f_HF34.jpg" alt="HyperFlow Q4 Q3 臉部"></div>
+<div class="cap" id="hfcap"><span>HyperFlow Q3 臉部略軟但比 Sulphur Q3 好。它要額外的 ComfyUI 節點（GPL-3.0），SwarmUI 無法直接用，LoRA 不相容，也沒有無審查版。</span></div>
+</div></section>
+
+
+<section class="band" id="sulphur"><div class="wrap">
+<h2>Sulphur-3 Q4 深測：16 項全過，路人鏡頭更穩，但大跳接會疊影</h2>
+<p class="sub">12 月 10 日補測。短測 13 項＋長測 3 支，全部成功、0 次重試；SwarmUI 中途當掉一次，重跑後補齊。下面每張圖：一列一個模型，同一時間點取 6 格。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>測試</th><th>內容</th><th>pruned Q4</th><th>Sulphur Q4</th><th>結果</th></tr></thead>
+<tbody id="sutab"></tbody>
+</table></div>
+<p class="sub" style="margin-top:8px;font-size:14px">短測每項都輪流換模型，秒數含模型切換，速度請以上一節「已載入」的數字為準。</p>
+
+<div class="lbl" style="margin-top:22px"><strong>種子穩定度・seed 5101 / 5102 / 5103</strong><span class="tag pass">兩者都穩</span></div>
+<p class="sub" style="margin:4px 0 0">同一鏡（40 歲走出咖啡店，只有她一人），每組上列 pruned、下列 Sulphur。</p>
+<div class="strip"><img src="img/s_seed5101.jpg" alt="seed 5101：pruned 與 Sulphur" loading="lazy"></div>
+<div class="strip"><img src="img/s_seed5102.jpg" alt="seed 5102：pruned 與 Sulphur" loading="lazy"></div>
+<div class="strip"><img src="img/s_seed5103.jpg" alt="seed 5103：pruned 與 Sulphur" loading="lazy"></div>
+<div class="cap"><span>換種子只改變運鏡與背景細節，角色、服裝、包包三種子都一致；兩個模型構圖幾乎相同。</span></div>
+
+<div class="lbl" style="margin-top:18px"><strong>破圖那一鏡（有店員）</strong><span class="tag pass">Sulphur 不崩</span></div>
+<div class="strip"><img src="img/s_barista.jpg" alt="店員鏡頭：pruned 640、Sulphur 640、Sulphur 960" loading="lazy"></div>
+<div class="duo">
+<div class="cap" style="display:block"><span>上：pruned 640（上午破圖的那支，店員中途離開、臉崩）<br>中：Sulphur 640　下：Sulphur 960×544</span></div>
+<div class="strip tall" style="max-width:340px;min-width:0;padding:0;margin-top:0"><img src="img/f_barista.jpg" alt="店員鏡頭 2.4 秒放大" loading="lazy" style="min-width:0"></div>
+</div>
+<div class="cap"><span>同提示、同首尾影格：Sulphur 640 店員完整遞咖啡、臉部乾淨，不必升到 960。960 要 127 秒（640 為 55 秒），店員外觀會換一個人。</span><span class="mark">→ 有路人的鏡頭，Sulphur 比 pruned 可靠</span></div>
+
+<div class="lbl" style="margin-top:18px"><strong>人體・泳裝海灘（文字生影片）</strong><span class="tag pass">三者皆可</span></div>
+<div class="strip"><img src="img/s_beach.jpg" alt="海灘：pruned、Sulphur、Sulphur＋Mystic" loading="lazy"></div>
+<div class="cap"><span>上 pruned　中 Sulphur　下 Sulphur＋MysticXXX 0.8。三者手腳比例正常、都照提示撥頭髮；Sulphur 膚質較光滑、體態較誇張，Mystic 再加強這個傾向。</span></div>
+<div class="lbl"><strong>人體・瑜伽連續動作</strong><span class="tag fail">Sulphur 動作沒做完</span></div>
+<div class="strip"><img src="img/s_yoga.jpg" alt="瑜伽：pruned、Sulphur、Sulphur＋Mystic" loading="lazy"></div>
+<div class="cap"><span>提示：下犬式 → 低弓步 → 戰士式。pruned 三個動作都做到；Sulphur 停在低弓步；加 Mystic 後姿勢更含糊、場景也變了。</span><span class="mark">→ 指定動作順序時 pruned 較聽話</span></div>
+
+<div class="lbl" style="margin-top:22px"><strong>長片・關鍵影格 40 歲（121.5 秒）</strong><span class="tag pass">一致</span></div>
+<div class="strip"><img src="img/l_age40.jpg" alt="40 歲長片：pruned 與 Sulphur" loading="lazy"></div>
+<div class="cap"><span>第 1、3 列 pruned，第 2、4 列 Sulphur；每格取各鏡中間。同一組 13 張關鍵影格，兩者角色、大衣、包包全程一致。</span></div>
+<div class="lbl"><strong>長片・關鍵影格 20 歲（121.5 秒）</strong><span class="tag fail">Sulphur 兩處疊影</span></div>
+<div class="strip"><img src="img/l_age20.jpg" alt="20 歲長片：pruned 與 Sulphur" loading="lazy"></div>
+<div class="duo" style="align-items:start">
+<div class="strip tall" style="margin-top:0;padding:0"><img src="img/s_dup.jpg" alt="25 秒與 85 秒放大：上 pruned、下 Sulphur" loading="lazy" style="min-width:0"></div>
+<div class="cap" style="display:block"><span>放大 25 秒與 85 秒（上 pruned、下 Sulphur）。兩支用同一組關鍵影格：試衣 → 鏡前（k02→k03）、坐長椅 → 換地點站著（k08→k09）。pruned 正常走位；Sulphur 直接把首尾兩張畫面淡入淡出，出現半透明人影，85 秒同一個人同時坐著又站著。</span><br><span class="mark">→ 用 Sulphur 時，相鄰關鍵影格的姿勢與地點不要跳太大</span></div>
+</div>
+<div class="lbl" style="margin-top:18px"><strong>長片・Gemma 純文字接力（24 鏡，124 秒）</strong><span class="tag pass">與 pruned 相當</span></div>
+<div class="strip"><img src="img/l_text.jpg" alt="文字接力長片：pruned 與 Sulphur" loading="lazy"></div>
+<div class="cap"><span>同一份 Gemma 分鏡、第 1、3 列 pruned，第 2、4 列 Sulphur。毛衣、牛仔褲、斜背包全程維持；後段 Sulphur 臉部稍有變化，與 pruned 程度相近。每鏡約 51 秒，24 鏡 20.5 分鐘。</span></div>
+</div></section>
+
+<section class="band alt" id="ui"><div class="wrap">
+<h2>Storyboard 分頁瀏覽器測試：17 步全過</h2>
+<p class="sub">無頭 Chromium（Playwright）實際點選 SwarmUI 的 H3 Storyboard 分頁，含 GPU 步驟；頁面無 JavaScript 錯誤。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>步驟</th><th>結果</th></tr></thead>
+<tbody id="uitab"></tbody>
+</table></div>
+<div class="recs" style="margin-top:22px">
+<div><h3><span class="k">已修</span>後端跑的是舊版</h3><p>上午新增的首尾影格規劃、伺服器端畫關鍵影格都只編譯測試過，SwarmUI 當掉重啟時沒有重建。已重建擴充並重啟 swarmui.service，規劃結果現在含 start_frame／end_frame。</p></div>
+<div><h3><span class="k">已修</span>測試腳本本身三個錯</h3><p>960 測試沒傳寬高（實際仍是 640）；分頁連結被 SwarmUI 頂部狀態列擋住點擊（真人滑鼠不受影響）；「重寫」等錯按鈕。</p></div>
+</div>
+</div></section>
+
+<section class="band" id="rec"><div class="wrap">
+<h2>建議</h2>
+<div class="recs">
+<div><h3><span class="k">採用</span>關鍵影格模式進 Storyboard 分頁</h3><p>H3-Image 畫 N+1 張首尾影格 → FL2VA 接力。角色一致性是目前所有方法裡最好的。</p></div>
+<div><h3><span class="k">採用</span>Gemma4-26B 當預設分鏡寫手</h3><p>已設為預設。Qwen 會在後段重複動作，留作備選。</p></div>
+<div><h3><span class="k">改</span>規劃器規則：只描述影格內的人</h3><p>補間時新加的路人最容易崩臉；需要路人就讓 H3-Image 先畫進關鍵影格。</p></div>
+<div><h3><span class="k">改</span>加重複鏡頭檢查、借 impacifist 運鏡用語</h3><p>同動作連續出現就要求改寫；提示詞加景別、角度、前景層次。</p></div>
+<div><h3><span class="k">可選</span>Sulphur-3 Q4：有路人或需要無審查時用</h3><p>深測 16 項全過、同速、LoRA 相容，路人鏡頭比 pruned 穩。但首尾影格差太大會疊影、指定連續動作較不聽話，所以預設仍維持 pruned；分頁已有「未審查」快捷鍵一鍵切換。Q3 不建議（臉糊）。</p></div>
+<div><h3><span class="k">暫緩</span>HyperFlow Flash、H3 Super Acceleration</h3><p>HyperFlow 稍快但要另外的工作流、不能用 LoRA；Super Acceleration 需 45 GB 精修模型，不適合 B580。</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="video"><div class="wrap">
+<h2>影片</h2>
+<p class="sub">壓縮版放在報告旁；原檔在 SwarmUI 的 <code>Output/local/h3studio/</code>。</p>
+<div class="vids" id="vids"></div>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const llm=[
+ {w:'我們的規劃器',m:'Gemma4-26B-A4B',min:3.75,shots:24,len:'120 秒',res:'多樣、需求全涵蓋',ok:1},
+ {w:'我們的規劃器',m:'Qwen3.6-35B-A3B',min:4.1,shots:24,len:'116 秒',res:'第 17–20 鏡動作重複',ok:1},
+ {w:'impacifist',m:'Qwen3.6-35B-A3B',min:35.9,shots:12,len:'66 秒',res:'24 鏡兩次被自身驗證擋下，退成 12 鏡、未達目標長度',ok:0},
+ {w:'impacifist',m:'Gemma4-26B-A4B',min:44,shots:12,len:'111 秒',res:'首輪 3 次失敗；重跑 12 鏡後轉換又卡 12 秒鏡頭上限',ok:0}];
+const mx=Math.max(...llm.map(r=>r.min));
+document.getElementById('llmbars').innerHTML=llm.map(r=>`<div class="row"><div class="n">${esc(r.w)}<small>${esc(r.m)}</small></div><div class="track"><div class="fill${r.ok?'':' hot'}" style="width:${r.min/mx*100}%"></div></div><div class="v">${r.min.toFixed(1)} 分</div></div>`).join('');
+document.getElementById('llmtab').innerHTML=llm.map(r=>`<tr><td>${esc(r.w)}</td><td>${esc(r.m)}</td><td class="num">${r.shots}</td><td class="num">${esc(r.len)}</td><td class="${r.ok?'pass':'fail'}">${esc(r.res)}</td></tr>`).join('');
+const mod=[
+ {n:'pruned Q4＋Turbo',s:'現行・SwarmUI',warm:64},
+ {n:'Sulphur-3 Q4＋Turbo',s:'SwarmUI・已載入 51–78 秒',warm:51,cold:84},
+ {n:'Sulphur-3 Q4＋Turbo＋Mystic',s:'SwarmUI',warm:58},
+ {n:'Sulphur-3 Q3＋Turbo',s:'SwarmUI',warm:58,cold:175},
+ {n:'HyperFlow Q4・6 步',s:'ComfyUI 直跑',warm:48,cold:168},
+ {n:'HyperFlow Q4・4 步',s:'ComfyUI 直跑',warm:36,best:1},
+ {n:'HyperFlow Q3・6 步',s:'ComfyUI 直跑',warm:51,cold:54}];
+const mm=Math.max(...mod.map(r=>r.cold||r.warm));
+document.getElementById('modbars').innerHTML=mod.map(r=>`<div class="row"><div class="n">${esc(r.n)}<small>${esc(r.s)}</small></div><div class="track">${r.cold?`<div class="cold" style="left:0;width:${r.cold/mm*100}%"></div>`:''}<div class="fill${r.best?' hot':''}" style="width:${r.warm/mm*100}%"></div></div><div class="v">${r.warm} 秒</div></div>`).join('');
+const su=[
+ {t:'種子穩定度',d:'3 個種子 × 同一鏡',p:'192／106／110 秒',s:'84／160／60 秒',r:'兩者都穩',ok:1},
+ {t:'店員鏡頭 640',d:'上午 pruned 破圖那鏡',p:'臉崩（上午）',s:'55 秒',r:'Sulphur 不崩',ok:1},
+ {t:'店員鏡頭 960',d:'960×544',p:'272 秒（上午）',s:'127 秒',r:'可用，店員換人',ok:1},
+ {t:'泳裝海灘',d:'文字生影片；另測＋Mystic',p:'52 秒',s:'57／50 秒',r:'三者皆可',ok:1},
+ {t:'瑜伽連續動作',d:'文字生影片；另測＋Mystic',p:'52 秒',s:'55／50 秒',r:'Sulphur 動作沒做完',ok:0},
+ {t:'關鍵影格 40 歲',d:'12 鏡，121.5 秒',p:'上午已測',s:'19 分 20 秒',r:'一致',ok:1},
+ {t:'關鍵影格 20 歲',d:'12 鏡，121.5 秒',p:'上午已測',s:'排隊中，未計',r:'Sulphur 兩處疊影',ok:0},
+ {t:'Gemma 文字接力',d:'24 鏡，124 秒',p:'上午已測',s:'20 分 30 秒',r:'相當',ok:1}];
+document.getElementById('sutab').innerHTML=su.map(r=>`<tr><td>${esc(r.t)}</td><td>${esc(r.d)}</td><td class="num">${esc(r.p)}</td><td class="num">${esc(r.s)}</td><td class="${r.ok?'pass':'fail'}">${esc(r.r)}</td></tr>`).join('');
+const ui=[
+ ['開啟 H3 Storyboard 分頁','載入 3 個 LLM 模型'],
+ ['快捷設定：未審查 → 精修 960 → 一般','模型、LoRA、尺寸、步數、取樣器都正確套用'],
+ ['貼上 TXT、再追加 CSV','5 鏡、秒數與接力勾選正確'],
+ ['匯入 JSON 檔、編輯、刪除、新增','2 鏡'],
+ ['預覽提示詞','角色＋動作＋運鏡組合正確'],
+ ['存檔、列表、讀回','成功'],
+ ['匯出 JSON 下載','含 keyframes、reference、start_frame'],
+ ['關鍵影格模式切換','影格欄位出現'],
+ ['缺影格時拒絕開始','提示缺 #0、#1、#2'],
+ ['上傳參考圖','93 KB'],
+ ['畫 3 張關鍵影格（GPU）','約 4 分鐘完成'],
+ ['重畫其中一張','產生新圖'],
+ ['關鍵影格影片任務（GPU，2 鏡 × 4 秒）','完成，可在詳情播放'],
+ ['文字接力任務中途取消','狀態變為已取消'],
+ ['LLM 規劃（Gemma，20 秒）','3 鏡，含 start_frame 與每鏡 end_frame'],
+ ['依提示重寫單鏡','「改成她停下來綁鞋帶」生效'],
+ ['頁面錯誤','無']];
+document.getElementById('uitab').innerHTML=ui.map(r=>`<tr><td>${esc(r[0])}</td><td class="pass">✓ ${esc(r[1])}</td></tr>`).join('');
+const vids=[
+ {f:'age20.mp4',t:'關鍵影格・20 歲（121 秒）'},
+ {f:'age40.mp4',t:'關鍵影格・40 歲（121 秒）'},
+ {f:'ours_gemma.mp4',t:'我們的分鏡＋Gemma（124 秒，純文字接力）'},
+ {f:'impac_qwen.mp4',t:'impacifist＋Qwen（70 秒）'},
+ {f:'impac_gemma.mp4',t:'impacifist＋Gemma（115 秒）'},
+ {f:'hyperflow_q4.mp4',t:'HyperFlow Q4 6 步（單鏡 5 秒）'},
+ {f:'su_age40.mp4',t:'Sulphur Q4・關鍵影格 40 歲（121 秒）'},
+ {f:'su_age20.mp4',t:'Sulphur Q4・關鍵影格 20 歲（121 秒，25／85 秒疊影）'},
+ {f:'su_text.mp4',t:'Sulphur Q4・Gemma 文字接力（124 秒）'}];
+document.getElementById('vids').innerHTML=vids.map(v=>`<div><video controls preload="metadata" src="video/${esc(v.f)}"></video><p>${esc(v.t)}</p></div>`).join('');
+}
+</script>
+</body>
+</html>

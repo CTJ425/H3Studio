@@ -1,0 +1,75 @@
+# ComfyUI on Intel Arc B580 via intel/llm-scaler-omni
+# 啟動：  cd ~/Project/h3-studio/deploy/comfyui && docker compose up -d
+# 停止：  docker compose down        重啟（回收 XPU 碎片）：docker compose restart
+# Log：   docker compose logs -f
+# 網址：  http://100.111.96.126:8188 （Tailscale）或 http://127.0.0.1:8188
+
+name: h3
+
+services:
+  comfyui:
+    image: intel/llm-scaler-omni:0.2.0-b3
+    container_name: h3-comfyui
+    restart: unless-stopped
+    network_mode: host
+    shm_size: 32g
+    # 以主機使用者 ivan（1000:1000）執行，comfy-data 下產生的檔案才不會變成 root 擁有
+    # （root 擁有、權限 600 的 workflow 檔曾讓跨磁碟 mv 失敗）
+    # 主機 UID/GID 不同時：H3_UID=$(id -u) H3_GID=$(id -g) docker compose up -d
+    user: "${H3_UID:-1000}:${H3_GID:-1000}"
+    # /dev/dri 是 root:render(992) / root:video(44) 660，非 root 需要這兩個群組才能用 GPU
+    group_add:
+      - "992"
+      - "44"
+    # image 內這些路徑只有 root 可寫，改用 tmpfs（重啟即清）：
+    #   temp＝預覽暫存；models/{pulid,ipadapter}＝nunchaku-XPU 啟動時 mkdir；
+    #   wildcards、styles＝easy-use 啟動時 mkdir 並放範例檔。少了後四個，這兩個 custom node 會 IMPORT FAILED
+    #   清單來源：以 root 啟動同一 image 後 `docker diff`（排除 __pycache__），新增的就只有這 5 個
+    tmpfs:
+      - /llm/ComfyUI/temp:uid=${H3_UID:-1000},gid=${H3_GID:-1000},mode=0755
+      - /llm/ComfyUI/models/pulid:uid=${H3_UID:-1000},gid=${H3_GID:-1000},mode=0755
+      - /llm/ComfyUI/models/ipadapter:uid=${H3_UID:-1000},gid=${H3_GID:-1000},mode=0755
+      - /llm/ComfyUI/custom_nodes/comfyui-easy-use/wildcards:uid=${H3_UID:-1000},gid=${H3_GID:-1000},mode=0755
+      - /llm/ComfyUI/custom_nodes/comfyui-easy-use/styles:uid=${H3_UID:-1000},gid=${H3_GID:-1000},mode=0755
+    # 只把 B580（0000:03:00.0）傳進容器，內顯 UHD 770 完全看不到，避免誤跑內顯
+    devices:
+      - /dev/dri/card1:/dev/dri/card1
+      - /dev/dri/renderD129:/dev/dri/renderD129
+    volumes:
+      - ../../models:/models/host:ro
+      - ../../comfy-data/input:/data/input
+      - ../../comfy-data/output:/data/output
+      - ../../comfy-data/user:/data/user
+      # 非 root 沒有可寫的 /root；HOME 指到這裡，保存 GPU kernel 編譯快取（neo_compiler_cache）等
+      - ../../comfy-data/home:/data/home
+      # image 內 ComfyUI-GGUF-XPU 缺 MiniMax-H3 / comfy_native TE / gemma4 支援
+      # 補丁來源：Windows 版 ComfyUI-GGUF 的 loader.py（見 patches/gguf-xpu-loader-minimax.patch）
+      - ./patches/loader.py:/llm/ComfyUI/custom_nodes/ComfyUI-GGUF-XPU/loader.py:ro
+      # SwarmUI 前端（~/Project/SwarmUI）以「ComfyUI API By URL」連這個 ComfyUI，需要它的 custom node
+      # （H3 latent、WebSocket 存圖／存影片等）。SwarmComfyExtra 的 RemBg/Yolo 缺套件會被跳過，不影響其他節點
+      # SwarmUI 搬位置時用 SWARMUI_DIR 指定
+      - ${SWARMUI_DIR:-../../../SwarmUI}/src/BuiltinExtensions/ComfyUIBackend/ExtraNodes/SwarmComfyCommon:/llm/ComfyUI/custom_nodes/SwarmComfyCommon:ro
+      - ${SWARMUI_DIR:-../../../SwarmUI}/src/BuiltinExtensions/ComfyUIBackend/ExtraNodes/SwarmComfyExtra:/llm/ComfyUI/custom_nodes/SwarmComfyExtra:ro
+      # XPU 壞掉時自動結束讓 Docker 重啟，並提供 /h3studio/boot 讓 SwarmUI 偵測重啟
+      - ./custom_nodes/h3_watchdog:/llm/ComfyUI/custom_nodes/h3_watchdog:ro
+    environment:
+      HOME: /data/home
+      # 交接文件實測：reserve 2 偏緊、3 穩定（官方預設 4）
+      OMNI_COMFYUI_RESERVE_VRAM_GB: "3"
+      # 關閉 image 預設的 Qwen3.5-9B 提示詞增強，避免搶 12 GB VRAM
+      MONO_DECODE_XPU: "0"
+      # 注意力後端：auto＝Linux 預設（CUTE kernel，快）；torch＝Windows 預設（PyTorch SDPA）
+      # 切換：OMNI_ATTN_BACKEND=torch docker compose up -d
+      OMNI_ATTN_BACKEND: "${OMNI_ATTN_BACKEND:-auto}"
+      # OmniXPU 總開關（1＝開）。2026-12-09 實測：LTX 問題其實出在 DynamicVRAM（見下方 command），不必關這個
+      OMNIXPU_ENABLE: "${OMNIXPU_ENABLE:-1}"
+    # 官方 entrypoint：DynamicVRAM + 模型路徑 + /data 目錄 + Manager
+    # 最後的 --listen 覆蓋 entrypoint 的 0.0.0.0，只開本機與 Tailscale，不對外
+    command:
+      - /llm/entrypoints/start_comfyui.sh
+      - --listen
+      - 127.0.0.1,100.111.96.126
+      # DynamicVRAM 預設關閉（2026-12-09 實測）：開著時 LTX-2.5 幾乎不理提示詞（只出「廚房女生」或泥沙／黏土畫面），
+      # 關掉後正常；H3（241 幀影片、Image）速度與畫面不變、無 OOM、模型切換 RAM 峰值約 40 GB。
+      # 要恢復 image 預設：COMFY_DYNAMIC_VRAM=--enable-dynamic-vram docker compose up -d
+      - ${COMFY_DYNAMIC_VRAM:---disable-dynamic-vram}

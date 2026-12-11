@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H3 分鏡撰寫指南</title>
+<meta name="claude:search" content="A writing guide for AI video storyboards: how to describe a character, split a story into shots, write each shot's action, camera and sound, and import storyboards as JSON, text or CSV. Laid out like a film contact sheet with a labelled shot-anatomy diagram, vocabulary tables and copyable examples. Includes how to write keyframe start and end frames. Also called a shot list guide or prompt-writing handbook.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday handbook: calm, exact, examples over explanation
+   IDEA a director's shot card: one shot cut into its five labelled parts, like a slate
+   PICTURE the shot-anatomy bar at the top, each part coloured and named, with a real example under it
+   COLOUR white, black ink, grease red #d7261e for "don't", green-grey #2f6b4f for "do", film black for images
+   TYPE Noto Sans TC 900 + Noto Sans TC, Plex Mono for prompts and code
+   LAYOUT title and anatomy bar across the top; then rules, vocabulary, formats in single calm column with tables */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#ececec);--mut:light-dark(#5d5d5d,#a8a8a8);--rule:light-dark(#dedede,#2e2e2e);--panel:light-dark(#f4f4f2,#1b1b1b);--red:light-dark(#d7261e,#ff5a4f);--ok:light-dark(#2f6b4f,#6fc39a);--c1:light-dark(#141414,#ececec);--c2:light-dark(#d7261e,#ff5a4f);--c3:light-dark(#2f6b4f,#6fc39a);--c4:light-dark(#7a7a7a,#9a9a9a);--c5:light-dark(#b98a14,#e0b44a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-weight:900;font-size:clamp(32px,4.6vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-weight:900;font-size:clamp(24px,3vw,30px);line-height:1.2;margin:0 0 10px;text-wrap:balance}
+h3{font-size:18px;margin:22px 0 6px}
+p{max-width:70ch}
+.lede{font-size:18px;color:var(--mut);margin:0}
+.lede b{color:var(--ink)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:4px 18px;flex-wrap:wrap;padding:10px 0}
+nav{padding:0 max(5vw,16px)}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:6px 0}
+nav a:hover{color:var(--red)}
+.anat{display:flex;margin:28px 0 8px;border-radius:3px;overflow:hidden;min-height:64px}
+.anat div{padding:10px 12px;color:var(--bg);font-weight:700;display:flex;flex-direction:column;justify-content:center;line-height:1.25}
+.anat small{font-weight:400;font-size:13px;opacity:.85}
+.ex{font:500 14px/1.7 "IBM Plex Mono",monospace;background:var(--panel);padding:14px 16px;border-radius:3px;overflow-wrap:anywhere}
+.ex span{border-bottom:3px solid;padding-bottom:1px}
+.alt{background:var(--panel)}
+.alt .ex{background:var(--bg)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:14px}
+.rules div{background:var(--bg);padding:16px 18px}
+.rules b{display:block;font-size:17px;margin-bottom:4px}
+.rules p{margin:0;color:var(--mut);font-size:15px}
+.do{color:var(--ok)}.dont{color:var(--red)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:10px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mut)}
+td code,p code,li code{font-family:"IBM Plex Mono",monospace;font-size:13.5px;overflow-wrap:anywhere}
+.strip{background:#0d0d0d;padding:8px 0;margin:14px 0 4px;overflow-x:auto;border-radius:3px}
+.strip img{display:block;width:100%;min-width:900px;height:auto}
+.cap{font-size:14px;color:var(--mut);margin:0 0 10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+pre{font:500 13.5px/1.6 "IBM Plex Mono",monospace;background:var(--panel);padding:14px 16px;border-radius:3px;overflow-x:auto;margin:6px 0 0}
+.alt pre{background:var(--bg)}
+.copy{font:700 14px "Noto Sans TC",sans-serif;min-height:40px;padding:0 14px;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:3px;cursor:pointer;margin-top:8px}
+.copy:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pf{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
+ol li,ul li{margin:4px 0}
+@media(max-width:600px){.anat{flex-direction:column}.anat div{flex:none!important}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l)"：";color:var(--mut);font-size:13px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<h1>分鏡撰寫指南：一鏡一動作，角色每鏡照抄</h1>
+<p class="lede">H3 每次只生成一個 4–10 秒的鏡頭，<b>看不到前後文</b>。所以每一鏡都要自己說完整：誰、在哪、做什麼、鏡頭怎麼動、聽到什麼。</p>
+<div class="anat" aria-label="一鏡的組成">
+<div style="flex:3;background:var(--c1)">角色<small>每鏡原樣重複</small></div>
+<div style="flex:3;background:var(--c2)">動作<small>一個看得到的動作</small></div>
+<div style="flex:2;background:var(--c3)">運鏡<small>Camera: …</small></div>
+<div style="flex:1.4;background:var(--c4)">風格<small>全片統一</small></div>
+<div style="flex:1.6;background:var(--c5)">聲音<small>Audio: …</small></div>
+</div>
+<p class="ex"><span style="border-color:var(--c1)">A 40-year-old Japanese woman with an elegant oval face, shoulder-length wavy dark brown hair, camel trench coat over a black turtleneck, black leather tote bag.</span> <span style="border-color:var(--c2)">She walks out of the cafe onto the street alone, taking a sip of iced coffee through the straw.</span> <span style="border-color:var(--c3)">Camera: medium shot, slow tracking beside her.</span> <span style="border-color:var(--c4)">Realistic documentary footage, natural light.</span> <span style="border-color:var(--c5)">Audio: city ambience, footsteps. No dialogue.</span></p>
+<p class="cap">分鏡表的「角色／風格／聲音」只寫一次，系統會自動組進每一鏡；你只需要寫每鏡的動作和運鏡。</p>
+</div></header>
+
+<nav><div class="wrap"><a href="#rules">七條規則</a><a href="#char">角色</a><a href="#shot">鏡頭與秒數</a><a href="#cam">運鏡詞彙</a><a href="#llm">用 LLM 寫</a><a href="#kf">關鍵影格寫法</a><a href="#import">匯入格式</a></div></nav>
+
+<section class="band" id="rules"><div class="wrap">
+<h2>七條規則</h2>
+<div class="rules">
+<div><b class="do">一鏡只做一件事</b><p>「走出店門、喝一口咖啡」可以；「走出店門、過馬路、進公園」要拆成三鏡。</p></div>
+<div><b class="do">只寫看得到、聽得到的</b><p>不要寫心情、回憶、動機。「她很開心」改成「她笑著抬頭看樹」。</p></div>
+<div><b class="do">角色描述具體到顏色和材質</b><p>髮型、髮色、上衣、下身、鞋、包包都寫，全片一字不改。</p></div>
+<div><b class="dont">不要讓沒畫到的人出場</b><p>補間時才出現的路人、店員最容易崩臉、換性別。需要配角就寫進首尾影格。</p></div>
+<div><b class="dont">鏡內不剪接</b><p>一鏡是一個連續鏡頭。要換場景就新開一鏡，並把「接力」勾掉。</p></div>
+<div><b class="dont">不要連續重複同一動作</b><p>連三鏡都在「走路看店」會很無聊；換景別、換地點、換動作。LLM 寫的分鏡會自動檢查，重複的鏡頭會被改寫。</p></div>
+<div><b class="do">英文寫提示詞，中文寫場景備註</b><p>動作、運鏡欄位用英文；「場景（中文）」只是給人看的，不送進模型。</p></div>
+</div>
+<h3>反例：沒畫到的店員</h3>
+<div class="strip"><img src="img/ab_all.jpg" alt="店員崩臉的三組對照"></div>
+<p class="cap">上：提示裡有店員但首尾影格沒有 → 店員中途變形。下：只寫她一人 → 乾淨。</p>
+</div></section>
+
+<section class="band alt" id="char"><div class="wrap">
+<h2>角色描述：八個欄位寫滿</h2>
+<div class="two">
+<div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>欄位</th><th>範例</th></tr></thead>
+<tbody>
+<tr><td>年齡、國籍、性別</td><td>a 40-year-old Japanese woman</td></tr>
+<tr><td>臉型、眼睛</td><td>elegant oval face, calm almond eyes</td></tr>
+<tr><td>髮型、髮色</td><td>shoulder-length wavy dark brown hair with a side part</td></tr>
+<tr><td>身材</td><td>a slender figure</td></tr>
+<tr><td>上衣</td><td>camel trench coat over a black turtleneck</td></tr>
+<tr><td>下身</td><td>slim charcoal trousers</td></tr>
+<tr><td>鞋</td><td>black loafers</td></tr>
+<tr><td>配件</td><td>black leather tote bag</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<img src="img/ref40.jpg" alt="40 歲角色參考圖" style="width:100%;border-radius:3px;display:block">
+<p class="cap">用上面描述生成的參考圖。關鍵影格模式會拿它當唯一參考。</p>
+<p>道具（購物袋、咖啡杯）在動作裡寫清楚在哪隻手、何時出現，否則容易換手或消失。</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="shot"><div class="wrap">
+<h2>鏡頭與秒數：5–8 秒最穩</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>項目</th><th>建議</th><th>說明</th></tr></thead>
+<tbody>
+<tr><td>每鏡秒數</td><td>5–8 秒</td><td>模型擅長 4–10 秒；表格允許 2–15。越長越容易重複或亂加人。</td></tr>
+<tr><td>2 分鐘片</td><td>12–24 鏡</td><td>關鍵影格測試用 12 鏡×10 秒；LLM 分鏡用 24 鏡×5 秒。</td></tr>
+<tr><td>30 秒短片</td><td>4–6 鏡</td><td>開場遠景 → 中景動作 → 特寫 → 收尾。</td></tr>
+<tr><td>接力（勾）</td><td>同場景、動作連續</td><td>從上一鏡最後一格接著生成，角色和場景延續。</td></tr>
+<tr><td>接力（不勾）</td><td>換場景、時間跳躍</td><td>從文字重新生成。第一鏡固定不接力。</td></tr>
+</tbody></table></div>
+<p class="cap">幀數會自動算成 8n+1（例如 5 秒 24fps = 121 幀），不用自己填。</p>
+</div></section>
+
+<section class="band alt" id="cam"><div class="wrap">
+<h2>運鏡詞彙</h2>
+<p>每鏡至少寫景別＋一種運動。後兩列是 impacifist 分鏡寫得比較好的地方，值得借用。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>類別</th><th>英文寫法</th><th>用在</th></tr></thead>
+<tbody>
+<tr><td>景別</td><td><code>wide shot</code>・<code>medium-wide shot</code>・<code>medium shot</code>・<code>close-up</code></td><td>開場用遠景，動作用中景，情緒用特寫</td></tr>
+<tr><td>跟拍</td><td><code>tracking beside her</code>・<code>camera moves backward in front of her</code></td><td>走路</td></tr>
+<tr><td>推拉</td><td><code>slow dolly in</code>・<code>slow pull back</code></td><td>強調、收尾</td></tr>
+<tr><td>搖攝</td><td><code>slow pan left</code>・<code>tilt up to the sky</code></td><td>環境介紹</td></tr>
+<tr><td>手持／固定</td><td><code>handheld</code>・<code>static tripod shot</code></td><td>紀錄片感／安靜場面</td></tr>
+<tr><td>角度</td><td><code>low angle</code>・<code>eye-level</code>・<code>back three-quarter view</code></td><td>變化視角</td></tr>
+<tr><td>前景層次</td><td><code>shop signs in the foreground</code>・<code>framed by the doorway</code></td><td>增加景深</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="llm"><div class="wrap">
+<h2>用 LLM 寫：主題寫清楚，再逐鏡修</h2>
+<p>Gemma 現在會一併寫出<b>開場畫面</b>和每鏡的<b>結尾畫面</b>，切到關鍵影格模式就能直接畫圖；也會自動找出動作重複的鏡頭並改寫。</p>
+<ol>
+<li><b>主題</b>寫成一段：人物外型、路線（從哪到哪）、結尾畫面、風格、有沒有對白。</li>
+<li>設定總長和每鏡秒數範圍，模型選 <b>Gemma4-26B</b>（預設，約 4 分鐘寫完 24 鏡）。</li>
+<li>出來後逐鏡看：不滿意的那鏡按「重寫」並寫一句提示，例如「改成她停下來綁鞋帶」，約 20 秒；動作和結尾畫面會一起改。</li>
+<li>刪掉多餘的人、合併重複的動作，再按「預覽提示詞」確認最終送進模型的文字。</li>
+</ol>
+<div class="pf"><h3>主題範例</h3><button class="copy" data-t="t1">複製</button></div>
+<pre id="t1">一位 25 歲的日本女性，黑色長直髮，米白針織上衣、淺藍高腰牛仔褲、白色球鞋、小棕色肩包。週末午後在東京下北澤散步：逛古著店、買一杯冰咖啡、穿過小巷，最後在夕陽下走過鐵道平交道，身後列車駛過。全程只有她一人入鏡。寫實紀錄片風格，沒有對白。</pre>
+<p class="cap">「全程只有她一人入鏡」這句能大幅減少崩臉的路人。</p>
+</div></section>
+
+<section class="band alt" id="kf"><div class="wrap">
+<h2>關鍵影格寫法：先寫靜止畫面，再寫中間的動作</h2>
+<p>關鍵影格模式要兩份清單：<b>N+1 張靜止畫面</b>（H3-Image 畫）和 <b>N 段動作</b>（FL2VA 補間）。第 i 段動作必須能從第 i 張自然走到第 i+1 張。</p>
+<p>在分鏡表勾「關鍵影格模式」後，上方多出<b>開場畫面</b>（第 0 張），每鏡多出<b>結尾畫面</b>欄（第 i+1 張）和影格縮圖。用 LLM 寫的分鏡這兩欄已經填好，可直接修改。</p>
+<div class="strip"><img src="img/sheet40.jpg" alt="40 歲的 13 張關鍵影格"></div>
+<p class="cap">13 張關鍵影格 → 12 段動作 → 約 2 分鐘。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>#</th><th>靜止畫面（第 i 張）</th><th>動作（i → i+1）</th></tr></thead>
+<tbody>
+<tr><td>6</td><td>stands at the counter of a small cafe ordering, a bald middle-aged male barista hands her an iced coffee, side view, medium shot</td><td>She thanks the barista and walks out onto the street, taking a sip through the straw.</td></tr>
+<tr><td>7</td><td>walks out of the cafe onto the street sipping the iced coffee, shopping bag in her other hand, medium shot</td><td>She turns into a quiet residential alley and walks on, the camera moving backward in front of her.</td></tr>
+<tr><td>8</td><td>walks through a narrow quiet residential alley with potted plants, iced coffee in hand, medium-wide shot</td><td>…</td></tr>
+</tbody></table></div>
+<ul>
+<li>不用自己寫「同一個人」：畫影格時系統會自動加上 <code>The same person from the reference image, with exactly the same face, hair, outfit and accessories.</code>，並接上角色與風格描述。</li>
+<li>靜止畫面寫「姿勢＋地點＋光線＋景別」；動作寫「發生了什麼＋鏡頭怎麼動」。</li>
+<li>配角要出現，就在兩端的靜止畫面都畫出來（上表第 6 張的店員），並寫清楚性別、髮型、服裝。</li>
+<li><b>相鄰兩張別跳太大。</b>同一鏡的首尾畫面，地點和姿勢只改一件事。用 Sulphur（「未審查」快捷鍵）時特別重要：跳太大它會把兩張淡入淡出，出現半透明人影。</li>
+</ul>
+<h3>反例：首尾畫面跳太大（Sulphur）</h3>
+<div class="strip"><img src="img/s_dup.jpg" alt="上 pruned、下 Sulphur：25 秒與 85 秒" loading="lazy"></div>
+<p class="cap">同一組關鍵影格，上 pruned、下 Sulphur。右邊那鏡從「坐在長椅」直接跳到「換一條路站著」，Sulphur 畫出同一個人同時坐著又站著。改法：中間多加一鏡「她起身離開長椅」，或把結尾畫面改成「在長椅旁站起來」。</p>
+
+</div></section>
+
+<section class="band" id="import"><div class="wrap">
+<h2>匯入格式：JSON、TXT、CSV 都可以</h2>
+<p>在分鏡表按「匯入檔案」或「貼上文字匯入」。可勾「接在現有分鏡後面」來追加。</p>
+<div class="two">
+<div><div class="pf"><h3>TXT：一行一鏡</h3><button class="copy" data-t="t2">複製</button></div>
+<pre id="t2">8s | She walks toward the camera at the entrance of a narrow shopping lane. Camera: medium-wide, tracking.
+6s | She stops at a vintage shop window and looks at the display. Camera: side view, medium shot.
+She pushes the shop door open and walks inside.</pre>
+<p class="cap">沒寫秒數的行用「沒寫秒數時每鏡 N 秒」的設定。</p></div>
+<div><div class="pf"><h3>CSV：秒數,接力,提示詞</h3><button class="copy" data-t="t3">複製</button></div>
+<pre id="t3">seconds,chain,prompt
+8,true,She walks toward the camera at the entrance of a narrow shopping lane.
+6,true,She stops at a vintage shop window and looks at the display.
+8,false,"Sunset at a railway crossing, she waits as a train passes."</pre>
+<p class="cap">接力欄可寫 true/false、1/0、是/否。</p></div>
+</div>
+<div class="pf"><h3>JSON：完整分鏡（匯出的格式相同）</h3><button class="copy" data-t="t4">複製</button></div>
+<pre id="t4">{
+  "title": "Shimokitazawa Afternoon",
+  "character": "A 25-year-old Japanese woman with long straight black hair, cream knit sweater, light blue high-waisted jeans, white sneakers, small brown shoulder bag.",
+  "style": "Realistic documentary footage, natural light.",
+  "audio": "City ambience, footsteps. No dialogue.",
+  "start_frame": "She stands at the entrance of the narrow shopping lane, afternoon light, medium-wide shot.",
+  "shots": [
+    { "seconds": 6, "chain": false, "scene_zh": "下北澤商店街入口", "action": "She walks toward the camera into the narrow shopping lane.", "camera": "Medium-wide, slow tracking backward.",
+      "end_frame": "She walks in the middle of the lane, shop signs on both sides, medium shot." },
+    { "seconds": 5, "chain": true, "scene_zh": "古著店櫥窗", "action": "She stops and looks at a denim jacket in the window.", "camera": "Side view, medium shot.",
+      "end_frame": "She stands at the vintage shop window looking at a denim jacket, side view, medium shot." }
+  ]
+}</pre>
+<p class="cap">只有 <code>prompt</code> 的鏡頭會原樣送出，不再組合角色、風格、聲音。<code>start_frame</code>、<code>end_frame</code> 只有關鍵影格模式會用到；匯出的 JSON 另外帶 <code>reference</code>（參考圖）和 <code>keyframes</code>（已畫好的影格）。</p>
+</div></section>
+
+<script>
+{
+for(const b of document.querySelectorAll('.copy')){
+ b.addEventListener('click',async()=>{
+  const t=document.getElementById(b.dataset.t).textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='已複製'}catch(e){b.textContent='請手動選取複製'}
+  setTimeout(()=>{b.textContent='複製'},1800);
+ });
+}
+}
+</script>
+</body>
+</html>

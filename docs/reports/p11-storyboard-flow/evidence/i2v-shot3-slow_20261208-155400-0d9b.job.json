@@ -1,0 +1,64 @@
+{
+  "id": "20261208-155400-0d9b",
+  "spec": {
+    "backend": "ComfyUi",
+    "model_dir_override": null,
+    "diffusion_model": "ltx25_uncensored_v1.1-Q4_K_M.gguf",
+    "text_encoder": "gemma4_12b_ltx25_uncensored-Q4_K_M.gguf",
+    "video_vae": "ltx25_uncensored_video_vae.safetensors",
+    "audio_vae": "ltx25_uncensored_audio_vae.safetensors",
+    "mode": "Fl2va",
+    "segments": [
+      {
+        "prompt": "[VISUAL]\n3D animation film style. Medium shot in a lush backyard garden during golden hour. A large, textured oak tree stands in the background with warm amber sunlight filtering through the leaves. The Puppy, a young German Shepherd with a black and brown coat, a black muzzle, and a red collar, turns its head to the side. It spots a small Orange tabby kitten with a round face, green eyes, and white whiskers curled up and sleeping on a sturdy tree branch. Both the Puppy and the Kitten suddenly snap their heads toward each other, their eyes widening in synchronized surprise as they lock eyes in a comical, startled gaze.\n\n[SPEECH]\nNone\n\n[SOUNDS]\nSoft rustling of leaves, distant birds chirping, and a subtle \"boing\" cartoon sound effect when they both gasp.",
+        "frames": 121
+      }
+    ],
+    "width": 640,
+    "height": 384,
+    "scheduler_points": null,
+    "seed": 1801973876400,
+    "rough_mode": "Exact",
+    "loras": [],
+    "keyframes": [
+      "C:\\Users\\Ivan\\AppData\\Roaming\\com.h3studio.app\\storyboards\\sb_1796713688629\\previews\\shot_1796713720984_1_3_1796714523842.png"
+    ],
+    "last_image": null,
+    "reference_audio": null,
+    "kv_cache_mib": null,
+    "output_format": "Webm",
+    "output_stem": "sb_sb179671_s003_f_40483"
+  },
+  "settings_snapshot": {
+    "exe_path": "G:\\h3\\h3-ncnn-vulkan-20261201-windows\\h3-ncnn-vulkan.exe",
+    "model_dir": "G:\\h3\\h3-ncnn-vulkan-20261201-windows\\models\\h3",
+    "lora_dir": null,
+    "comfy_model_dir": "G:\\comfy-models",
+    "comfy_api_url": "http://127.0.0.1:7821",
+    "comfy_profile": "Wildersa",
+    "comfy_opt_root": null,
+    "llm_exe_path": null,
+    "llm_model_path": "G:\\comfy-models\\llm\\gemma-4-12B-it-heretic-Q4_K_M.gguf",
+    "llm_use_gpu": true,
+    "gpu_index": 0,
+    "ram_budget_mib": 0,
+    "vram_budget_mib": 9216,
+    "weight_tmpdir": "G:\\h3\\tmp",
+    "output_dir": "G:\\h3\\out"
+  },
+  "command_display": "POST http://127.0.0.1:7821/prompt | mode=fl2va | diffusion=ltx25_uncensored_v1.1-Q4_K_M.gguf | clip=gemma4_12b_ltx25_uncensored-Q4_K_M.gguf | vae=ltx25_uncensored_video_vae.safetensors | audio_vae=ltx25_uncensored_audio_vae.safetensors | 640x384x121 | seed=1801973876400 | first=C:\\Users\\Ivan\\AppData\\Roaming\\com.h3studio.app\\storyboards\\sb_1796713688629\\previews\\shot_1796713720984_1_3_1796714523842.png",
+  "output_path": "G:\\h3\\out\\sb_sb179671_s003_f_40483.mp4",
+  "state": "Succeeded",
+  "created_at_ms": 1796716440488,
+  "started_at_ms": 1796716440495,
+  "finished_at_ms": 1796718303122,
+  "exit_code": 0,
+  "failure": null,
+  "last_progress": {
+    "stage": "ComfyUI SaveVideo",
+    "step": 8,
+    "total": 8,
+    "elapsed_ms": 1859794,
+    "eta_ms": 0
+  }
+}

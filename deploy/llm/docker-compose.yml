@@ -1,0 +1,43 @@
+# 分鏡用 LLM：llama.cpp server（純 CPU，不佔 B580）。
+# router 模式：請求的 "model" 欄位 = models/llm 下的 GGUF 檔名（不含 .gguf），需要時才載入，一次只留一個。
+# 只綁 127.0.0.1；SwarmUI 的 H3Studio extension 透過 http://127.0.0.1:8090/v1/chat/completions 呼叫。
+services:
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    container_name: h3-llm
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8090:8080"
+    volumes:
+      - ../../models/llm:/models:ro
+      - ./models.ini:/presets/models.ini:ro
+      - ./webui.json:/presets/webui.json:ro
+    command:
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --models-dir
+      - /models
+      # 個別模型的額外設定（目前：Gemma4-26B 的視覺投影檔）
+      - --models-preset
+      - /presets/models.ini
+      # 內建聊天介面的預設值：系統提示 = T2V/T2I 提示詞寫手（使用者在介面裡改過就以介面為準）
+      - --webui-config-file
+      - /presets/webui.json
+      - --models-max
+      - "1"
+      - --ctx-size
+      - "${LLM_CTX:-32768}"   # impacifist 等工具單次提示詞就約 14k token
+      - --threads
+      - "${LLM_THREADS:-16}"
+      - --parallel
+      - "1"
+      - --reasoning
+      - "off"
+      # 閒置 10 分鐘後釋放模型（約 17~21GB RAM），下次請求自動重新載入
+      # 金鑰在同目錄 .env（LLM_API_KEY），擋掉瀏覽器網頁對本機 8090 的跨站呼叫
+      - --api-key
+      - "${LLM_API_KEY:?set LLM_API_KEY in .env}"
+      - --sleep-idle-seconds
+      - "600"

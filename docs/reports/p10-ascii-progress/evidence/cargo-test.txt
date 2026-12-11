@@ -1,0 +1,354 @@
+   Compiling h3-runner v0.1.0 (C:\Users\Ivan\Documents\SideProject\h3image\crates\h3-runner)
+   Compiling h3-studio v0.1.0 (C:\Users\Ivan\Documents\SideProject\h3image\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 22.04s
+     Running unittests src\lib.rs (target\p10-test\debug\deps\h3_core-dcff423a7a2aa73a.exe)
+
+running 29 tests
+test storyboard::tests::normalize_forces_shot_zero_and_scene_boundaries_to_cut ... ok
+test storyboard::tests::stale_cascades_only_through_contiguous_continue_shots ... ok
+test tests::version_is_not_empty ... ok
+test progress::export_bindings_progresssnapshot ... ok
+test memory::export_bindings_memoryestimate ... ok
+test spec::export_bindings_roughmode ... ok
+test spec::export_bindings_promptstyle ... ok
+test spec::export_bindings_loraref ... ok
+test spec::export_bindings_mode ... ok
+test parse::export_bindings_errorkind ... ok
+test spec::export_bindings_backendkind ... ok
+test spec::export_bindings_comfyprofile ... ok
+test spec::export_bindings_segment ... ok
+test storyboard::export_bindings_rendertier ... ok
+test storyboard::export_bindings_shottransition ... ok
+test storyboard::export_bindings_scenestatus ... ok
+test storyboard::export_bindings_shotstatus ... ok
+test validate::export_bindings_severity ... ok
+test validate::export_bindings_issuecode ... ok
+test spec::export_bindings_outputformat ... ok
+test parse::export_bindings_engineevent ... ok
+test spec::export_bindings_enginesettings ... ok
+test storyboard::export_bindings_scenespec ... ok
+test validate::export_bindings_validationissue ... ok
+test storyboard::export_bindings_shotspec ... ok
+test spec::export_bindings_jobspec ... ok
+test storyboard::export_bindings_storyboardrenderconfig ... ok
+test storyboard::export_bindings_storyboardproject ... ok
+test bindings::tests::export_bindings ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\p2_jobspec.rs (target\p10-test\debug\deps\p2_jobspec-4661d29ecf2c1b8b.exe)
+
+running 56 tests
+test frames_to_seconds_124 ... ok
+test empty_lora_path_asks_to_pick_a_file ... ok
+test build_command_sets_weight_tmpdir_env ... ok
+test build_command_rejects_error_but_allows_warning_only ... ok
+test build_command_preserves_special_chars_in_args_and_quotes_powershell_display ... ok
+test build_command_unchecked_t2va_omits_reference_audio ... ok
+test missing_transformer_core_is_reported ... ok
+test build_command_fl2va_three_segments_repeats_p_f_and_i ... ok
+test estimate_for_multi_segment_keeps_prompt_count ... ok
+test build_command_normalizes_frames_120_to_124 ... ok
+test build_command_mkv_extension_and_custom_stem ... ok
+test normalize_frames_table::case_2 ... ok
+test normalize_frames_table::case_1 ... ok
+test normalize_frames_table::case_3 ... ok
+test normalize_frames_table::case_4 ... ok
+test normalize_frames_table::case_5 ... ok
+test normalize_frames_table::case_7 ... ok
+test normalize_frames_table::case_8 ... ok
+test real_t2va_download_is_complete_for_t2va ... ok
+test validate_reports_multiple_errors_with_correct_fields ... ok
+test pi_h3_lora_without_shared_weights_warns ... ok
+test non_pi_h3_lora_does_not_need_shared_weights ... ok
+test multi_segment_fl2va_needs_every_boundary_image ... ok
+test validate_triggers_each_issue_code::case_01 ... ok
+test normalize_frames_table::case_9 ... ok
+test normalize_frames_table::case_6 ... ok
+test real_t2va_download_lacks_fl2va_extras ... ok
+test t2va_rejects_more_than_one_segment_but_single_fl2va_last_image_is_optional ... ok
+test validate_triggers_each_issue_code::case_02 ... ok
+test validate_triggers_each_issue_code::case_03 ... ok
+test validate_triggers_each_issue_code::case_05 ... ok
+test validate_triggers_each_issue_code::case_04 ... ok
+test validate_triggers_each_issue_code::case_07 ... ok
+test validate_triggers_each_issue_code::case_09 ... ok
+test validate_triggers_each_issue_code::case_08 ... ok
+test validate_triggers_each_issue_code::case_06 ... ok
+test validate_triggers_each_issue_code::case_10 ... ok
+test validate_triggers_each_issue_code::case_12 ... ok
+test validate_triggers_each_issue_code::case_15 ... ok
+test validate_triggers_each_issue_code::case_19 ... ok
+test validate_triggers_each_issue_code::case_16 ... ok
+test validate_triggers_each_issue_code::case_17 ... ok
+test validate_triggers_each_issue_code::case_14 ... ok
+test validate_triggers_each_issue_code::case_18 ... ok
+test validate_triggers_each_issue_code::case_22 ... ok
+test validate_triggers_each_issue_code::case_20 ... ok
+test validate_triggers_each_issue_code::case_21 ... ok
+test validate_triggers_each_issue_code::case_11 ... ok
+test validate_triggers_each_issue_code::case_23 ... ok
+test validate_triggers_each_issue_code::case_13 ... ok
+test validate_valid_default_has_no_errors ... ok
+test normalize_frames_properties ... ok
+test build_command_fl2va_with_keyframes_and_last_image ... ok
+test build_command_two_loras_and_budgets ... ok
+test build_command_default_t2va_snapshot ... ok
+test build_estimate_command_has_flag_and_no_output ... ok
+
+test result: ok. 56 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\p3_parser.rs (target\p10-test\debug\deps\p3_parser-3fe0c01de37128d0.exe)
+
+running 39 tests
+test classify_exit_nonzero_with_error_uses_last_error ... ok
+test classify_exit_nonzero_without_error_returns_exit_code ... ok
+test line_splitter_cr_overwrite ... ok
+test line_splitter_crlf_and_finish ... ok
+test line_splitter_invalid_utf8_replaces_with_fffd ... ok
+test line_splitter_multibyte_utf8_across_chunks ... ok
+test classify_exit_zero_and_output_missing_fails ... ok
+test classify_exit_zero_and_output_exists_succeeds ... ok
+test parse_empty_line_returns_empty_text ... ok
+test line_splitter_partial_chunks ... ok
+test line_splitter_truncates_over_64kib ... ok
+test progress_tracker_constant_step_time_eta ... ok
+test progress_tracker_first_step_prefers_engine_reported_secs ... ok
+test progress_tracker_stage_before_first_step_resets_step_baseline ... ok
+test progress_tracker_stage_change_preserves_step ... ok
+test progress_tracker_uses_last_3_steps_average ... ok
+test line_splitter_lf ... ok
+test progress_tracker_no_step_yet_has_no_eta ... ok
+test echoed_settings_are_plain_text_even_with_error_words ... ok
+test comfy_node_line_is_a_stage ... ok
+test real_memory_estimate_uses_selected_peak ... ok
+test parse_memory_estimate_unrecognized_returns_err ... ok
+test parse_memory_estimate_832x480x124 ... ok
+test parse_memory_estimate_1280x736x243_exceeds_b580 ... ok
+test real_run_progress_tracker_eta_after_first_dit_step ... ok
+test real_run_stdout_is_output_path ... ok
+test comfy_sampler_step_line_is_a_step ... ok
+test comfy_steps_drive_the_progress_tracker ... ok
+test parse_err_missing_model ... ok
+test parse_err_bad_gpu ... ok
+test comfy_status_lines_stay_text ... ok
+test parse_help_produces_no_errors ... ok
+test real_err_vram_fell_below_is_out_of_memory ... ok
+test real_run_t2va_reports_dit_steps_with_engine_seconds ... ok
+test real_run_fl2va_parses_like_t2va_plus_image_encoders ... ok
+test real_run_t2va_reports_stages_in_order ... ok
+test parse_run_fl2va_small_snapshot ... ok
+test parse_run_t2va_small_snapshot ... ok
+test real_run_t2va_has_no_errors_and_snapshot ... ok
+
+test result: ok. 39 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running unittests src\lib.rs (target\p10-test\debug\deps\h3_runner-02b275478a19e96f.exe)
+
+running 17 tests
+test prompt_expander::tests::build_args_switches_gpu_and_cpu ... ok
+test prompt_expander::tests::sanitize_strips_control_tokens ... ok
+test prompt_expander::tests::clean_rejects_unclosed_thought_and_empty ... ok
+test prompt_expander::tests::clean_strips_all_thought_variants_and_markers ... ok
+test prompt_expander::tests::preferred_vulkan_device_picks_arc_b580_over_uhd_770 ... ok
+test prompt_expander::tests::parse_outline_json_handles_fences_and_enforces_shot0_cut ... ok
+test utf8_engine::tests::detects_non_ascii_arguments ... ok
+test utf8_engine::tests::inserts_code_page_before_closing_tag ... ok
+test store::export_bindings_jobstate ... ok
+test prompt_expander::export_bindings_expandpromptresult ... ok
+test comfy_runner::export_bindings_comfybackendinfo ... ok
+test runner::export_bindings_stream ... ok
+test store::export_bindings_logline ... ok
+test comfy_sidecar::export_bindings_comfysidecarstatus ... ok
+test store::export_bindings_jobsummary ... ok
+test store::export_bindings_jobdetail ... ok
+test bindings_tests::export_bindings ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src\bin\fake-h3.rs (target\p10-test\debug\deps\fake_h3-08b8651f5a20cc89.exe)
+
+running 1 test
+test tests::parses_script_commands ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\comfy_progress.rs (target\p10-test\debug\deps\comfy_progress-56d218e9c9c2efe1.exe)
+
+running 7 tests
+test ws_url_follows_the_api_scheme_and_host ... ok
+test executing_becomes_a_node_stage_line ... ok
+test node_classes_maps_prompt_node_ids_to_class_types ... ok
+test other_prompts_and_message_types_are_ignored ... ok
+test sampler_progress_becomes_a_step_line_and_other_nodes_a_stage ... ok
+test emitted_lines_parse_into_steps_and_stages ... ok
+test comfy_job_forwards_websocket_progress_as_engine_lines ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.03s
+
+     Running tests\manager.rs (target\p10-test\debug\deps\manager-4db48b608a404614.exe)
+
+running 30 tests
+test state_machine_invalid_transitions_return_err::case_2 ... ok
+test state_machine_invalid_transitions_return_err::case_1 ... ok
+test state_machine_invalid_transitions_return_err::case_3 ... ok
+test state_machine_invalid_transitions_return_err::case_4 ... ok
+test state_machine_invalid_transitions_return_err::case_5 ... ok
+test state_machine_invalid_transitions_return_err::case_7 ... ok
+test state_machine_invalid_transitions_return_err::case_6 ... ok
+test state_machine_valid_transitions::case_1 ... ok
+test state_machine_valid_transitions::case_3 ... ok
+test state_machine_valid_transitions::case_2 ... ok
+test state_machine_valid_transitions::case_5 ... ok
+test state_machine_valid_transitions::case_4 ... ok
+test state_machine_invalid_transitions_return_err::case_8 ... ok
+test enqueue_invalid_spec_returns_error_and_creates_no_dir ... ok
+test store_settings_round_trip_and_default_when_missing ... ok
+test store_log_append_and_read_tail ... ok
+test store_corrupt_job_json_is_skipped_and_renamed ... ok
+test store_atomic_write_leaves_old_file_intact_if_tmp_aborted ... ok
+test default_output_names_are_unique_for_same_second_same_seed ... ok
+test delete_running_fails_and_delete_succeeded_removes_dir_and_output ... ok
+test explicit_output_stem_never_reuses_existing_or_pending_output ... ok
+test cancel_while_engine_is_starting_is_honored ... ok
+test cancel_queued_job_never_starts_runner ... ok
+test cancel_running_job_waits_for_exit_then_starts_next_and_deletes_partial ... ok
+test fifo_queue_runs_one_at_a_time ... ok
+test failed_job_records_last_error_and_deletes_partial_output ... ok
+test startup_recovery_marks_running_interrupted_and_pauses_queued ... ok
+test progress_events_and_log_batching ... ok
+test resumed_recovered_job_succeeds_with_real_runner ... ok
+test end_to_end_with_tokio_runner_and_fake_h3 ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+     Running tests\prompt_expander_e2e.rs (target\p10-test\debug\deps\prompt_expander_e2e-5b607c9a7812537f.exe)
+
+running 12 tests
+test e2e_gemma4_heretic_cpu_fallback ... ignored
+test e2e_gemma4_heretic_gpu_ltx25 ... ignored
+test e2e_gemma4_heretic_gpu_minimax_h3 ... ignored
+test e2e_h3_studio_cats_race_ltx25 ... ignored
+test e2e_h3_studio_cats_race_minimax_h3 ... ignored
+test e2e_h3_studio_i2v_ltx25 ... ignored
+test e2e_h3_studio_i2v_minimax_h3 ... ignored
+test e2e_orange_kitten_10min_full_render ... ignored
+test e2e_orange_kitten_10min_storyboard ... ignored
+test e2e_sidecar_plan_b_and_plan_a_lifecycle ... ignored
+test e2e_storyboard_2shot_minimax_h3 ... ignored
+test e2e_storyboard_3shot_cut_continue_cut ... ignored
+
+test result: ok. 0 passed; 0 failed; 12 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\runner_fake.rs (target\p10-test\debug\deps\runner_fake-821c86fe27eb7ca2.exe)
+
+running 11 tests
+test crash_helper_ignored ... ignored
+test missing_exe_returns_spawn_error ... ok
+test interleaved_stdout_and_stderr_preserve_stream_tags ... ok
+test echo_args_preserves_unicode_quotes_and_dollar_signs ... ok
+test echo_env_passes_h3_weight_tmpdir ... ok
+test exit_code_3_reported ... ok
+test dropping_runner_kills_child_and_grandchild_via_job_object ... ok
+test hard_exit_of_parent_process_kills_engine_via_job_object ... ok
+test spam_200k_lines_completes_without_deadlock ... ok
+test t2va_ok_streams_lines_cr_creates_output_and_exits_once ... ok
+test cancel_hang_forever_exits_quickly_and_removes_pid ... ok
+
+test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running tests\smoke.rs (target\p10-test\debug\deps\smoke-87f0f7bea60eb057.exe)
+
+running 1 test
+test fake_h3_binary_exists ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\store_concurrency.rs (target\p10-test\debug\deps\store_concurrency-2eb05d874548d6d4.exe)
+
+running 1 test
+test overlapping_storyboard_saves_all_succeed_and_leave_valid_json ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests\utf8_engine.rs (target\p10-test\debug\deps\utf8_engine-e4e88bf82932aad6.exe)
+
+running 1 test
+Usage: h3-ncnn-vulkan [options]
+  -p TEXT            prompt text
+  -o PATH            output file (.webm/.mkv)
+  -s W,H             output size
+  -f N               frame count
+  -l N               scheduler points
+  -g N               Vulkan GPU index
+  -m DIR             model directory
+  --estimate-memory  estimate RAM/VRAM usage
+test utf8_copy_is_patched_cached_and_runnable ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running unittests src\lib.rs (target\p10-test\debug\deps\h3_studio_lib-c884cc90b7cf4bb7.exe)
+
+running 11 tests
+test commands::export_bindings_queuestate ... ok
+test events::export_bindings_jobprogresspayload ... ok
+test commands::export_bindings_commanderror ... ok
+test commands::export_bindings_modelentry ... ok
+test commands::export_bindings_ncnnmodelpack ... ok
+test events::export_bindings_storyboardprogresspayload ... ok
+test commands::export_bindings_modemodelstatus ... ok
+test events::export_bindings_joblogpayload ... ok
+test commands::export_bindings_envreport ... ok
+test commands::export_bindings_modelcatalog ... ok
+test bindings_tests::export_bindings ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\main.rs (target\p10-test\debug\deps\h3_studio-f25f85e9b0abdb3e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\ipc.rs (target\p10-test\debug\deps\ipc-bee8b98970b61ea2.exe)
+
+running 11 tests
+test check_environment_reports_exe_and_missing_models ... ok
+test reveal_in_explorer_rejects_escape_paths ... ok
+test settings_get_default_and_save_persists ... ok
+test validate_job_and_preview_command ... ok
+test asset_scope_allows_previous_succeeded_outputs_on_startup ... ok
+test estimate_memory_returns_parsed_values ... ok
+test queue_state_paused_on_recovery_and_resume_starts_job ... ok
+test scan_models_discovers_ncnn_comfy_and_llm_filtering_mmproj ... ok
+test asset_scope_allows_only_succeeded_outputs ... ok
+test expand_prompt_ipc_round_trip_and_cpu_fallback ... ok
+test enqueue_progress_cancel_and_delete_running ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.06s
+
+     Running tests\startup.rs (target\p10-test\debug\deps\startup-cc5ca8a20c0ff7f8.exe)
+
+running 1 test
+test app_state_new_works_outside_tokio_runtime_context ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests h3_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests h3_runner
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests h3_studio_lib
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,29 @@
+01:47:43 === 一般模式 MiniMax-H3 ===
+01:47:46   📸 01-form-filled.png 填好中文提示詞
+01:47:46   📸 02-expand.png [                    ] 0% · 0s / ~30s
+01:47:48   📸 03-expand.png [>                   ] 7% · 2s / ~30s
+01:47:49   📸 04-expand.png [=>                  ] 11% · 3s / ~30s
+01:47:51   📸 05-expand.png [==>                 ] 18% · 5s / ~30s
+01:47:53   📸 06-expand.png [===>                ] 21% · 6s / ~30s
+01:47:54   📸 07-expand.png [====>               ] 25% · 8s / ~30s
+01:47:56   📸 08-expand.png [=====>              ] 32% · 10s / ~30s
+01:47:57   📸 09-expand.png [======>             ] 36% · 11s / ~30s
+01:47:59   📸 10-expand.png [=======>            ] 43% · 13s / ~30s
+01:48:00   📸 11-expand.png [========>           ] 47% · 14s / ~30s
+01:48:03   📸 12-expand-done.png 擴寫完成，進度條消失
+01:48:04   📸 13-before-enqueue.png 241 幀 ≈ 10 秒
+01:48:14   job 20261208-094814-130e
+01:48:14   📸 14-render.png [                    ] 0% · 經過 0:00 · 剩 計算中…
+01:49:00   📸 15-render.png [                    ] 0% · 經過 0:45 · 剩 計算中…
+01:49:45   📸 16-render.png [                    ] 0% · 經過 1:30 · 剩 計算中…
+01:50:30   📸 17-render.png [                    ] 0% · 經過 2:15 · 剩 計算中…
+01:51:15   📸 18-render.png [                    ] 0% · 經過 3:01 · 剩 計算中…
+01:51:49   📸 19-job-finished.png Succeeded
+01:51:49 === 一般模式 MiniMax-H3: OK ===
+[
+  {
+    "scenario": "normal-minimax",
+    "ok": true,
+    "error": null
+  }
+]

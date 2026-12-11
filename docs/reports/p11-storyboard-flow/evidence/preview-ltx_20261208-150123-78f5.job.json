@@ -1,0 +1,62 @@
+{
+  "id": "20261208-150123-78f5",
+  "spec": {
+    "backend": "ComfyUi",
+    "model_dir_override": null,
+    "diffusion_model": "ltx25_uncensored_v1.1-Q4_K_M.gguf",
+    "text_encoder": "gemma4_12b_ltx25_uncensored-Q4_K_M.gguf",
+    "video_vae": "ltx25_uncensored_video_vae.safetensors",
+    "audio_vae": "ltx25_uncensored_audio_vae.safetensors",
+    "mode": "T2va",
+    "segments": [
+      {
+        "prompt": "[VISUAL]\n3D animation film style. Medium shot. A young German Shepherd puppy with black and brown fur, a black saddle, brown limbs, and a small red collar climbs a thick, textured oak tree branch. The puppy's paws grip the rough bark firmly as it looks around with wide, curious eyes. Warm golden hour sunlight illuminates its fur, creating a glowing amber effect. The background features a lush backyard garden with vibrant flowers.\n\n[SPEECH]\nNone\n\n[SOUNDS]\nRustling leaves, the sound of claws scratching against bark, birds chirping in the distance, unscored.",
+        "frames": 9
+      }
+    ],
+    "width": 640,
+    "height": 384,
+    "scheduler_points": null,
+    "seed": 4983664080893264783,
+    "rough_mode": "Exact",
+    "loras": [],
+    "keyframes": [],
+    "last_image": null,
+    "reference_audio": null,
+    "kv_cache_mib": null,
+    "output_format": "Webm",
+    "output_stem": "sb_sb179671_s002_pv_83562"
+  },
+  "settings_snapshot": {
+    "exe_path": "G:\\h3\\h3-ncnn-vulkan-20261201-windows\\h3-ncnn-vulkan.exe",
+    "model_dir": "G:\\h3\\h3-ncnn-vulkan-20261201-windows\\models\\h3",
+    "lora_dir": null,
+    "comfy_model_dir": "G:\\comfy-models",
+    "comfy_api_url": "http://127.0.0.1:7821",
+    "comfy_profile": "Wildersa",
+    "comfy_opt_root": null,
+    "llm_exe_path": null,
+    "llm_model_path": "G:\\comfy-models\\llm\\gemma-4-12B-it-heretic-Q4_K_M.gguf",
+    "llm_use_gpu": true,
+    "gpu_index": 0,
+    "ram_budget_mib": 0,
+    "vram_budget_mib": 9216,
+    "weight_tmpdir": "G:\\h3\\tmp",
+    "output_dir": "G:\\h3\\out"
+  },
+  "command_display": "POST http://127.0.0.1:7821/prompt | mode=t2va | diffusion=ltx25_uncensored_v1.1-Q4_K_M.gguf | clip=gemma4_12b_ltx25_uncensored-Q4_K_M.gguf | vae=ltx25_uncensored_video_vae.safetensors | audio_vae=ltx25_uncensored_audio_vae.safetensors | 640x384x9 | seed=4983664080893264783",
+  "output_path": "G:\\h3\\out\\sb_sb179671_s002_pv_83562.mp4",
+  "state": "Succeeded",
+  "created_at_ms": 1796713283563,
+  "started_at_ms": 1796713283565,
+  "finished_at_ms": 1796713436757,
+  "exit_code": 0,
+  "failure": null,
+  "last_progress": {
+    "stage": "ComfyUI SaveVideo",
+    "step": 8,
+    "total": 8,
+    "elapsed_ms": 152076,
+    "eta_ms": 0
+  }
+}

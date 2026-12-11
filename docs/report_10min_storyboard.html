@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>H3 Studio 完整 10 分鐘（60 鏡）AI 影片 E2E 實測與最佳配置報告</title>
+<style>
+  :root { --bg:#090f1c; --card:#111b2e; --border:#1e2f4d; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --err:#ef4444; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px 20px 60px; background:var(--bg); color:var(--text); font-family:'Segoe UI','Microsoft JhengHei',sans-serif; line-height:1.6; }
+  .wrap { max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:22px; }
+  h1 { margin:0; font-size:26px; color:#fff; }
+  h2 { margin:0 0 12px; font-size:18px; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:6px; }
+  h3 { margin:14px 0 8px; font-size:15px; color:#fff; }
+  .hero { background:linear-gradient(135deg,#0f1d36,#142747); border:1px solid var(--ok); border-radius:14px; padding:22px 24px; }
+  .hero p { margin:8px 0 0; color:#cbd5e1; font-size:14px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-top:16px; }
+  .kpi { background:rgba(9,15,28,.65); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .kpi .lbl { font-size:12px; color:var(--muted); }
+  .kpi .val { font-size:20px; font-weight:700; color:#fff; margin-top:2px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; background:#0d1626; }
+  .mono { font-family:Consolas,monospace; white-space:nowrap; }
+  .small { font-size:12px; color:#cbd5e1; max-width:340px; }
+  .muted { color:var(--muted); }
+  .pill { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; background:#1e293b; border:1px solid var(--border); }
+  .badge-done { background:rgba(34,197,94,.2); border-color:var(--ok); color:#86efac; }
+  .badge-draft { background:rgba(56,189,248,.15); border-color:var(--accent); color:#7dd3fc; }
+  .tr-cut { background:rgba(56,189,248,.14); color:#7dd3fc; }
+  .tr-cont { background:rgba(245,158,11,.16); color:#fde68a; }
+  .keep { color:#86efac; font-weight:600; }
+  .auto { color:#fde68a; font-weight:600; }
+  .hide { color:#fca5a5; font-weight:600; }
+  .scene-block { background:#0d1626; border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:10px; }
+  .scene-block summary { cursor:pointer; font-weight:600; padding:4px 0; }
+  .scene-title { color:#fff; margin-right:8px; }
+  .setting-box { margin:10px 0; padding:8px 12px; border-radius:8px; background:#132238; font-size:12px; color:#cbd5e1; }
+  .bible-box { padding:12px 14px; border-radius:8px; background:#0d1626; border-left:4px solid var(--accent); font-size:13px; }
+  video { width:100%; max-width:720px; border-radius:10px; background:#000; border:1px solid var(--border); margin-top:10px; }
+  ul { margin:6px 0 0 18px; padding:0; }
+  li { margin-bottom:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>H3 Studio 完整 10 分鐘（60 鏡）AI 影片端到端實測報告</h1>
+    <p>測試主題：<strong>一隻黃色小貓咪在街頭的大冒險</strong>（大概 5 個月大的橘貓，卡通風格）｜硬體：Intel i9-13900K + 64GB DDR5 + Intel Arc B580 (12GB VRAM)｜完成日期：2026-12-08 00:03</p>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="lbl">最終完整影片長度</div><div class="val">10 分 9.3 秒（14,624 幀）</div></div>
+      <div class="kpi"><div class="lbl">完整 MP4 檔案大小</div><div class="val">53.98 MB（640×384 / 48kHz）</div></div>
+      <div class="kpi"><div class="lbl">60 鏡總算圖耗時</div><div class="val">101.7 分鐘（平均 97s / 鏡）</div></div>
+      <div class="kpi"><div class="lbl">過夜穩定度（OOM / 自動修復）</div><div class="val">0 OOM｜3 次黑畫面 100% 自癒</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>一、最終 10 分鐘成片與 6 場畫質抽檢（全片零黑畫面）</h2>
+    <div class="bible-box">
+      <strong>Gemma-4 自動鎖定的英文角色聖經（Character Bible）：</strong><br/>
+      A fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose. Art style is vibrant 3D animation (Pixar-style) with soft textures, warm lighting, and expressive facial animations. The kitten&#x27;s fur is golden-orange with white paws.
+    </div>
+    <p>主檔路徑：<code>G:\h3\outputs\orange_kitten_10min_FINAL.mp4</code>（<strong>56,600,168 bytes / 53.98 MB</strong>），由 6 支場次 MP4 經 PyAV 兩段式串流無縫拼接而成。</p>
+    <video controls preload="metadata" src="file:///G:/h3/outputs/orange_kitten_10min_FINAL.mp4"></video>
+    <h3>全片 6 場抽幀像素統計（驗證無黑屏／無花屏）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>場次</th><th>抽檢時間點</th><th>RGB 亮度均值 (mean)</th><th>對比標準差 (std)</th><th>驗收狀態</th></tr></thead>
+        <tbody><tr><td>第 1 場</td><td class='mono'>30s</td><td class='mono'>121.1</td><td class='mono'>45.4</td><td><span class='pill badge-done'>清晰無黑畫面</span></td></tr><tr><td>第 2 場</td><td class='mono'>130s</td><td class='mono'>128.0</td><td class='mono'>54.4</td><td><span class='pill badge-done'>清晰無黑畫面</span></td></tr><tr><td>第 3 場</td><td class='mono'>230s</td><td class='mono'>102.0</td><td class='mono'>60.8</td><td><span class='pill badge-done'>清晰無黑畫面</span></td></tr><tr><td>第 4 場</td><td class='mono'>330s</td><td class='mono'>104.7</td><td class='mono'>48.4</td><td><span class='pill badge-done'>清晰無黑畫面</span></td></tr><tr><td>第 5 場</td><td class='mono'>430s</td><td class='mono'>123.4</td><td class='mono'>49.5</td><td><span class='pill badge-done'>清晰無黑畫面</span></td></tr><tr><td>第 6 場</td><td class='mono'>530s</td><td class='mono'>109.3</td><td class='mono'>71.8</td><td><span class='pill badge-done'>清晰無黑畫面</span></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>二、10 分鐘實戰遇到的真實問題與自動修復實證</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>真實發生的問題</th><th>實測數據／現象</th><th>已落地防護與修正</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>30–60 鏡大綱 JSON 截斷</strong></td>
+            <td>早期單次呼叫 30 鏡超出 1,280 tokens 上限截斷。</td>
+            <td>改為 <strong>2 層場次藍圖（23.5s）→ 每批 6 鏡分批展開（179.6s / 60 鏡）</strong>，搭配 <code>-c 4096</code>，全程 <strong>0 截斷</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>Gemma-4 誤跑內顯 UHD 770</strong></td>
+            <td>寫死 <code>Vulkan0</code> 僅 2.82 tok/s；獨顯 Arc B580 在 <code>Vulkan1</code>。</td>
+            <td>自動偵測 <code>--list-devices</code> 選取 Arc B580（<code>Vulkan1</code>），達 <strong>16.01 tok/s（快 5.7×）</strong>，57 鏡英文補詞僅花 <strong>8.9 分鐘</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>長跑隨機 XPU NaN 黑畫面（~5.3%）</strong></td>
+            <td>60 鏡實測中，第 44、52、57 鏡各出現 1 次 ~21.1 KB 全黑輸出。</td>
+            <td>自動黑畫面偵測（已調高安全門檻至 <strong>&lt; 40 KB</strong>，最多重試 3 次）當場攔截並自動換 Seed 重算，<strong>3/3 全數在第 2 次產出 460 KB–1.18 MB 清晰成片</strong>！</td>
+          </tr>
+          <tr>
+            <td><strong>長時間 SYCL 顯存洩漏與掉速</strong></td>
+            <td>連續運行超過 1.5 小時容易累積顯存碎片。</td>
+            <td>每鏡完自動 <code>/free</code> + <strong>每 15 鏡自動優雅重啟 ComfyUI Worker（本次觸發 3 次）</strong>，從第 4 鏡到第 60 鏡全程穩定 <strong>96.4～100.5 秒/鏡、0 OOM</strong>。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>三、Intel Arc B580 (12GB) 10 分鐘長片實測最佳配置建議</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>配置模式</th><th>解析度</th><th>每鏡幀數</th><th>10 分鐘鏡數</th><th>實測單鏡耗時</th><th>10 分鐘總耗時</th><th>推薦度</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>黃金推薦（本次實測驗證）</strong></td>
+            <td class="mono">640 × 384</td>
+            <td class="mono">249f (10.4s)</td>
+            <td class="mono">60 鏡</td>
+            <td><strong>96.5–100.5 秒</strong></td>
+            <td><strong>~1.7 小時（實測 101.7 分鐘）</strong></td>
+            <td><span class="keep">★★★★★ 最推薦</span></td>
+          </tr>
+          <tr>
+            <td><strong>快節奏剪輯（Final）</strong></td>
+            <td class="mono">640 × 384</td>
+            <td class="mono">193f (8.0s)</td>
+            <td class="mono">75 鏡</td>
+            <td>~95–124 秒</td>
+            <td>~2.1–2.5 小時</td>
+            <td><span class="keep">★★★★☆ 動態多時選用</span></td>
+          </tr>
+          <tr>
+            <td><strong>快速草稿驗構圖（Draft）</strong></td>
+            <td class="mono">512 × 320</td>
+            <td class="mono">121f (5.0s)</td>
+            <td class="mono">120 鏡</td>
+            <td>~50–60 秒</td>
+            <td>~1.7 小時</td>
+            <td><span class="auto">先驗構圖再鎖定轉 Final</span></td>
+          </tr>
+          <tr>
+            <td><strong>高畫質過夜版（Final HD）</strong></td>
+            <td class="mono">832 × 480</td>
+            <td class="mono">193f (8.0s)</td>
+            <td class="mono">75 鏡</td>
+            <td>~210–250 秒</td>
+            <td>~4.5–5.0 小時</td>
+            <td><span class="auto">適合睡前掛機</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>四、UX 選項 Review：哪些該給使用者填、哪些應隱藏全自動？</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>選項欄位</th><th>建議分類</th><th>理由與設計建議</th></tr></thead>
+        <tbody>
+          <tr><td>故事大綱、角色與畫風描述（繁中）</td><td class="keep">必留（核心創意）</td><td>使用者只需填繁體中文，英文 Character Bible 與場景光影鎖定由 Gemma-4 自動產出。</td></tr>
+          <tr><td>目標片長（30秒 / 2分 / 5分 / 10分 / 15分）</td><td class="keep">必留（直覺主控）</td><td>自動換算最佳場次與鏡數（例如 10 分鐘自動帶入 6 場 × 10 鏡 × 249 幀）。</td></tr>
+          <tr><td>主模型（LTX-2.5 / MiniMax-H3）與品質軌道（Draft / Final）</td><td class="keep">必留（簡化下拉）</td><td>底層 VAE、Text Encoder、LoRA 與 FL2VA Vision Encoder 100% 自動配對。</td></tr>
+          <tr><td>每鏡 Cut / Continue、單鏡鎖定 🔒、AI 單鏡重寫</td><td class="keep">必留（導演微調）</td><td>保留精細微調能力，預設值即可直接開跑。</td></tr>
+          <tr><td>目標鏡數、每鏡幀數、Seed、細部解析度</td><td class="auto">自動帶預設（可收進階）</td><td>由片長與品質軌道自動推算，進階使用者再展開覆寫。</td></tr>
+          <tr><td>LLM Context/分批大小、<code>/free</code> 與 15 鏡重啟、黑畫面 &lt; 40 KB 自動換 Seed 重試、PyAV 48kHz 正規化與第 0 幀去重</td><td class="hide">完全隱藏（系統全自動）</td><td>純屬硬體與穩定度防呆，不該增加使用者負擔。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>五、全部 6 場 / 60 鏡完整分鏡表（全數 Done）</h2>
+    
+    <details class="scene-block" open>
+      <summary>
+        <span class="scene-title">第 1 場：巷弄中的孤獨</span>
+        <span class="pill badge-done">10 鏡全完成 (8.64 MB)</span>
+        <span class="muted" style="margin-left:8px;font-weight:400;">小貓在狹窄巷弄中驚恐地發現主人失蹤，它決定踏出舒適圈去尋找，在巨大的垃圾桶旁發出第一聲勇敢的喵嗚。</span>
+      </summary>
+      <div class="setting-box"><strong>場景光影鎖定（Setting Note）：</strong>Narrow urban alleyway, golden hour sunlight filtering through buildings, warm orange and teal palette, dusty atmosphere.</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>鏡號</th><th>標題</th><th>轉場</th><th>劇情與運鏡摘要</th><th>長度</th><th>狀態</th><th>英文提示詞預覽</th></tr></thead>
+          <tbody>
+        <tr>
+          <td class="mono">#01</td>
+          <td><strong>驚惶的發現</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>特寫鏡頭：小貓在空蕩的巷弄中環顧四周，瞳孔放大，焦慮地呼喚主人的名字，毛髮因緊張而微微顫抖。</td>
+          <td class="mono">193f (8.0s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A close-up shot of a fluffy 5-month-old ginger tabby kitten with golden-orange fur, white paws, and a tiny pink nose. The kitten has oversized expressive eyes and is stand...</td>
+        </tr>
+        <tr>
+          <td class="mono">#02</td>
+          <td><strong>掙扎的抉擇</strong></td>
+          <td><span class="pill tr-cont">Continue</span></td>
+          <td>中景鏡頭：小貓站在熟悉的門口，望向陰暗的巷弄深處，眼神從恐懼轉變為堅毅，邁出第一步踏入陰影。</td>
+          <td class="mono">121f (5.0s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Medium shot. The fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose stands before a familiar weathered doorway. The golden-orange f...</td>
+        </tr>
+        <tr>
+          <td class="mono">#03</td>
+          <td><strong>迷失的巷弄</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>廣角鏡頭：從高處俯瞰，小貓顯得極其渺小，在充滿橙色光影與塵埃的狹窄巷弄中獨自前行。</td>
+          <td class="mono">121f (5.0s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A wide-angle high-angle shot looking down into a narrow urban alleyway. A tiny, fluffy 5-month-old ginger tabby kitten with oversized expressive eyes, a pink nose, and whi...</td>
+        </tr>
+        <tr>
+          <td class="mono">#04</td>
+          <td><strong>巨大的威脅</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>低角度鏡頭：小貓停在一個巨大的、生鏽的垃圾桶前，它對著高聳的桶身發出警惕的鳴叫，毛髮豎起。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A low-angle shot in a narrow urban alleyway during golden hour. The fluffy 5-month-old ginger tabby kitten with oversized expressive eyes, a tiny pink nose, and golden-ora...</td>
+        </tr>
+        <tr>
+          <td class="mono">#05</td>
+          <td><strong>勇氣的萌芽</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>特寫鏡頭：小貓深吸一口氣，小巧的粉色鼻子抖動，它決定克服恐懼，挺起胸膛準備發聲。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A close-up shot of the fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose. The kitten stands in the narrow urban alleyway, bathed i...</td>
+        </tr>
+        <tr>
+          <td class="mono">#06</td>
+          <td><strong>第一聲喵嗚</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>近景鏡頭：小貓張開小嘴，發出第一聲清脆而勇敢的喵嗚，聲音在空曠的巷弄中迴盪，帶出堅定的決心。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A close-up shot of the fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose. The kitten&#x27;s golden-orange fur and white paws are render...</td>
+        </tr>
+        <tr>
+          <td class="mono">#07</td>
+          <td><strong>迴聲的餘韻</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>中景鏡頭：小貓發聲後微微顫抖，耳朵抖動，周圍空曠的巷弄似乎在回應它的呼喚，光影在牆面跳動。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Medium shot of the fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose. The kitten&#x27;s golden-orange fur and white paws are rendered i...</td>
+        </tr>
+        <tr>
+          <td class="mono">#08</td>
+          <td><strong>跨越陰影</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>跟隨鏡頭：小貓邁開短小的白爪，踏出陰影區，走向堆疊如山的巨大垃圾桶，眼神充滿決心。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A 3D Pixar-style animation of a fluffy 5-month-old ginger tabby kitten with golden-orange fur, white paws, and a tiny pink nose. The kitten walks with determination throug...</td>
+        </tr>
+        <tr>
+          <td class="mono">#09</td>
+          <td><strong>巨大的威脅</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>低角度仰拍：小貓站在巨大的垃圾桶前，巨大的陰影籠罩它，它顯得渺小卻堅定，準備進一步探索。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A low-angle upward shot of the fluffy 5-month-old ginger tabby kitten with its oversized expressive eyes and tiny pink nose. The kitten stands before a massive, weathered ...</td>
+        </tr>
+        <tr>
+          <td class="mono">#10</td>
+          <td><strong>勇敢的探索</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>特寫鏡頭：小貓用粉色鼻子嗅了嗅空氣中的氣味，眼神從恐懼轉為專注，準備在垃圾堆中尋找主人的線索。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Close-up shot of the fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose. The kitten&#x27;s golden-orange fur and white paws are rendered...</td>
+        </tr></tbody>
+        </table>
+      </div>
+    </details>
+    <details class="scene-block" >
+      <summary>
+        <span class="scene-title">第 2 場：繁忙街頭的驚險</span>
+        <span class="pill badge-done">10 鏡全完成 (10.46 MB)</span>
+        <span class="muted" style="margin-left:8px;font-weight:400;">小貓闖入繁忙的街道，在巨大的車輪與喧囂的車流中穿梭，險些被壓到，最終躲入一個色彩繽紛的露天花園。</span>
+      </summary>
+      <div class="setting-box"><strong>場景光影鎖定（Setting Note）：</strong>Busy city street, high-contrast daylight, motion-blurred cars, vibrant neon signs, cinematic low-angle tracking shots.</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>鏡號</th><th>標題</th><th>轉場</th><th>劇情與運鏡摘要</th><th>長度</th><th>狀態</th><th>英文提示詞預覽</th></tr></thead>
+          <tbody>
+        <tr>
+          <td class="mono">#11</td>
+          <td><strong>踏出巷弄</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>低角度特寫，小貓顫抖著鼻尖，邁出陰暗巷弄，陽光與喧囂的街道景象在瞳孔中縮放。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A low-angle extreme close-up of the fluffy 5-month-old ginger tabby kitten with golden-orange fur and white paws. The kitten&#x27;s tiny pink nose twitches with visible trembli...</td>
+        </tr>
+        <tr>
+          <td class="mono">#12</td>
+          <td><strong>巨大的威脅</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>極廣角鏡頭，小貓站在路邊，巨大的卡車輪胎在身旁轟鳴，車流如流光般掠過，形成動態模糊。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A wide-angle cinematic shot in a Pixar-style 3D animation. The small, fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose stands on ...</td>
+        </tr>
+        <tr>
+          <td class="mono">#13</td>
+          <td><strong>驚險穿梭</strong></td>
+          <td><span class="pill tr-cont">Continue</span></td>
+          <td>側拍追蹤鏡頭，小貓在兩輛疾馳汽車間快速竄過，毛髮因風吹而抖動，表情極度驚恐。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+The camera transitions into a dynamic side-tracking shot as the fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose scurries between...</td>
+        </tr>
+        <tr>
+          <td class="mono">#14</td>
+          <td><strong>險些被壓到</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>特寫鏡頭，一輛貨車突然急剎，輪胎壓過地面的碎石，小貓驚恐地縮在路邊，僅剩幾公分距離。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A close-up shot of the fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose. The kitten&#x27;s golden-orange fur and white paws are visibl...</td>
+        </tr>
+        <tr>
+          <td class="mono">#15</td>
+          <td><strong>發現生機</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>主觀鏡頭，小貓在混亂的車流中看到前方一個色彩繽紛、充滿花朵的露天花園門口。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A cinematic low-angle tracking shot from the kitten&#x27;s point of view (POV). The fluffy 5-month-old ginger tabby kitten with golden-orange fur and white paws navigates a cha...</td>
+        </tr>
+        <tr>
+          <td class="mono">#16</td>
+          <td><strong>奔向避難所</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>慢動作鏡頭，小貓全力奔跑，越過最後一條警戒線，跳入充滿鮮花與陽光的繽紛花園中。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A cinematic 3D animation shot in a vibrant Pixar style. The fluffy 5-month-old ginger tabby kitten with golden-orange fur, white paws, and oversized expressive eyes sprint...</td>
+        </tr>
+        <tr>
+          <td class="mono">#17</td>
+          <td><strong>落入花園的震撼</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>低角度特寫，小貓落在柔軟草地，渾身毛髮因衝刺而蓬鬆，大眼睛閃爍著驚訝與釋放的淚光。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A low-angle close-up of the fluffy 5-month-old ginger tabby kitten with a tiny pink nose and white paws. The kitten lands heavily on a patch of soft, vibrant green grass i...</td>
+        </tr>
+        <tr>
+          <td class="mono">#18</td>
+          <td><strong>靜謐的對比</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>廣角鏡頭，背景是喧囂的車流與霓虹，前景是寧靜的花園，小貓在花叢中喘氣，鼻尖抖動。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A wide cinematic shot in a vibrant 3D Pixar-style animation. The scene creates a stark contrast between two worlds: in the background, a bustling city street is filled wit...</td>
+        </tr>
+        <tr>
+          <td class="mono">#19</td>
+          <td><strong>安全感的回歸</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>近景鏡頭，小貓嗅聞一朵巨大的粉色玫瑰，閉上眼睛，毛茸茸的臉龐在溫暖陽光下顯得安詳。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Close-up shot of the fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose. The kitten leans in to sniff a giant, velvety pink rose. A...</td>
+        </tr>
+        <tr>
+          <td class="mono">#20</td>
+          <td><strong>遠方的呼喚</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>中景鏡頭，小貓突然豎起耳朵，轉頭望向花園門外的喧囂，眼神中充滿期待與希望。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Medium shot of the fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose. The kitten’s golden-orange fur and white paws are rendered i...</td>
+        </tr></tbody>
+        </table>
+      </div>
+    </details>
+    <details class="scene-block" >
+      <summary>
+        <span class="scene-title">第 3 場：花園裡的奇遇</span>
+        <span class="pill badge-done">10 鏡全完成 (9.96 MB)</span>
+        <span class="muted" style="margin-left:8px;font-weight:400;">在花園中，小貓遇到了一隻博學的流浪貓，並從它那裡得知關於城市傳聞與尋找家園的線索。</span>
+      </summary>
+      <div class="setting-box"><strong>場景光影鎖定（Setting Note）：</strong>Lush botanical garden, dappled sunlight, soft pastel greens and pinks, macro shots of flowers.</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>鏡號</th><th>標題</th><th>轉場</th><th>劇情與運鏡摘要</th><th>長度</th><th>狀態</th><th>英文提示詞預覽</th></tr></thead>
+          <tbody>
+        <tr>
+          <td class="mono">#21</td>
+          <td><strong>逃入花園</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>廣角鏡頭：小貓驚恐地縮在花叢中，背景是遠處模糊的車流，它大大的眼睛閃爍著不安，毛髮因受驚而微微炸開。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A wide shot in a vibrant 3D Pixar-style animation. The fluffy 5-month-old ginger tabby kitten with golden-orange fur and white paws is huddled terrified among a dense clus...</td>
+        </tr>
+        <tr>
+          <td class="mono">#22</td>
+          <td><strong>寧靜的避難所</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>中景鏡頭：小貓從草叢中探出頭，呼吸急促。陽光穿透樹葉，在它金黃色的毛髮上灑下斑駁光影，環境變得安靜且溫馨。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Medium shot. The fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose emerges from a cluster of lush green grass. The kitten is breat...</td>
+        </tr>
+        <tr>
+          <td class="mono">#23</td>
+          <td><strong>神秘的陰影</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>特寫鏡頭：小貓的耳朵抖動，一對巨大的瞳孔縮小。在不遠處的巨大繡球花後，出現一對深邃且沉穩的眼睛在注視它。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A close-up shot of the fluffy 5-month-old ginger tabby kitten with golden-orange fur and white paws. Its ears twitch nervously, and its large expressive eyes constrict as ...</td>
+        </tr>
+        <tr>
+          <td class="mono">#24</td>
+          <td><strong>博學的長者</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>中景鏡頭：一隻身著灰褐色毛皮、神情從容的流浪貓優雅地走出花叢，它尾巴輕輕勾起，展現出與小貓截然不同的成熟氣質。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Medium shot. A mature stray cat with sleek, grey-brown fur and a calm, composed expression emerges gracefully from a cluster of lush flowers in the botanical garden. The k...</td>
+        </tr>
+        <tr>
+          <td class="mono">#25</td>
+          <td><strong>初次對話</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>雙人對照鏡頭：流浪貓用低沉且富有磁性的聲音開口，小貓好奇地歪著頭，兩者在粉色花叢間對視，空氣中充滿神秘感。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A vibrant 3D Pixar-style animation of the fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose. The kitten has golden-orange fur and ...</td>
+        </tr>
+        <tr>
+          <td class="mono">#26</td>
+          <td><strong>傳聞與線索</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>過肩鏡頭：流浪貓指了指遠處高聳的鐘樓，低聲訴說城市傳聞。小貓專注地傾聽，眼神中閃過一絲希望的火花。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Over-the-shoulder shot looking past the ginger tabby kitten toward a towering, ornate clock tower in the distance. The kitten, a fluffy 5-month-old ginger tabby with golde...</td>
+        </tr>
+        <tr>
+          <td class="mono">#27</td>
+          <td><strong>遠方的鐘樓</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>遠景鏡頭：在繁華城市的背景下，一座古老的鐘樓在夕陽餘暉中顯現，鐘聲隱約在空氣中震動。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A wide cinematic shot of a majestic, ancient stone bell tower standing tall against a bustling city skyline. The scene is bathed in the warm, golden-orange glow of a setti...</td>
+        </tr>
+        <tr>
+          <td class="mono">#28</td>
+          <td><strong>領悟與決心</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>特寫鏡頭：小貓的瞳孔微微收縮，映照出鐘樓的倒影，眼神從困惑轉變為堅定的決心。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A close-up shot of the fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose. The kitten&#x27;s golden-orange fur and white paws are render...</td>
+        </tr>
+        <tr>
+          <td class="mono">#29</td>
+          <td><strong>神秘地圖的暗示</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>中景鏡頭：流浪貓伸出爪子，在花叢上劃出一個特定的方向，小貓緊跟著指尖的動作移動。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Medium shot of the fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose. The kitten has golden-orange fur and white paws. In a lush b...</td>
+        </tr>
+        <tr>
+          <td class="mono">#30</td>
+          <td><strong>新的旅程</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>低角度追隨鏡頭：兩隻貓咪並肩跳出花園圍欄，朝向遠方鐘樓的方向邁開腳步，背影顯得勇敢。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A low-angle tracking shot follows two fluffy 5-month-old ginger tabby kittens with oversized expressive eyes and tiny pink noses as they jump over a low garden fence. Thei...</td>
+        </tr></tbody>
+        </table>
+      </div>
+    </details>
+    <details class="scene-block" >
+      <summary>
+        <span class="scene-title">第 4 場：暴雨中的迷失</span>
+        <span class="pill badge-done">10 鏡全完成 (8.61 MB)</span>
+        <span class="muted" style="margin-left:8px;font-weight:400;">突如其來的暴雨讓小貓陷入恐懼，它在濕冷的街道上奔跑，試圖躲避冰冷的雨滴與巨大的水窪。</span>
+      </summary>
+      <div class="setting-box"><strong>場景光影鎖定（Setting Note）：</strong>Rainy city street at night, moody blue and grey tones, neon reflections in puddles, dramatic lighting.</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>鏡號</th><th>標題</th><th>轉場</th><th>劇情與運鏡摘要</th><th>長度</th><th>狀態</th><th>英文提示詞預覽</th></tr></thead>
+          <tbody>
+        <tr>
+          <td class="mono">#31</td>
+          <td><strong>暴雨驟降</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>全景鏡頭。原本寧靜的街道被巨大的雷聲與暴雨瞬間吞沒，霓虹燈光在雨幕中閃爍，小貓驚恐地縮起耳朵。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Wide shot. A vibrant 3D Pixar-style animation of a fluffy 5-month-old ginger tabby kitten with a tiny pink nose and oversized expressive eyes. The kitten has golden-orange...</td>
+        </tr>
+        <tr>
+          <td class="mono">#32</td>
+          <td><strong>恐懼的眼神</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>特寫鏡頭。小貓那雙碩大的眼睛因恐懼而放大，粉色小鼻子因寒冷而微微顫抖，毛髮被雨水打濕變得有些塌陷。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Close-up shot of the 5-month-old ginger tabby kitten. Its oversized, expressive eyes widen in extreme fear, pupils dilated. The tiny pink nose trembles slightly from the c...</td>
+        </tr>
+        <tr>
+          <td class="mono">#33</td>
+          <td><strong>奔跑逃命</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>跟隨鏡頭。小貓在濕滑的街道上瘋狂奔跑，金黃色的毛髮在藍色調的夜色中顯得格外突出，它試圖躲避巨大的水窪。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A wide tracking shot of the fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose. The kitten&#x27;s golden-orange fur and white paws contr...</td>
+        </tr>
+        <tr>
+          <td class="mono">#34</td>
+          <td><strong>冰冷的雨滴</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>微距鏡頭。雨滴重重地落在小貓的頭頂，它因被冰冷的雨水擊中而縮起身體，試圖找尋任何可以遮蔽的掩體。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A macro close-up shot of the fluffy 5-month-old ginger tabby kitten with its golden-orange fur and white paws. The kitten has oversized expressive eyes and a tiny pink nos...</td>
+        </tr>
+        <tr>
+          <td class="mono">#35</td>
+          <td><strong>霓虹倒影的迷宮</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>低角度鏡頭。小貓在閃爍的霓虹燈倒影中左右張望，街道變得陌生且壓抑，它在水窪與廢棄箱子間穿梭。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A low-angle tracking shot in a 3D Pixar-style animation. The fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose navigates a dark, r...</td>
+        </tr>
+        <tr>
+          <td class="mono">#36</td>
+          <td><strong>孤獨的求救</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>中景鏡頭。小貓在空曠的街道中央發出細微的喵嗚聲，雨水模糊了它周圍的景致，顯現出它極度的孤獨與無助。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Medium shot of the fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose, standing in the center of a vast, empty city street at night...</td>
+        </tr>
+        <tr>
+          <td class="mono">#37</td>
+          <td><strong>閃電驚嚇</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>特寫鏡頭。一道強烈閃電劃破夜空，照亮小貓驚恐的表情，它巨大的眼睛因受驚而睜大，鬍鬚顫抖。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A close-up shot of the fluffy 5-month-old ginger tabby kitten with its golden-orange fur and white paws. The kitten is on a rainy city street at night, with neon lights re...</td>
+        </tr>
+        <tr>
+          <td class="mono">#38</td>
+          <td><strong>狂奔逃避</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>遠景鏡頭。小貓在傾盆大雨中瘋狂奔跑，四隻白色的爪子在濕滑的地面上掙扎，試圖躲避巨大的水窪。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A wide shot of a fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose. The kitten has golden-orange fur and white paws. It is running...</td>
+        </tr>
+        <tr>
+          <td class="mono">#39</td>
+          <td><strong>雨幕中的掙扎</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>中景鏡頭。小貓鑽入一個生鏽的垃圾桶旁，渾身濕透，毛髮變得扁平，它瑟瑟發抖地縮成一團躲避雨滴。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A medium shot of the fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose. The kitten is soaked from the rain, its golden-orange fur ...</td>
+        </tr>
+        <tr>
+          <td class="mono">#40</td>
+          <td><strong>絕望的遠眺</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>低角度鏡頭。小貓從垃圾桶邊探出頭，望向遠處模糊的城市燈火，雨水在它粉色小鼻子尖端滴落。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A low-angle shot in a 3D Pixar-style animation. The fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose peeks out from behind a larg...</td>
+        </tr></tbody>
+        </table>
+      </div>
+    </details>
+    <details class="scene-block" >
+      <summary>
+        <span class="scene-title">第 5 場：最後的追逐</span>
+        <span class="pill badge-done">10 鏡全完成 (10.57 MB)</span>
+        <span class="muted" style="margin-left:8px;font-weight:400;">小貓在遠處聽到熟悉的呼喚聲，它拼命奔跑穿過廣場，在巨大的噴泉旁與焦急尋找它的主人重逢。</span>
+      </summary>
+      <div class="setting-box"><strong>場景光影鎖定（Setting Note）：</strong>Grand public square, twilight, dramatic spotlight effects, wide cinematic shots of the city skyline.</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>鏡號</th><th>標題</th><th>轉場</th><th>劇情與運鏡摘要</th><th>長度</th><th>狀態</th><th>英文提示詞預覽</th></tr></thead>
+          <tbody>
+        <tr>
+          <td class="mono">#41</td>
+          <td><strong>驚恐中的聽覺</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>特寫鏡頭：小貓在雨中縮成一團，耳朵突然抖動，瞳孔放大，捕捉到遠處傳來的微弱呼喚聲。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A close-up shot of the fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose. The kitten is huddled into a small ball on the ground in...</td>
+        </tr>
+        <tr>
+          <td class="mono">#42</td>
+          <td><strong>奔向希望</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>中景鏡頭：小貓猛地起身，撥開積水，在傾盆大雨中朝聲音來源的方向瘋狂奔跑，毛髮被雨水打濕。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Medium shot, the fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose suddenly leaps upward, pushing through a puddle of water. In th...</td>
+        </tr>
+        <tr>
+          <td class="mono">#43</td>
+          <td><strong>廣場的奔馳</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>遠景鏡頭：廣角鏡頭展現宏大的廣場，小貓如一團橘色火花，穿過空曠的石磚地，背景是閃爍的城市燈光。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A wide cinematic shot in a vibrant 3D Pixar-style animation. The fluffy 5-month-old ginger tabby kitten with white paws and large expressive eyes dashes across a vast, gra...</td>
+        </tr>
+        <tr>
+          <td class="mono">#44</td>
+          <td><strong>跨越水窪</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>低角度追隨鏡頭：鏡頭緊跟小貓腳步，它跳過巨大的水窪，濺起的水花在黃昏的餘暉與燈光下閃爍。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A low-angle tracking shot follows the fluffy 5-month-old ginger tabby kitten as it navigates the cobblestones of a grand public square at twilight. The kitten has golden-o...</td>
+        </tr>
+        <tr>
+          <td class="mono">#45</td>
+          <td><strong>噴泉邊的奔赴</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>全景鏡項：小貓衝向巨大的噴泉，噴泉在燈光的照射下如銀色絲帶，它在濕滑的地面上拼命狂奔。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Wide cinematic shot of the fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose. The kitten, with golden-orange fur and white paws, s...</td>
+        </tr>
+        <tr>
+          <td class="mono">#46</td>
+          <td><strong>重逢的瞬間</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>特寫鏡頭：小貓在噴泉旁停下，大口喘氣，遠處出現一雙伸出的手，兩人的視線在雨幕中交匯。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A close-up shot of the fluffy 5-month-old ginger tabby kitten with golden-orange fur and white paws. The kitten stops by a stone fountain in the grand public square, panti...</td>
+        </tr>
+        <tr>
+          <td class="mono">#47</td>
+          <td><strong>主人的奔向</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>中景鏡頭：主人在雨中跨越濕滑的地面，跨過噴泉邊的石磚，雙手伸向空中，神情焦急且充滿愛意。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Medium shot. A person&#x27;s hands and upper body appear in the frame as they dash through a grand public square at twilight. The ground is slick with rain, and the person fran...</td>
+        </tr>
+        <tr>
+          <td class="mono">#48</td>
+          <td><strong>跨越距離的連結</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>特寫鏡頭：小貓看到主人靠近，瞳孔放大，渾身毛髮因興奮而微微顫抖，小巧的肉掌在地面抓地前進。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A cinematic close-up of the fluffy 5-month-old ginger tabby kitten in the grand public square at twilight. The kitten has golden-orange fur, white paws, and a tiny pink no...</td>
+        </tr>
+        <tr>
+          <td class="mono">#49</td>
+          <td><strong>溫情的擁抱</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>近景鏡頭：主人蹲下身子，雙手接住掙扎的小貓，將它緊緊按入懷中，雨水在兩人的衣服與毛髮上飛濺。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A close-up shot in a vibrant 3D Pixar-style animation. The owner, dressed in a soaked trench coat, crouches down and catches the struggling ginger tabby kitten with both h...</td>
+        </tr>
+        <tr>
+          <td class="mono">#50</td>
+          <td><strong>平靜的港灣</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>遠景鏡頭：廣角鏡頭捕捉廣場全景，在華麗的城市燈光與雨幕中，兩人的身影在巨大的噴泉前緊緊相擁。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A wide cinematic shot of the grand public square at twilight. The kitten, a fluffy 5-month-old ginger tabby with a tiny pink nose and golden-orange fur with white paws, is...</td>
+        </tr></tbody>
+        </table>
+      </div>
+    </details>
+    <details class="scene-block" >
+      <summary>
+        <span class="scene-title">第 6 場：溫馨的歸宿</span>
+        <span class="pill badge-done">10 鏡全完成 (7.83 MB)</span>
+        <span class="muted" style="margin-left:8px;font-weight:400;">小貓回到溫馨的家，蜷縮在熟悉的毛毯上入睡，窗外月光灑在它疲憊但滿足的臉龐上。</span>
+      </summary>
+      <div class="setting-box"><strong>場景光影鎖定（Setting Note）：</strong>Cozy living room, warm indoor lighting, soft textures, soft moonlight from a large window.</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>鏡號</th><th>標題</th><th>轉場</th><th>劇情與運鏡摘要</th><th>長度</th><th>狀態</th><th>英文提示詞預覽</th></tr></thead>
+          <tbody>
+        <tr>
+          <td class="mono">#51</td>
+          <td><strong>奔向歸宿</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>廣角鏡頭。小貓在城市燈火中奔跑，最後跨過門檻進入溫馨的玄關，畫面從動態轉為寧靜。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Wide shot. A fluffy 5-month-old ginger tabby kitten with oversized expressive eyes, a tiny pink nose, and golden-orange fur with white paws runs across a cobblestone stree...</td>
+        </tr>
+        <tr>
+          <td class="mono">#52</td>
+          <td><strong>熟悉的溫馨</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>中景鏡頭。小貓踏入客廳，鼻尖嗅到熟悉的氣味，尾巴輕輕擺動，眼神中流露出安心的表情。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Medium shot, a fluffy 5-month-old ginger tabby kitten with oversized expressive eyes, a tiny pink nose, and golden-orange fur with white paws. The kitten steps into a cozy...</td>
+        </tr>
+        <tr>
+          <td class="mono">#53</td>
+          <td><strong>毛毯上的溫柔</strong></td>
+          <td><span class="pill tr-cont">Continue</span></td>
+          <td>特寫鏡頭。小貓跳上厚實的毛毯，爪子陷入柔軟纖維中，它疲憊地打了一個小哈欠，露出粉色鼻尖。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Close-up shot. The ginger tabby kitten with fluffy golden-orange fur and white paws leaps onto a thick, plush cream-colored blanket. Its tiny paws sink deeply into the sof...</td>
+        </tr>
+        <tr>
+          <td class="mono">#54</td>
+          <td><strong>蜷縮入眠</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>近景鏡頭。小貓在毛毯中心轉個圈，將臉埋入其中，身體縮成一個毛茸茸的小球，眼睛慢慢閉合。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Close-up shot of the fluffy 5-month-old ginger tabby kitten with oversized expressive eyes and a tiny pink nose. The kitten is nestled in the center of a thick, cream-colo...</td>
+        </tr>
+        <tr>
+          <td class="mono">#55</td>
+          <td><strong>月光洗禮</strong></td>
+          <td><span class="pill tr-cont">Continue</span></td>
+          <td>側拍鏡頭。月光從大窗戶灑入，柔和的光影掃過小貓金黃色的毛髮，營造出寧靜且神聖的氛圍。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A profile shot in a cozy living room. The kitten, a fluffy 5-month-old ginger tabby with white paws and a tiny pink nose, remains nestled in the center of the soft blanket...</td>
+        </tr>
+        <tr>
+          <td class="mono">#56</td>
+          <td><strong>滿足的夢鄉</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>極致特寫。鏡頭聚焦在小貓睡夢中的臉龐，長長的睫毛微微顫動，在溫馨的燈光與月色下入睡。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Extreme close-up of the 5-month-old ginger tabby kitten&#x27;s face. The kitten has fluffy golden-orange fur, a tiny pink nose, and large expressive eyes that are now closed in...</td>
+        </tr>
+        <tr>
+          <td class="mono">#57</td>
+          <td><strong>毛毯上的安穩</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>中景鏡頭。小貓蜷縮在厚實的米色毛毯中心，身體縮成一個圓球，尾巴尖端輕輕勾住毛毯邊緣。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Medium shot. A fluffy 5-month-old ginger tabby kitten with oversized expressive eyes, a tiny pink nose, and golden-orange fur with white paws is curled into a tight ball i...</td>
+        </tr>
+        <tr>
+          <td class="mono">#58</td>
+          <td><strong>溫馨的細節</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>特寫鏡頭。鏡頭緩慢滑過小貓粉嫩的鼻尖與毛茸茸的耳尖，周圍是柔軟的織物紋理與溫潤的室內燈光。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Extreme close-up of the 5-month-old ginger tabby kitten. The camera glides slowly and smoothly across the kitten&#x27;s tiny pink nose and the soft, fluffy tips of its ears. Th...</td>
+        </tr>
+        <tr>
+          <td class="mono">#59</td>
+          <td><strong>月影交織</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>廣角鏡頭。從側方拍攝，窗外的月光與室內的暖色燈光在小貓身上交織，營造出極致寧靜的層次感。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+A wide shot in a cozy living room. A fluffy 5-month-old ginger tabby kitten with oversized expressive eyes, a tiny pink nose, and golden-orange fur with white paws sits pe...</td>
+        </tr>
+        <tr>
+          <td class="mono">#60</td>
+          <td><strong>最終的安穩</strong></td>
+          <td><span class="pill tr-cut">Cut</span></td>
+          <td>極致特寫。鏡頭聚焦在小貓平穩起伏的胸膛與輕微顫動的鬍鬚，畫面漸漸淡出至溫柔的深色調。</td>
+          <td class="mono">249f (10.4s)</td>
+          <td><span class="pill badge-done">Done</span></td>
+          <td class="small">[VISUAL]
+Extreme close-up of the 5-month-old ginger tabby kitten in the cozy living room. The camera focuses tightly on the kitten&#x27;s chest, showing its steady, rhythmic rise and fa...</td>
+        </tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+04:08:42 prompts saved for shots 1,2,4
+04:08:42 render shot 1 …
+04:12:48 shot 1: Done seed=1798750445079 246s -> G:\h3\out\sb_sb179669_s001_f_22662.mp4
+04:12:48 render shot 2 …
+04:17:11 shot 2: Done seed=1801465387930 263s -> G:\h3\out\sb_sb179669_s002_f_68760.mp4
+04:17:11 render shot 4 …
+04:21:46 shot 4: Done seed=1787428031137 275s -> G:\h3\out\sb_sb179669_s004_f_31781.mp4
+04:21:52 exported G:\h3\out\storyboard_E2ELTX-25_1796703709457.mp4
+{"exported":"G:\\h3\\out\\storyboard_E2ELTX-25_1796703709457.mp4","shots":[["Done",1798750445079,"G:\\h3\\out\\sb_sb179669_s001_f_22662.mp4"],["Done",1801465387930,"G:\\h3\\out\\sb_sb179669_s002_f_68760.mp4"],["Done",1801897412640,"G:\\h3\\out\\sb_sb179669_s003_f_59891.mp4"],["Done",1787428031137,"G:\\h3\\out\\sb_sb179669_s004_f_31781.mp4"]]}

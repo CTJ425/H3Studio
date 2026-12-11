@@ -1,0 +1,185 @@
+    Checking h3-runner v0.1.0 (C:\Users\Ivan\Documents\SideProject\h3image\crates\h3-runner)
+    Checking h3-studio v0.1.0 (C:\Users\Ivan\Documents\SideProject\h3image\src-tauri)
+error: field assignment outside of initializer for an instance created with Default::default()
+   --> crates\h3-runner\tests\prompt_expander_e2e.rs:220:5
+    |
+220 |     spec.backend = BackendKind::ComfyUi;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: consider initializing the variable with `h3_core::JobSpec { backend: BackendKind::ComfyUi, diffusion_model: Some("ltx25_uncensored_v1.1-Q4_K_M.gguf".into()), text_encoder: Some("gemma4_12b_ltx25_uncensored-Q4_K_M.gguf".into()), video_vae: Some("ltx25_uncensored_video_vae.safetensors".into()), audio_vae: Some("ltx25_uncensored_audio_vae.safetensors".into()), width: 640, height: 384, seed: 42, ..Default::default() }` and removing relevant reassignments
+   --> crates\h3-runner\tests\prompt_expander_e2e.rs:219:5
+    |
+219 |     let mut spec = JobSpec::default();
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#field_reassign_with_default
+    = note: `-D clippy::field-reassign-with-default` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::field_reassign_with_default)]`
+
+error: field assignment outside of initializer for an instance created with Default::default()
+   --> crates\h3-runner\tests\prompt_expander_e2e.rs:310:5
+    |
+310 |     spec.backend = BackendKind::ComfyUi;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: consider initializing the variable with `h3_core::JobSpec { backend: BackendKind::ComfyUi, diffusion_model: Some("minimax_h3_fl2va_pruned-Q4_K.gguf".into()), text_encoder: Some("qwen3vl_32b_minimax_h3-Q4_K_M.gguf".into()), video_vae: Some("minimax_h3_video_vae_fp16.safetensors".into()), audio_vae: Some("minimax_h3_audio_vae_fp32.safetensors".into()), loras: vec![LoraRef {
+              path: PathBuf::from(
+                  r"G:\comfy-models\loras\minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+              ),
+              scale: 1.0,
+          }], width: 640, height: 352, scheduler_points: Some(4), seed: 42, ..Default::default() }` and removing relevant reassignments
+   --> crates\h3-runner\tests\prompt_expander_e2e.rs:309:5
+    |
+309 |     let mut spec = JobSpec::default();
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#field_reassign_with_default
+
+error: field assignment outside of initializer for an instance created with Default::default()
+   --> crates\h3-runner\tests\prompt_expander_e2e.rs:449:5
+    |
+449 |     spec.backend = BackendKind::ComfyUi;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: consider initializing the variable with `h3_core::JobSpec { backend: BackendKind::ComfyUi, mode: Mode::Fl2va, keyframes: vec![first_frame], diffusion_model: Some("ltx25_uncensored_v1.1-Q4_K_M.gguf".into()), text_encoder: Some("gemma4_12b_ltx25_uncensored-Q4_K_M.gguf".into()), video_vae: Some("ltx25_uncensored_video_vae.safetensors".into()), audio_vae: Some("ltx25_uncensored_audio_vae.safetensors".into()), width: 640, height: 384, seed: 101, output_stem: Some("e2e_i2v_ltx25".into()), ..Default::default() }` and removing relevant reassignments
+   --> crates\h3-runner\tests\prompt_expander_e2e.rs:448:5
+    |
+448 |     let mut spec = JobSpec::default();
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#field_reassign_with_default
+
+error: field assignment outside of initializer for an instance created with Default::default()
+   --> crates\h3-runner\tests\prompt_expander_e2e.rs:522:5
+    |
+522 |     spec.backend = BackendKind::ComfyUi;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: consider initializing the variable with `h3_core::JobSpec { backend: BackendKind::ComfyUi, mode: Mode::Fl2va, keyframes: vec![first_frame], diffusion_model: Some("minimax_h3_fl2va_pruned-Q4_K.gguf".into()), text_encoder: Some("qwen3vl_32b_minimax_h3-Q4_K_M.gguf".into()), video_vae: Some("minimax_h3_video_vae_fp16.safetensors".into()), audio_vae: Some("minimax_h3_audio_vae_fp32.safetensors".into()), loras: vec![LoraRef {
+              path: PathBuf::from(
+                  r"G:\comfy-models\loras\minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+              ),
+              scale: 1.0,
+          }], width: 640, height: 352, scheduler_points: Some(4), seed: 102, output_stem: Some("e2e_i2v_minimax_h3".into()), ..Default::default() }` and removing relevant reassignments
+   --> crates\h3-runner\tests\prompt_expander_e2e.rs:521:5
+    |
+521 |     let mut spec = JobSpec::default();
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#field_reassign_with_default
+
+error: field assignment outside of initializer for an instance created with Default::default()
+   --> crates\h3-runner\tests\prompt_expander_e2e.rs:685:9
+    |
+685 |         spec.backend = BackendKind::ComfyUi;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: consider initializing the variable with `h3_core::JobSpec { backend: BackendKind::ComfyUi, mode: if is_continue { Mode::Fl2va } else { Mode::T2va }, ..Default::default() }` and removing relevant reassignments
+   --> crates\h3-runner\tests\prompt_expander_e2e.rs:684:9
+    |
+684 |         let mut spec = JobSpec::default();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#field_reassign_with_default
+
+error: the loop variable `i` is used to index `test_frames`
+    --> crates\h3-runner\tests\prompt_expander_e2e.rs:1041:14
+     |
+1041 |     for i in 0..3 {
+     |              ^^^^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#needless_range_loop
+     = note: `-D clippy::needless-range-loop` implied by `-D warnings`
+     = help: to override `-D warnings` add `#[allow(clippy::needless_range_loop)]`
+help: consider using an iterator and enumerate()
+     |
+1041 -     for i in 0..3 {
+1041 +     for (i, <item>) in test_frames.iter().enumerate() {
+     |
+
+error: field assignment outside of initializer for an instance created with Default::default()
+    --> crates\h3-runner\tests\prompt_expander_e2e.rs:1045:9
+     |
+1045 |         spec.backend = BackendKind::ComfyUi;
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+note: consider initializing the variable with `h3_core::JobSpec { backend: BackendKind::ComfyUi, mode: if is_continue { Mode::Fl2va } else { Mode::T2va }, ..Default::default() }` and removing relevant reassignments
+    --> crates\h3-runner\tests\prompt_expander_e2e.rs:1044:9
+     |
+1044 |         let mut spec = JobSpec::default();
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#field_reassign_with_default
+
+error: field assignment outside of initializer for an instance created with Default::default()
+    --> crates\h3-runner\tests\prompt_expander_e2e.rs:1343:9
+     |
+1343 |         spec.backend = BackendKind::ComfyUi;
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+note: consider initializing the variable with `h3_core::JobSpec { backend: BackendKind::ComfyUi, mode: if effective_continue {
+                  Mode::Fl2va
+              } else {
+                  Mode::T2va
+              }, ..Default::default() }` and removing relevant reassignments
+    --> crates\h3-runner\tests\prompt_expander_e2e.rs:1342:9
+     |
+1342 |         let mut spec = JobSpec::default();
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#field_reassign_with_default
+
+error: function call inside of `expect`
+    --> crates\h3-runner\tests\prompt_expander_e2e.rs:1462:35
+     |
+1462 |         let video_path = shot_out.expect(&format!("Shot {} failed after 3 attempts", i + 1));
+     |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `unwrap_or_else(|| panic!("Shot {} failed after 3 attempts", i + 1))`
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#expect_fun_call
+     = note: `-D clippy::expect-fun-call` implied by `-D warnings`
+     = help: to override `-D warnings` add `#[allow(clippy::expect_fun_call)]`
+
+error: field assignment outside of initializer for an instance created with Default::default()
+    --> crates\h3-runner\tests\prompt_expander_e2e.rs:1596:5
+     |
+1596 |     s1.backend = BackendKind::ComfyUi;
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+note: consider initializing the variable with `h3_core::JobSpec { backend: BackendKind::ComfyUi, mode: Mode::T2va, diffusion_model: Some("minimax_h3_fl2va_pruned-Q4_K.gguf".into()), text_encoder: Some("qwen3-vl-32b-ultra-heretic-minimax-h3-q5_k_m.gguf".into()), video_vae: Some("minimax_h3_video_vae_fp16.safetensors".into()), audio_vae: Some("minimax_h3_audio_vae_fp32.safetensors".into()), loras: vec![lora.clone()], width: 640, height: 352, scheduler_points: Some(4), seed: 4201, output_stem: Some("e2e_sb_minimax_s1".into()), ..Default::default() }` and removing relevant reassignments
+    --> crates\h3-runner\tests\prompt_expander_e2e.rs:1595:5
+     |
+1595 |     let mut s1 = JobSpec::default();
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#field_reassign_with_default
+
+error: field assignment outside of initializer for an instance created with Default::default()
+    --> crates\h3-runner\tests\prompt_expander_e2e.rs:1654:5
+     |
+1654 |     s2.backend = BackendKind::ComfyUi;
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+note: consider initializing the variable with `h3_core::JobSpec { backend: BackendKind::ComfyUi, mode: Mode::Fl2va, keyframes: vec![frame1], diffusion_model: Some("minimax_h3_fl2va_pruned-Q4_K.gguf".into()), text_encoder: Some("qwen3vl_32b_minimax_h3-Q4_K_M.gguf".into()), video_vae: Some("minimax_h3_video_vae_fp16.safetensors".into()), audio_vae: Some("minimax_h3_audio_vae_fp32.safetensors".into()), loras: vec![lora], width: 640, height: 352, scheduler_points: Some(4), seed: 4202, output_stem: Some("e2e_sb_minimax_s2".into()), ..Default::default() }` and removing relevant reassignments
+    --> crates\h3-runner\tests\prompt_expander_e2e.rs:1653:5
+     |
+1653 |     let mut s2 = JobSpec::default();
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#field_reassign_with_default
+
+error: could not compile `h3-runner` (test "prompt_expander_e2e") due to 11 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: this `if` statement can be collapsed
+   --> src-tauri\src\storyboard_commands.rs:512:17
+    |
+512 | /                 if let Some(ref sid) = project.shots[shot_idx].scene_id {
+513 | |                     if let Some(sc) = project.scenes.iter_mut().find(|s| s.id == *sid) {
+514 | |                         sc.export_stale = true;
+515 | |                     }
+516 | |                 }
+    | |_________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#collapsible_if
+    = note: `-D clippy::collapsible-if` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+help: collapse nested if block
+    |
+512 ~                 if let Some(ref sid) = project.shots[shot_idx].scene_id
+513 ~                     && let Some(sc) = project.scenes.iter_mut().find(|s| s.id == *sid) {
+514 |                         sc.export_stale = true;
+515 ~                     }
+    |
+
+error: could not compile `h3-studio` (lib) due to 1 previous error
+error: could not compile `h3-studio` (lib test) due to 1 previous error

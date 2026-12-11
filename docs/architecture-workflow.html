@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>H3 Studio 環境架構、P11 工作流與 intel_b580.md EGM 技術評估報告</title>
+<style>
+  :root {
+    --bg: #090f1c;
+    --card: #111b2e;
+    --card-sub: #0d1626;
+    --border: #1e2f4d;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --purple: #a78bfa;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --err: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 20px 64px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', 'Microsoft JhengHei', system-ui, sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+  h1 { margin: 0; font-size: 26px; color: #fff; letter-spacing: 0.2px; }
+  h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  h3 { margin: 16px 0 8px; font-size: 15px; color: #fff; }
+  p { margin: 6px 0 10px; }
+  code {
+    font-family: Consolas, 'Cascadia Mono', monospace;
+    font-size: 12.5px;
+    background: #162238;
+    color: #93c5fd;
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid #223456;
+  }
+  .mono { font-family: Consolas, 'Cascadia Mono', monospace; font-size: 12.5px; }
+  .muted { color: var(--muted); }
+  .hero {
+    background: linear-gradient(135deg, #0f1d36 0%, #142747 65%, #172042 100%);
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 22px 24px;
+  }
+  .hero p { margin: 8px 0 0; color: #cbd5e1; font-size: 14px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .kpi {
+    background: rgba(9, 15, 28, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi .lbl { font-size: 12px; color: var(--muted); }
+  .kpi .val { font-size: 18px; font-weight: 700; color: #fff; margin-top: 3px; }
+  .kpi .sub { font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .svg-wrap {
+    background: #080e1a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    overflow-x: auto;
+  }
+  svg { display: block; width: 100%; height: auto; min-width: 960px; }
+  .table-wrap { overflow-x: auto; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td {
+    text-align: left;
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { color: var(--muted); font-weight: 600; background: var(--card-sub); }
+  .pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .pill-ok { background: rgba(34, 197, 94, 0.16); border-color: var(--ok); color: #86efac; }
+  .pill-warn { background: rgba(245, 158, 11, 0.16); border-color: var(--warn); color: #fde68a; }
+  .pill-err { background: rgba(239, 68, 68, 0.16); border-color: var(--err); color: #fca5a5; }
+  .pill-info { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); color: #7dd3fc; }
+  .pill-purple { background: rgba(167, 139, 250, 0.16); border-color: var(--purple); color: #ddd6fe; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .subcard {
+    background: var(--card-sub);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .subcard h3 { margin-top: 0; font-size: 14.5px; color: #f8fafc; }
+  .callout {
+    padding: 12px 16px;
+    border-radius: 9px;
+    background: #0d1729;
+    border-left: 4px solid var(--accent);
+    margin: 10px 0;
+    font-size: 13.5px;
+  }
+  .callout-warn { border-left-color: var(--warn); background: rgba(245, 158, 11, 0.08); }
+  .callout-ok { border-left-color: var(--ok); background: rgba(34, 197, 94, 0.08); }
+  .callout-err { border-left-color: var(--err); background: rgba(239, 68, 68, 0.08); }
+  ul, ol { margin: 6px 0 0 18px; padding: 0; }
+  li { margin-bottom: 6px; font-size: 13.5px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .toc a {
+    color: #bae6fd;
+    text-decoration: none;
+    font-size: 12.5px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .toc a:hover { background: rgba(56, 189, 248, 0.24); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>H3 Studio 目前環境架構、工作流與 <code>intel_b580.md</code> EGM 技術評估報告</h1>
+    <p>
+      本報告整理 <strong>h3image (H3 Studio)</strong> 在 Windows 11 本機上的實際系統架構、工具鏈、雙影音生成後端、P11 四步驟分鏡管線，並透過 4 視角 EGM（Codebase Auditor / Design Critic / TRIZ Catalyst / Skeptical Architect）交叉稽核 <code>intel_b580.md</code>，聚焦「如何在 <strong>Intel Arc B580 (12GB VRAM)</strong> 上同時加速影片預覽器與生成速度，又維持準確度與畫面一致性」。
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="lbl">執行環境與 GPU</div>
+        <div class="val">i9-13900K · 64GB DDR5</div>
+        <div class="sub">Intel Arc B580 (12GB VRAM) · 驅動 101.9033</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">桌面框架與核心</div>
+        <div class="val">Tauri v2 + Svelte 5</div>
+        <div class="sub">Rust Workspace (h3-core / h3-runner / src-tauri)</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">雙生成後端 + 本地 LLM</div>
+        <div class="val">ComfyUI XPU + NCNN</div>
+        <div class="sub">Gemma-4 12B (Vulkan1, 16.01 tok/s) 互斥調度</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">B580 實測基準 (T11.0 &amp; 60 鏡)</div>
+        <div class="val">冷 142–262s / 熱 2s</div>
+        <div class="sub">LTX I2V 首幀 MAD 4.08 · 60 鏡均 97s/鏡 (0 OOM)</div>
+      </div>
+    </div>
+    <nav class="toc">
+      <a href="#arch-svg">1. 系統與硬體架構圖 (SVG)</a>
+      <a href="#workflow-svg">2. P11 工作流與 VRAM 交接圖 (SVG)</a>
+      <a href="#inventory">3. 使用工具、模型與關鍵參數總表</a>
+      <a href="#egm-audit">4. EGM 稽核：intel_b580.md 與現行實作對照</a>
+      <a href="#egm-roadmap">5. B580 預覽與生成「加速＋保準確度」行動藍圖</a>
+    </nav>
+  </section>
+
+  <!-- SECTION 1: ARCHITECTURE SVG -->
+  <section id="arch-svg" class="card">
+    <h2>一、系統環境與多後端架構圖（Architecture &amp; Runtime Topology）</h2>
+    <p class="muted">
+      目前專案為純 Windows 原生 Tauri v2 桌面應用，不依賴 Docker 或 WSL2。前端為 Svelte 5（透過 <code>ts-rs</code> 自動同步 Rust 型別）；後端將無 I/O 純邏輯封裝在 <code>h3-core</code>，行程管理／佇列／Sidecar／LLM／PyAV 封裝在 <code>h3-runner</code>；GPU 端採<strong>單一任務互斥排程</strong>，依序在 Gemma-4 Vulkan、ComfyUI Python XPU Sidecar 與 <code>h3-ncnn-vulkan.exe</code> 間切換 B580 顯存。
+    </p>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 1160 720" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">
+        <defs>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+          </marker>
+          <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+          </marker>
+          <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e"/>
+          </marker>
+          <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+          </marker>
+        </defs>
+
+        <!-- Background Grid Subtle -->
+        <rect x="0" y="0" width="1160" height="720" rx="10" fill="#080e1a"/>
+
+        <!-- Layer 1: Frontend UI -->
+        <rect x="24" y="18" width="1112" height="106" rx="10" fill="#0f1b30" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="40" y="42" fill="#38bdf8" font-size="14" font-weight="700">UI 層 — ui/ (Svelte 5 + TypeScript + Vite · WebView2)</text>
+        <text x="860" y="42" fill="#94a3b8" font-size="11.5">型別來源: crates/h3-core/bindings/*.ts (ts-rs)</text>
+
+        <rect x="40" y="54" width="215" height="56" rx="7" fill="#132645" stroke="#38bdf8" stroke-width="1"/>
+        <text x="52" y="75" fill="#fff" font-size="12.5" font-weight="700">StoryboardView (P11)</text>
+        <text x="52" y="95" fill="#cbd5e1" font-size="11">企劃/MD → 腳本 → 預覽格 → 產出</text>
+
+        <rect x="268" y="54" width="170" height="56" rx="7" fill="#132645" stroke="#284673"/>
+        <text x="280" y="75" fill="#fff" font-size="12.5" font-weight="700">JobFormView</text>
+        <text x="280" y="95" fill="#cbd5e1" font-size="11">單鏡 T2VA/FL2VA + 估算</text>
+
+        <rect x="451" y="54" width="165" height="56" rx="7" fill="#132645" stroke="#284673"/>
+        <text x="463" y="75" fill="#fff" font-size="12.5" font-weight="700">QueueView</text>
+        <text x="463" y="95" fill="#cbd5e1" font-size="11">即時外推進度 / ASCII / ETA</text>
+
+        <rect x="629" y="54" width="175" height="56" rx="7" fill="#132645" stroke="#284673"/>
+        <text x="641" y="75" fill="#fff" font-size="12.5" font-weight="700">JobDetailView &amp; History</text>
+        <text x="641" y="95" fill="#cbd5e1" font-size="11">&lt;video&gt; 內嵌播放 / 載入重跑</text>
+
+        <rect x="817" y="54" width="303" height="56" rx="7" fill="#132645" stroke="#284673"/>
+        <text x="829" y="75" fill="#fff" font-size="12.5" font-weight="700">SettingsView + Stores (svelte.ts)</text>
+        <text x="829" y="95" fill="#cbd5e1" font-size="11">模型掃描 · Sidecar 切換 · storyMarkdown / shotEdit</text>
+
+        <!-- IPC Arrows -->
+        <line x1="420" y1="124" x2="420" y2="152" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-blue)"/>
+        <text x="430" y="143" fill="#7dd3fc" font-size="11">invoke() 38 個 Tauri 命令</text>
+        <line x1="740" y1="152" x2="740" y2="124" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-green)"/>
+        <text x="750" y="143" fill="#86efac" font-size="11">listen() job://updated · progress · log (100ms 批次) · storyboard://*</text>
+
+        <!-- Layer 2: Tauri v2 IPC & Security -->
+        <rect x="24" y="154" width="1112" height="84" rx="10" fill="#111d33" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="40" y="177" fill="#a78bfa" font-size="14" font-weight="700">Tauri v2 App 層 — src-tauri/ (IPC 路由、安全沙盒、單實例鎖)</text>
+        <rect x="40" y="187" width="340" height="40" rx="6" fill="#182744" stroke="#394e7a"/>
+        <text x="52" y="205" fill="#fff" font-size="12" font-weight="600">commands.rs &amp; storyboard_commands.rs</text>
+        <text x="52" y="220" fill="#94a3b8" font-size="10.5">storyboard_lock · llm_lock · 黑畫面 &lt;40KB 重試 · 15鏡回收</text>
+
+        <rect x="394" y="187" width="350" height="40" rx="6" fill="#182744" stroke="#394e7a"/>
+        <text x="406" y="205" fill="#fff" font-size="12" font-weight="600">events.rs &amp; Asset Protocol 白名單</text>
+        <text x="406" y="220" fill="#94a3b8" font-size="10.5">只逐檔開放 Succeeded 影片、預覽圖、尾幀 PNG、匯出 MP4</text>
+
+        <rect x="758" y="187" width="362" height="40" rx="6" fill="#182744" stroke="#394e7a"/>
+        <text x="770" y="205" fill="#fff" font-size="12" font-weight="600">state.rs &amp; Single-Instance Guard</text>
+        <text x="770" y="220" fill="#94a3b8" font-size="10.5">tauri-plugin-single-instance (R-24 防雙開搶 B580) · 離開時 stop sidecar</text>
+
+        <!-- Down arrows to Core & Runner -->
+        <line x1="250" y1="238" x2="250" y2="266" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr-purple)"/>
+        <line x1="760" y1="238" x2="760" y2="266" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr-purple)"/>
+
+        <!-- Layer 3 Left: h3-core -->
+        <rect x="24" y="268" width="440" height="162" rx="10" fill="#101c30" stroke="#22c55e" stroke-width="1.5"/>
+        <text x="40" y="291" fill="#22c55e" font-size="14" font-weight="700">crates/h3-core (純 Rust 邏輯 · 無 I/O · 無 async)</text>
+        <rect x="40" y="302" width="198" height="54" rx="6" fill="#162842" stroke="#2a476e"/>
+        <text x="50" y="320" fill="#fff" font-size="12" font-weight="600">spec.rs &amp; validate.rs</text>
+        <text x="50" y="336" fill="#cbd5e1" font-size="10.5">JobSpec · EngineSettings · FsProbe</text>
+        <text x="50" y="350" fill="#86efac" font-size="10.5">DEFAULT_VRAM_BUDGET_MIB=9216</text>
+
+        <rect x="250" y="302" width="198" height="54" rx="6" fill="#162842" stroke="#2a476e"/>
+        <text x="260" y="320" fill="#fff" font-size="12" font-weight="600">command.rs</text>
+        <text x="260" y="336" fill="#cbd5e1" font-size="10.5">NCNN CLI 參數組裝 (無 shell 注入)</text>
+        <text x="260" y="350" fill="#cbd5e1" font-size="10.5">ComfyUI LTX/MiniMax JSON 圖</text>
+
+        <rect x="40" y="365" width="198" height="52" rx="6" fill="#162842" stroke="#2a476e"/>
+        <text x="50" y="383" fill="#fff" font-size="12" font-weight="600">storyboard.rs</text>
+        <text x="50" y="398" fill="#cbd5e1" font-size="10.5">plan_produce · preview_frames (9/22)</text>
+        <text x="50" y="411" fill="#cbd5e1" font-size="10.5">cascade_stale · first_frame_for</text>
+
+        <rect x="250" y="365" width="198" height="52" rx="6" fill="#162842" stroke="#2a476e"/>
+        <text x="260" y="383" fill="#fff" font-size="12" font-weight="600">parse · progress · memory</text>
+        <text x="260" y="398" fill="#cbd5e1" font-size="10.5">stderr 即時進度 &amp; ETA 估算</text>
+        <text x="260" y="411" fill="#cbd5e1" font-size="10.5">幀格對齊 (LTX 8k+1 / H3 17n+5)</text>
+
+        <!-- Layer 3 Right: h3-runner -->
+        <rect x="480" y="268" width="656" height="162" rx="10" fill="#101c30" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="496" y="291" fill="#38bdf8" font-size="14" font-weight="700">crates/h3-runner (Tokio 執行器、佇列、Sidecar 與媒體管線)</text>
+
+        <rect x="496" y="302" width="196" height="54" rx="6" fill="#162842" stroke="#2a476e"/>
+        <text x="506" y="320" fill="#fff" font-size="12" font-weight="600">JobManager &amp; Store</text>
+        <text x="506" y="336" fill="#cbd5e1" font-size="10.5">單一 GPU Worker FIFO 佇列</text>
+        <text x="506" y="350" fill="#cbd5e1" font-size="10.5">原子 JSON 持久化 + 啟動復原</text>
+
+        <rect x="704" y="302" width="206" height="54" rx="6" fill="#162842" stroke="#2a476e"/>
+        <text x="714" y="320" fill="#fff" font-size="12" font-weight="600">ComfySidecarManager</text>
+        <text x="714" y="336" fill="#cbd5e1" font-size="10.5">venv 啟動/切換 + /system_stats 探測</text>
+        <text x="714" y="350" fill="#cbd5e1" font-size="10.5">JobObject 綁定 + POST /free</text>
+
+        <rect x="922" y="302" width="198" height="54" rx="6" fill="#162842" stroke="#2a476e"/>
+        <text x="932" y="320" fill="#fff" font-size="12" font-weight="600">ComfyUiRunner</text>
+        <text x="932" y="336" fill="#cbd5e1" font-size="10.5">上傳首尾幀 /upload/image</text>
+        <text x="932" y="350" fill="#cbd5e1" font-size="10.5">/prompt 送單 · /history 取輸出</text>
+
+        <rect x="496" y="365" width="206" height="52" rx="6" fill="#162842" stroke="#2a476e"/>
+        <text x="506" y="383" fill="#fff" font-size="12" font-weight="600">TokioEngineRunner + utf8</text>
+        <text x="506" y="398" fill="#cbd5e1" font-size="10.5">Win32 JobObject (KILL_ON_CLOSE)</text>
+        <text x="506" y="411" fill="#cbd5e1" font-size="10.5">utf8_engine manifest (R-26 中文)</text>
+
+        <rect x="714" y="365" width="196" height="52" rx="6" fill="#162842" stroke="#2a476e"/>
+        <text x="724" y="383" fill="#fff" font-size="12" font-weight="600">LlamaCppPromptExpander</text>
+        <text x="724" y="398" fill="#cbd5e1" font-size="10.5">兩層藍圖→每批6鏡展開→英文補詞</text>
+        <text x="724" y="411" fill="#cbd5e1" font-size="10.5">GPU 逾時 120s 自動退 CPU 240s</text>
+
+        <rect x="922" y="365" width="198" height="52" rx="6" fill="#162842" stroke="#2a476e"/>
+        <text x="932" y="383" fill="#fff" font-size="12" font-weight="600">media.rs (PyAV Python)</text>
+        <text x="932" y="398" fill="#cbd5e1" font-size="10.5">抽第0幀(預覽) / 尾幀(Continue)</text>
+        <text x="932" y="411" fill="#cbd5e1" font-size="10.5">H.264 CRF18 + AAC 48kHz 12ms淡入</text>
+
+        <!-- Arrows to GPU Backends -->
+        <line x1="210" y1="430" x2="210" y2="462" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-amber)"/>
+        <line x1="580" y1="430" x2="580" y2="462" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-blue)"/>
+        <line x1="955" y1="430" x2="955" y2="462" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-green)"/>
+
+        <!-- Layer 4: Three Mutually Exclusive GPU Backends -->
+        <rect x="24" y="464" width="1112" height="162" rx="10" fill="#0d1526" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="40" y="487" fill="#fde68a" font-size="14" font-weight="700">Intel Arc B580 (12GB VRAM) 互斥執行後端層 — 同時僅允許一個 GPU 運算駐留</text>
+
+        <!-- Backend 1: LLM -->
+        <rect x="40" y="498" width="335" height="114" rx="8" fill="#1b1b2f" stroke="#f59e0b"/>
+        <text x="54" y="519" fill="#fde68a" font-size="13" font-weight="700">① 本地 LLM：llama-completion.exe</text>
+        <text x="54" y="538" fill="#e2e8f0" font-size="11.5">模型: gemma-4-12B-it-heretic-Q4_K_M.gguf</text>
+        <text x="54" y="555" fill="#cbd5e1" font-size="11">裝置: --list-devices 自動鎖定 B580 (Vulkan1)</text>
+        <text x="54" y="572" fill="#86efac" font-size="11">實測: 16.01 tok/s (比內顯 UHD 770 快 5.7×)</text>
+        <text x="54" y="589" fill="#fca5a5" font-size="10.5">執行前必先 stop ComfyUI Sidecar + POST /free</text>
+
+        <!-- Backend 2: ComfyUI -->
+        <rect x="392" y="498" width="382" height="114" rx="8" fill="#13223a" stroke="#38bdf8"/>
+        <text x="406" y="519" fill="#7dd3fc" font-size="13" font-weight="700">② ComfyUI XPU Sidecar (127.0.0.1:7821)</text>
+        <text x="406" y="538" fill="#e2e8f0" font-size="11.5">Plan B Wildersa (PT 2.13+xpu) / Plan A Allanmeng (PT 2.15+xpu)</text>
+        <text x="406" y="555" fill="#cbd5e1" font-size="11">參數: --enable-dynamic-vram --reserve-vram 2 (無 Docker)</text>
+        <text x="406" y="572" fill="#fde68a" font-size="11">LTX-2.5 Q4: OMNIXPU_ENABLE=0 (避沙土破圖) + torch attn</text>
+        <text x="406" y="589" fill="#86efac" font-size="11">MiniMax-H3 Q4: OMNIXPU_ENABLE=1 + qwen3vl_32b (FL2VA)</text>
+
+        <!-- Backend 3: NCNN -->
+        <rect x="790" y="498" width="330" height="114" rx="8" fill="#112622" stroke="#22c55e"/>
+        <text x="804" y="519" fill="#86efac" font-size="13" font-weight="700">③ h3-ncnn-vulkan.exe (Vulkan -g 0)</text>
+        <text x="804" y="538" fill="#e2e8f0" font-size="11.5">定位: 完整 BF16 MiniMax-H3 / FL2VA / pi-H3 4-step</text>
+        <text x="804" y="555" fill="#cbd5e1" font-size="11">預算: --vram-budget 9216 (防 12GB 桌面上限 OOM)</text>
+        <text x="804" y="572" fill="#cbd5e1" font-size="11">暫存: H3_WEIGHT_TMPDIR=G:\h3\tmp (~38GB RAM 分頁)</text>
+        <text x="804" y="589" fill="#94a3b8" font-size="10.5">耗時: 640×352×22 356s · 832×480×124 約 80 分鐘</text>
+
+        <!-- Layer 5: Storage Strip -->
+        <rect x="24" y="640" width="1112" height="62" rx="9" fill="#0c1322" stroke="#334155"/>
+        <text x="40" y="662" fill="#94a3b8" font-size="12" font-weight="700">本機儲存與模型路徑分佈 (Windows NVMe / AppData)：</text>
+        <text x="40" y="684" fill="#cbd5e1" font-size="11.5">
+          <tspan fill="#7dd3fc">AppData</tspan> (%APPDATA%\com.h3studio.app\settings.json, jobs/, storyboards/, engine-utf8/)   ·
+          <tspan fill="#7dd3fc">ComfyUI 套件</tspan> (G:\SwarmUI\xpu-opt\)   ·
+          <tspan fill="#7dd3fc">GGUF 模型</tspan> (G:\comfy-models\)   ·
+          <tspan fill="#86efac">NCNN 模型與輸出</tspan> (G:\h3\models\h3 [118.8 GiB], G:\h3\out\)
+        </text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SECTION 2: WORKFLOW SVG -->
+  <section id="workflow-svg" class="card">
+    <h2>二、P11 分鏡四步驟工作流與 VRAM 交接管線（End-to-End Pipeline）</h2>
+    <p class="muted">
+      P11 將繁瑣的 1A/1B/1C 簡化為「① 企劃 → ② 分鏡腳本 → ③ 截圖預覽 → ④ 一鍵產出」四步驟。系統在每個階段切換時自動執行 VRAM 讓位，並以<strong>目標模型自身產出的最短幀第 0 幀</strong>作為正式 I2V 算圖第一幀，確保所見即所得（實測首幀差異 MAD = 4.08 &lt; 8）。
+    </p>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 1160 560" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft JhengHei',sans-serif">
+        <defs>
+          <marker id="w-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+          </marker>
+          <marker id="w-arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+          </marker>
+          <marker id="w-arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e"/>
+          </marker>
+        </defs>
+
+        <rect x="0" y="0" width="1160" height="560" rx="10" fill="#080e1a"/>
+
+        <!-- Step 1 -->
+        <rect x="20" y="24" width="248" height="240" rx="10" fill="#101d33" stroke="#38bdf8" stroke-width="1.5"/>
+        <rect x="20" y="24" width="248" height="34" rx="10" fill="#163156"/>
+        <text x="34" y="46" fill="#fff" font-size="13.5" font-weight="700">① 企劃 (Plan)</text>
+        <text x="34" y="78" fill="#e2e8f0" font-size="12" font-weight="600">輸入與結構化 Markdown</text>
+        <text x="34" y="98" fill="#cbd5e1" font-size="11">• 填寫故事大綱 + 角色與畫風</text>
+        <text x="34" y="116" fill="#cbd5e1" font-size="11">• 支援匯入 .md (parseStoryMarkdown)</text>
+        <text x="34" y="134" fill="#cbd5e1" font-size="11">• 解析 ## 角色標題 (listCharacters)</text>
+        <text x="34" y="152" fill="#cbd5e1" font-size="11">• 設定軌道：Draft (512×320)</text>
+        <text x="42" y="168" fill="#cbd5e1" font-size="11">或 Final (640×384 / 832×480)</text>
+        <rect x="34" y="186" width="220" height="62" rx="6" fill="#0b1424" stroke="#284673"/>
+        <text x="44" y="205" fill="#7dd3fc" font-size="11" font-weight="600">變更偵測快照</text>
+        <text x="44" y="222" fill="#94a3b8" font-size="10.5">比對 script_premise / script_bible</text>
+        <text x="44" y="237" fill="#94a3b8" font-size="10.5">提示大綱重產或套用未鎖定鏡頭</text>
+
+        <!-- Arrow 1 -> 2 -->
+        <line x1="268" y1="140" x2="300" y2="140" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#w-arr)"/>
+
+        <!-- Step 2 -->
+        <rect x="302" y="24" width="268" height="240" rx="10" fill="#101d33" stroke="#f59e0b" stroke-width="1.5"/>
+        <rect x="302" y="24" width="268" height="34" rx="10" fill="#422c10"/>
+        <text x="316" y="46" fill="#fde68a" font-size="13.5" font-weight="700">② 分鏡腳本 (Script · Gemma-4)</text>
+        <rect x="316" y="68" width="240" height="36" rx="5" fill="#2b1719" stroke="#ef4444"/>
+        <text x="325" y="84" fill="#fca5a5" font-size="10.5" font-weight="700">VRAM 交接: prepare_gpu_for_llm()</text>
+        <text x="325" y="98" fill="#fecaca" font-size="10">檢查 GPU 閒置 → stop ComfyUI + /free</text>
+
+        <text x="316" y="122" fill="#e2e8f0" font-size="11.5" font-weight="600">3 階段管線 (單一進度條)：</text>
+        <text x="316" y="140" fill="#cbd5e1" font-size="11">1. 場次藍圖 + blueprint_bible_block</text>
+        <text x="324" y="155" fill="#94a3b8" font-size="10">(每角色各 1 行 25–45 字英文外觀鎖定)</text>
+        <text x="316" y="173" fill="#cbd5e1" font-size="11">2. 每批 6 鏡展開 (防 JSON 截斷, -c 4096)</text>
+        <text x="316" y="191" fill="#cbd5e1" font-size="11">3. 補英文提示詞 (Ltx25 / MiniMaxH3)</text>
+        <text x="316" y="211" fill="#fde68a" font-size="11">• apply_script_defaults → 全設 Cut</text>
+        <text x="316" y="229" fill="#94a3b8" font-size="10.5">• 修改中文後標記 prompt_stale / preview_stale</text>
+        <text x="316" y="245" fill="#94a3b8" font-size="10.5">  鎖定鏡頭 🔒 不被批次覆寫</text>
+
+        <!-- Arrow 2 -> 3 -->
+        <line x1="570" y1="140" x2="602" y2="140" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#w-arr-warn)"/>
+
+        <!-- Step 3 -->
+        <rect x="604" y="24" width="268" height="240" rx="10" fill="#101d33" stroke="#38bdf8" stroke-width="1.5"/>
+        <rect x="604" y="24" width="268" height="34" rx="10" fill="#163156"/>
+        <text x="618" y="46" fill="#fff" font-size="13.5" font-weight="700">③ 截圖預覽 (Preview · 同模型)</text>
+        <rect x="618" y="68" width="240" height="36" rx="5" fill="#11273d" stroke="#38bdf8"/>
+        <text x="627" y="84" fill="#7dd3fc" font-size="10.5" font-weight="700">啟動後端: ensure_backend_for_render()</text>
+        <text x="627" y="98" fill="#cbd5e1" font-size="10">LTX 設 OMNIXPU_ENABLE=0；MiniMax 設 1</text>
+
+        <text x="618" y="122" fill="#cbd5e1" font-size="11">• 僅對 Cut 鏡跑最短幀 Mode::T2va：</text>
+        <text x="626" y="138" fill="#7dd3fc" font-size="11">LTX-2.5 = 9 幀 · MiniMax-H3 = 22 幀</text>
+        <text x="618" y="156" fill="#cbd5e1" font-size="11">• run_job_to_end() 不呼叫 /free：</text>
+        <text x="626" y="172" fill="#86efac" font-size="11">首張冷啟 142–262s → 續跑熱啟 2s/張</text>
+        <text x="618" y="190" fill="#cbd5e1" font-size="11">• PyAV extract_frame(First) → PNG</text>
+        <text x="618" y="208" fill="#cbd5e1" font-size="11">• 預覽格可單鏡「換一張」(reseed)</text>
+        <text x="618" y="226" fill="#94a3b8" font-size="10.5">• Continue 鏡顯示「接續上一鏡」無須預覽</text>
+        <text x="618" y="244" fill="#94a3b8" font-size="10.5">• 批次結束後呼叫 1 次 POST /free</text>
+
+        <!-- Arrow 3 -> 4 -->
+        <line x1="872" y1="140" x2="904" y2="140" stroke="#22c55e" stroke-width="2.2" marker-end="url(#w-arr-ok)"/>
+
+        <!-- Step 4 -->
+        <rect x="906" y="24" width="234" height="240" rx="10" fill="#101c2c" stroke="#22c55e" stroke-width="1.5"/>
+        <rect x="906" y="24" width="234" height="34" rx="10" fill="#123824"/>
+        <text x="920" y="46" fill="#86efac" font-size="13.5" font-weight="700">④ 一鍵產出 (Produce)</text>
+        <text x="920" y="76" fill="#e2e8f0" font-size="11.5" font-weight="600">plan_produce() 依序自動補齊：</text>
+        <text x="920" y="95" fill="#cbd5e1" font-size="11">1. 補空白英文提示詞 (Gemma-4)</text>
+        <text x="920" y="113" fill="#cbd5e1" font-size="11">2. 補缺/過期預覽圖 (2s 熱圖)</text>
+        <text x="920" y="131" fill="#cbd5e1" font-size="11">3. 逐鏡算片 (Fl2va 首幀驅動)</text>
+        <text x="920" y="149" fill="#cbd5e1" font-size="11">4. 全部 Done → 合成 MP4</text>
+        <rect x="920" y="166" width="206" height="82" rx="6" fill="#0b1520" stroke="#235c3d"/>
+        <text x="930" y="185" fill="#86efac" font-size="11" font-weight="600">自動防呆與長跑自癒</text>
+        <text x="930" y="202" fill="#cbd5e1" font-size="10.5">• &lt;40KB 黑畫面自動換 Seed 重試3次</text>
+        <text x="930" y="218" fill="#cbd5e1" font-size="10.5">• 每鏡後 POST /free (ComfyUI)</text>
+        <text x="930" y="234" fill="#cbd5e1" font-size="10.5">• 每 15 鏡重啟 Worker 清碎片</text>
+
+        <!-- Bottom Detail Strip: I2V First Frame & MP4 Export -->
+        <rect x="20" y="294" width="1120" height="246" rx="10" fill="#0d1526" stroke="#334155" stroke-width="1.5"/>
+        <text x="36" y="318" fill="#fff" font-size="14" font-weight="700">階段 ④ 成片算圖細節：首幀鎖定 (Fl2va) → 雙後端執行路徑 → PyAV 無縫串流匯出</text>
+
+        <!-- Sub-box A: first_frame_for -->
+        <rect x="36" y="334" width="320" height="188" rx="8" fill="#13223a" stroke="#38bdf8"/>
+        <text x="50" y="356" fill="#7dd3fc" font-size="12.5" font-weight="700">A. 首幀決定規則 first_frame_for()</text>
+        <text x="50" y="378" fill="#e2e8f0" font-size="11.5">1. Continue 鏡頭 → 取上一鏡 last_frame_path</text>
+        <text x="58" y="394" fill="#94a3b8" font-size="10.5">(PyAV extract_last_frame 避開末幀全黑)</text>
+        <text x="50" y="414" fill="#e2e8f0" font-size="11.5">2. Cut 鏡頭 → anchor_image_path (使用者覆寫)</text>
+        <text x="50" y="434" fill="#86efac" font-size="11.5">3. Cut 鏡頭 → 可用預覽圖 (preview_is_fresh)</text>
+        <text x="50" y="454" fill="#94a3b8" font-size="11">4. 無以上圖片 → 純 T2va</text>
+        <rect x="50" y="468" width="292" height="40" rx="5" fill="#0b1526" stroke="#2a476e"/>
+        <text x="60" y="485" fill="#7dd3fc" font-size="10.5">有第一幀即升級 Mode::Fl2va</text>
+        <text x="60" y="500" fill="#cbd5e1" font-size="10.5">實測 LTX 25f 首幀差 MAD = 4.08 (&lt; 8 門檻)</text>
+
+        <line x1="356" y1="428" x2="392" y2="428" stroke="#38bdf8" stroke-width="2" marker-end="url(#w-arr)"/>
+
+        <!-- Sub-box B: Dual Backend Dispatch -->
+        <rect x="394" y="334" width="372" height="188" rx="8" fill="#13223a" stroke="#a78bfa"/>
+        <text x="408" y="356" fill="#ddd6fe" font-size="12.5" font-weight="700">B. 後端分派與模型自動配對</text>
+        <rect x="408" y="368" width="344" height="68" rx="6" fill="#182744" stroke="#3b5280"/>
+        <text x="418" y="387" fill="#7dd3fc" font-size="11.5" font-weight="700">ComfyUI XPU (build_comfy_prompt_json)</text>
+        <text x="418" y="404" fill="#cbd5e1" font-size="10.5">• LTX-2.5: LTXVImgToVideoInplace (8步 ManualSigmas)</text>
+        <text x="418" y="420" fill="#cbd5e1" font-size="10.5">• MiniMax: MiniMaxH3ImageToVideo + 自動換 qwen3vl_32b</text>
+        <text x="418" y="432" fill="#94a3b8" font-size="9.5">  (maybe_swap_minimax_fl2va_encoder 防 Fl2va 報錯)</text>
+
+        <rect x="408" y="446" width="344" height="62" rx="6" fill="#112822" stroke="#276347"/>
+        <text x="418" y="465" fill="#86efac" font-size="11.5" font-weight="700">h3-ncnn-vulkan.exe (完整 BF16 管線)</text>
+        <text x="418" y="482" fill="#cbd5e1" font-size="10.5">• CLI -t fl2va -i &lt;img&gt; --vram-budget 9216</text>
+        <text x="418" y="498" fill="#cbd5e1" font-size="10.5">• 非 ASCII 提示詞自動複製 manifest UTF-8 版執行</text>
+
+        <line x1="766" y1="428" x2="802" y2="428" stroke="#22c55e" stroke-width="2" marker-end="url(#w-arr-ok)"/>
+
+        <!-- Sub-box C: PyAV Export -->
+        <rect x="804" y="334" width="320" height="188" rx="8" fill="#112622" stroke="#22c55e"/>
+        <text x="818" y="356" fill="#86efac" font-size="12.5" font-weight="700">C. 成片合成 concat_videos_to_mp4()</text>
+        <text x="818" y="378" fill="#e2e8f0" font-size="11.5">• 影像: libx264 (yuv420p, CRF 18, preset fast)</text>
+        <text x="818" y="398" fill="#cbd5e1" font-size="11">• Continue 鏡頭自動 trim_first_frame=true</text>
+        <text x="826" y="414" fill="#94a3b8" font-size="10.5">(去除重複交界幀與對應音訊取樣)</text>
+        <text x="818" y="434" fill="#e2e8f0" font-size="11.5">• 音訊: AudioResampler 統一 48kHz stereo</text>
+        <text x="826" y="450" fill="#cbd5e1" font-size="10.5">AAC 192kbps + 邊界 12ms 淡入淡出防爆音</text>
+        <rect x="818" y="468" width="292" height="40" rx="5" fill="#091a16" stroke="#235c3d"/>
+        <text x="828" y="485" fill="#86efac" font-size="10.5">原子寫入 .tmp.mp4 → os.replace()</text>
+        <text x="828" y="500" fill="#cbd5e1" font-size="10.5">實證: 60 鏡 10 分 9.3 秒 MP4 (53.98 MB) 零黑屏</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SECTION 3: TOOLS & MODELS INVENTORY -->
+  <section id="inventory" class="card">
+    <h2>三、現有環境使用工具、模型與 B580 關鍵設定總表</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>模組／角色</th>
+            <th>實際工具與路徑</th>
+            <th>預設／支援模型</th>
+            <th>B580 關鍵參數與實測表現</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>桌面主程式</strong></td>
+            <td>Tauri v2 + Svelte 5 + Rust<br/><code>crates/{h3-core,h3-runner}</code>, <code>src-tauri</code>, <code>ui</code></td>
+            <td>—</td>
+            <td>單實例鎖、Win32 <code>JobObjectGuard</code>、<code>CREATE_NO_WINDOW</code>、<code>ts-rs</code> 型別產生、逐檔 Asset Protocol 白名單。</td>
+          </tr>
+          <tr>
+            <td><strong>分鏡編劇與 Prompt 擴寫 LLM</strong></td>
+            <td>Intel AI Playground 內附 <code>llama-completion.exe</code><br/><code>%LOCALAPPDATA%\Programs\AI Playground\...\llama-completion.exe</code></td>
+            <td><code>gemma-4-12B-it-heretic-Q4_K_M.gguf</code><br/>(<code>G:\comfy-models\llm</code>)</td>
+            <td>透過 <code>--list-devices</code> 自動鎖定 B580 <code>Vulkan1</code>（<strong>16.01 tok/s</strong>，比內顯 UHD 770 快 5.7×）；<code>-c 4096</code> 分批展開避免 JSON 截斷；GPU 逾時 120s 退回 CPU 240s。</td>
+          </tr>
+          <tr>
+            <td><strong>ComfyUI XPU Sidecar (快速主力)</strong></td>
+            <td>Windows 本機 Python 3.13 venv<br/><code>G:\SwarmUI\xpu-opt\</code><br/>• 方案 B: <code>venv-wildersa-py313</code> (PT 2.13+xpu)<br/>• 方案 A: <code>venv-omnixpu-py313</code> (PT 2.15+xpu)</td>
+            <td>1. <strong>LTX-2.5 Distilled</strong> (<code>ltx25_uncensored_v1.1-Q4_K_M.gguf</code> + <code>gemma4_12b_ltx25_uncensored-Q4_K_M.gguf</code>)<br/>2. <strong>MiniMax-H3 GGUF</strong> + <code>qwen3vl_32b_minimax_h3-Q4_K_M.gguf</code> (Fl2va 專用)</td>
+            <td><code>--enable-dynamic-vram --reserve-vram 2</code><br/><code>OMNIXPU_DYNAMIC_VRAM_INTER_TILE_RECLAIM=1</code><br/><code>OMNIXPU_DYNAMIC_VRAM_TORCH_CACHE_TRIM=1</code><br/><strong>LTX 必設 <code>OMNIXPU_ENABLE=0</code></strong>（避沙土破圖）；<br/>實測 640×384×249f 平均 <strong>97s/鏡</strong>（60 鏡 101.7 分、0 OOM）；預覽冷 262s / 熱 <strong>2s</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>純 Vulkan 串流引擎 (高畫質底片)</strong></td>
+            <td><code>nihui/h3-ncnn-vulkan</code> (v20261201)<br/><code>G:\h3\h3-ncnn-vulkan-20261201-windows\h3-ncnn-vulkan.exe</code></td>
+            <td>完整版 <strong>MiniMax-H3 BF16</strong> (118.8 GiB, <code>G:\h3\models\h3</code>) + <code>pi-H3</code> 4-step LoRA (<code>-l 5</code>)</td>
+            <td><code>-g 0 --vram-budget 9216</code>（auto 會爆）、<code>H3_WEIGHT_TMPDIR=G:\h3\tmp</code>；峰值 RAM <strong>38–39 GB</strong>；640×352×22 耗時 <strong>356s</strong>、832×480×124 耗時 <strong>4,812s (~80 分)</strong>；非 ASCII 提示詞走 <code>utf8_engine</code> manifest 副本。</td>
+          </tr>
+          <tr>
+            <td><strong>影音處理與拼接</strong></td>
+            <td>ComfyUI venv 內 <code>PyAV + Pillow + numpy</code><br/>(<code>crates/h3-runner/src/media.rs</code>)</td>
+            <td>—</td>
+            <td><code>extract_frame(First/Last)</code> 擷取預覽/防黑末幀；<code>concat_videos_to_mp4</code> 轉出 H.264 CRF18 + AAC 48kHz（Continue 鏡去第 0 幀 + 12ms 音訊交叉淡化）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 4: EGM REVIEW -->
+  <section id="egm-audit" class="card">
+    <h2>四、EGM 四視角深度評估：<code>intel_b580.md</code> 與現有 <code>h3image</code> 實作對照</h2>
+    <p>
+      我們分派 4 位 EGM 審查者（<strong>Codebase Auditor</strong>、<strong>Design Critic</strong>、<strong>TRIZ Catalyst</strong>、<strong>Skeptical Architect</strong>）將 <code>intel_b580.md</code> 與現有程式碼及實測數據逐條比對，結論為：<strong><code>intel_b580.md</code> 確認了雙後端分工方向正確，但其具體環境假設多基於 Linux Docker（<code>llm-scaler-omni</code>），且部分模型與加速建議與 B580 12GB 實測穩定度直接衝突。</strong>
+    </p>
+
+    <div class="grid-2">
+      <div class="subcard">
+        <h3>🔍 Codebase Auditor（程式碼實證差異）</h3>
+        <ul>
+          <li><strong>Linux Docker vs Windows 原生</strong>：<code>h3image</code> 使用 <code>G:\SwarmUI\xpu-opt</code> 本機 venv + Win32 JobObject，沒有 <code>build.sh</code> 或 <code>OMNI_COMFYUI_RESERVE_VRAM_GB</code>（改用 <code>--reserve-vram 2</code>）。</li>
+          <li><strong>LTX-2.5 必須關 OmniXPU</strong>：<code>comfy_sidecar.rs:360</code> 註記 LTX 在 OmniXPU 覆寫下會產生沙土／黏土破圖，因此 <code>storyboard_commands.rs:184</code> 強制 <code>OMNIXPU_ENABLE=0</code>。</li>
+          <li><strong>NCNN 並非「低系統 RAM」</strong>：<code>PROGRESS.md</code> 實測 832×480×124 跑 BF16 權重分頁時系統 RAM 達 <strong>37.4–39.1 GiB</strong>，且耗時 ~80 分鐘，依賴 64GB RAM 支撐。</li>
+          <li><strong>圖模型／加速節點未支援</strong>：<code>command.rs</code> 僅建構 LTX-2.5 與 MiniMax-H3 圖，沒有 Z-Image、Krea2、Wan 2.2、HyperFlow、CacheDiT、SeedVR2。</li>
+        </ul>
+      </div>
+
+      <div class="subcard">
+        <h3>⚖️ Design Critic（12GB 顯存與準確度壓力測試）</h3>
+        <ul>
+          <li><strong>冷／熱啟動落差 71×–131×</strong>：LTX 9f 冷啟 262s vs 熱啟 2s；MiniMax 22f 冷啟 142s vs 熱啟 2s。若混用多種模型，每次換模都重吞 2–4 分鐘冷啟動。</li>
+          <li><strong>跨模型首幀漂移風險</strong>：用 Z-Image / Krea2（T2I）生圖餵給 LTX / MiniMax（I2V），會造成 VAE 時空先驗與提示詞風格斷裂；現行同模型 9f 預覽已有實證 <strong>MAD 4.08</strong>。</li>
+          <li><strong>長跑穩定度風險</strong>：60 鏡實測出現 <strong>~5.3% XPU NaN 黑屏率</strong>（&lt;40KB 重試攔截），積極量化/稀疏注意力（CacheDiT、W4A16）在未驗證前易拉高 NaN 機率。</li>
+          <li><strong>預覽迴圈缺回收 &amp; NCNN 退場偏弱</strong>：<code>render_previews_loop</code> 未套用 <code>WORKER_RECYCLE_INTERVAL=15</code>；切 NCNN 只呼叫 <code>/free</code> 未 <code>stop()</code> sidecar。</li>
+        </ul>
+      </div>
+
+      <div class="subcard">
+        <h3>⚡ TRIZ Catalyst（矛盾突破點：加速且不掉準確度）</h3>
+        <ul>
+          <li><strong>核心矛盾</strong>：B580 12GB 要極速預覽與產片，又要維持角色一致性與首幀對齊。</li>
+          <li><strong>抓出程式碼內耗</strong>：<code>render_single_shot_inner:465</code> <strong>每算完一鏡就呼叫 <code>POST /free</code> 卸載模型</strong>，且 <code>prepare_gpu_for_llm:143</code> 在補空白提示詞時直接殺掉 ComfyUI，導致熱快取與 ~40s Gemma 負向編碼快取重複失效！</li>
+          <li><strong>預覽圖做過多無用功</strong>：<code>build_preview_job_spec</code> 跑完整含 <code>audio_vae</code> 與 <code>SaveVideo</code> MP4 的 <code>T2va</code>，只為了抽第 0 幀 PNG。</li>
+          <li><strong>Draft 成果被丟棄</strong>：切換到 Final 時 <code>preview_is_fresh</code> 因解析度不同將舊預覽標成過期，Draft 影片也不走升頻直接重算。</li>
+        </ul>
+      </div>
+
+      <div class="subcard">
+        <h3>✂️ Skeptical Architect（YAGNI 與高 ROI 篩選）</h3>
+        <ul>
+          <li><strong>明確拒絕（YAGNI / 重複）</strong>：<code>Strata</code>、Linux Docker 重編、ComfyUI 內掛 <code>Mono Decode XPU</code>（與現有 Gemma-4 12B 強型別管線重複）、<code>Wan 2.2</code> 第三套無聲模型家族。</li>
+          <li><strong>真正高 ROI（3 件）</strong>：
+            <ol>
+              <li>解決單張預覽 2–4 分鐘冷啟瓶頸（批次常駐熱機，或極簡預覽圖/單一快速 T2I 選項）。</li>
+              <li>對齊 B580 12GB 顯存預留（<code>--reserve-vram</code> 從 2GB 調高或可設定，對齊 NCNN 9216 MiB 安全線）。</li>
+              <li>從 <code>llm-scaler-omni 0.2.0-b4</code> cherry-pick 新版 <code>comfy-aimdo-xpu</code> / <code>comfy-kitchen-xpu</code> 到 Windows 本機 venv（不用 Docker）。</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <h3><code>intel_b580.md</code> 各項目採納決策矩陣</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><code>intel_b580.md</code> 項目</th>
+            <th>EGM 判定</th>
+            <th>在 <code>h3image</code> B580 環境的技術評估與原因</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>LTX-2.5 Distilled (Q4_K_M) 主力 + NCNN BF16 雙後端分工</strong></td>
+            <td><span class="pill pill-ok">✅ 已採納（核心正確）</span></td>
+            <td>現有架構已完全落實：ComfyUI 跑 LTX-2.5 Q4 快速批產（60 鏡 97s/鏡），完整 BF16 MiniMax-H3 交給 <code>h3-ncnn-vulkan</code>。但需注意 LTX 在本機必須設 <code>OMNIXPU_ENABLE=0</code>。</td>
+          </tr>
+          <tr>
+            <td><strong>12GB VRAM 緩衝預留（<code>OMNI_COMFYUI_RESERVE_VRAM_GB</code> 觀念）</strong></td>
+            <td><span class="pill pill-ok">✅ 高度推薦</span></td>
+            <td>現有 NCNN 已實測將預設從 auto 降至 <code>9216 MiB</code>（預留 ~2.75 GiB 給 Windows 桌面/WebView2）。ComfyUI 目前寫死 <code>--reserve-vram 2</code>，若跑 <code>qwen3vl_32b</code> 或邊看預覽影片容易逼近邊界，建議調整或開放設定為 <code>2.5–3 GB</code>。</td>
+          </tr>
+          <tr>
+            <td><strong><code>comfy-aimdo-xpu</code> / <code>comfy-kitchen-xpu</code> 更新（<code>0.2.0-b4-bmg</code>）</strong></td>
+            <td><span class="pill pill-warn">⚠️ 條件採納（Cherry-pick）</span></td>
+            <td><strong>不建議</strong>改用 Linux Docker / <code>build.sh</code>，但可追蹤上游 wheel 更新並單獨升級 Windows <code>venv-omnixpu-py313</code> 套件；升級後需先實測 LTX-2.5 是否已修正沙土破圖再決定是否重開 <code>OMNIXPU_ENABLE=1</code>。</td>
+          </tr>
+          <tr>
+            <td><strong><code>CacheDiT</code> / Sparse Attention 加速</strong></td>
+            <td><span class="pill pill-warn">⚠️ 條件採納（分級開關）</span></td>
+            <td>可顯著加速 DiT 採樣，但會壓縮數值精度。考慮到 B580 已有 5.3% NaN 黑畫面率，建議僅作「草稿 / 過場鏡頭」選配，Hero 特寫與預設 Final 應有品質回歸驗證後再啟用。</td>
+          </tr>
+          <tr>
+            <td><strong><code>Z-Image / Krea2 (Nunchaku W4A16)</code> 產首尾幀底圖</strong></td>
+            <td><span class="pill pill-warn">⚠️ 條件採納（僅限定妝/Hero）</span></td>
+            <td>若每鏡交替切 T2I 與 Video 模型會觸發 142s–262s 冷重載，且跨 VAE 易產生首幀風格漂移。日常分鏡預覽用「同模型熱機 9f 預覽（<strong>2s/張</strong>，MAD 4.08）」更準更快；T2I 僅適合在企劃期批次產出角色定妝圖或 <code>anchor_image_path</code>。</td>
+          </tr>
+          <tr>
+            <td><strong><code>SeedVR2</code> / LTX-2.5 後製放大</strong></td>
+            <td><span class="pill pill-warn">⚠️ 條件採納（階段批處理）</span></td>
+            <td>對「Draft 512×320 影片升級 Final」很有價值，避免重算丟掉已確認構圖；但 12GB 顯存跑 4K 影片超分恐 OOM，應以 640×384 / 1080p 階段批次（Phase-batched）獨立實測後再納入。</td>
+          </tr>
+          <tr>
+            <td><strong><code>HyperFlow H3 Flash</code> (6 步, 9.1GB)</strong></td>
+            <td><span class="pill pill-warn">⚠️ 暫緩（若可 Drop-in 再測）</span></td>
+            <td><code>command.rs</code> 已硬編碼 MiniMax 4 步圖；若該模型無法直接相容 <code>MiniMaxH3ImageToVideo</code> 節點且缺乏明確畫質/速度優勢（相對 LTX-2.5），不值得增加維護複雜度。</td>
+          </tr>
+          <tr>
+            <td><strong><code>Strata</code> · <code>Mono Decode XPU</code> · <code>Wan 2.2</code> · Docker</strong></td>
+            <td><span class="pill pill-err">⛔ 略過（YAGNI / 衝突）</span></td>
+            <td>現有 <code>llama-completion.exe</code> (Gemma-4 12B, 16.01 tok/s) + <code>h3-runner</code> 強型別分批解析已完備；加 Docker 與第三套無音訊 Wan 2.2 模型家族只會稀釋 64GB RAM 與增加 ComfyUI 圖維護成本。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 5: ACTIONABLE ROADMAP -->
+  <section id="egm-roadmap" class="card">
+    <h2>五、針對「B580 預覽器與生成加速＋保持準確度」的高槓桿優化藍圖</h2>
+
+    <div class="callout callout-ok">
+      <strong>核心結論（TRIZ 理想解）：</strong> 目前 B580 上最大的時間浪費並非「推論本身太慢」，而是<strong>「批次中的冷重載」與「預覽階段多算的音訊／多餘幀解碼」</strong>。在不動搖同模型首幀準確度（MAD 4.08）的前提下，光靠消除流程內耗與分階段批處理，就能大幅縮短總耗時。
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>優先序</th>
+            <th>優化策略（結合程式碼診斷與 <code>intel_b580.md</code>）</th>
+            <th>預期加速效果</th>
+            <th>如何保持／提升準確度</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pill pill-ok">P0 · 立即高 ROI</span></td>
+            <td><strong>消除批次內非必要的 <code>/free</code> 與冷重載</strong><br/>
+              • 移除 <code>render_single_shot_inner</code> 每鏡後的 <code>POST /free</code>。<br/>
+              • 移除 <code>render_previews_inner</code> 結束後（進入 <code>storyboard_produce</code> 第 ③ 步前）的 <code>/free</code>。<br/>
+              • 僅在後端切換（ComfyUI ↔ NCNN / LLM）或 <code>WORKER_RECYCLE_INTERVAL</code> 到期時釋放，並在 <code>render_previews_loop</code> 補上回收計數；切 NCNN 時改用 <code>comfy_sidecar.stop()</code> 徹底清乾淨 VRAM。
+            </td>
+            <td>避免重複載入模型與重複編碼空負向提示詞（省 ~40s + 每次重載數十至兩百秒），維持熱機節奏。</td>
+            <td>完全不改動模型、步數與精度，100% 保留原有畫質與 <code>&lt;40KB</code> 黑屏重試防呆。</td>
+          </tr>
+          <tr>
+            <td><span class="pill pill-ok">P0 · 預覽極速化</span></td>
+            <td><strong>打造「無音軌／只解第 0 幀」的預覽專用 ComfyUI 圖</strong><br/>
+              現行 <code>build_preview_job_spec</code> 跑完整 <code>T2va</code>，會多載入並解碼 <code>audio_vae</code>、解碼全部 9/22 幀並封裝成 MP4，最後卻只抽第 0 幀 PNG。改為在預覽模式略過音訊 VAE 解碼與 <code>SaveVideo</code>，僅解第 0 幀輸出 <code>SaveImage</code> PNG。
+            </td>
+            <td>省去每鏡 <code>LTXVAudioVAEDecode</code>、8–21 幀多餘 VAE 解碼、MP4 編碼與 PyAV 二次開檔抽幀（熱預覽有望再壓低至 ~1–1.5s/張）。</td>
+            <td><strong>同模型（LTX 9f / MiniMax 22f）潛空間取樣不變</strong>，因此首幀分佈與 I2V <code>MAD = 4.08</code> 一致性完全保留，零 Domain Shift 風險。</td>
+          </tr>
+          <tr>
+            <td><span class="pill pill-info">P1 · 升頻保構圖</span></td>
+            <td><strong>Draft 確認後走「升頻升級」而非「標記 Stale 重算」</strong><br/>
+              參考 <code>intel_b580.md</code> 的 <code>SeedVR2</code> / LTX 放大思路：當使用者在 <code>Draft (512×320)</code> 鎖定構圖後切到 <code>Final (640×384+)</code>，新增對已確認預覽圖或 Draft 成片的「階段批次放大」路徑，而非全部標記 Stale 重新抽卡。
+            </td>
+            <td>Draft 單鏡僅 50–60s；放大後置採「全部鏡頭一次批處理」僅付 1 次冷啟動成本。</td>
+            <td>保留使用者已經看過並核准的構圖、角色姿態與動態，不會因重算抽卡而跑掉角色特徵。</td>
+          </tr>
+          <tr>
+            <td><span class="pill pill-info">P1 · 參數與套件微調</span></td>
+            <td><strong>對齊 <code>--reserve-vram</code> 至 2.5–3 GB ＋ 本機更新 XPU 套件</strong><br/>
+              將 <code>comfy_sidecar.rs</code> 的 <code>--reserve-vram 2</code> 調校為可設定並預設 <code>2.5–3</code> GB（呼應 <code>OMNI_COMFYUI_RESERVE_VRAM_GB</code> 與 NCNN <code>9216 MiB</code> 實測經驗）；同時在不導入 Docker 的前提下，單獨升級 Windows venv 的 <code>comfy-aimdo-xpu</code> / <code>comfy-kitchen-xpu</code>，並實測是否可解除 LTX <code>OMNIXPU_ENABLE=0</code> 限制。
+            </td>
+            <td>若新版 <code>comfy-kitchen-xpu</code> 修復 LTX 破圖並能開啟 BMG kernel／選擇性 <code>CacheDiT</code>，單鏡採樣可望再提速。</td>
+            <td>以「T11.0 破圖目檢 + NaN &lt;40KB 黑屏率回歸測試」作為開關門檻；Hero 特寫鏡頭維持關閉近似加速（<code>CacheDiT</code> off）。</td>
+          </tr>
+          <tr>
+            <td><span class="pill pill-purple">P2 · 混合畫質分流</span></td>
+            <td><strong>分場／分鏡混合後端批處理（Hero 走 NCNN BF16，其餘走 LTX Q4）</strong><br/>
+              若要採納 <code>intel_b580.md</code> 的極致畫質方案，切忌逐鏡切換 ComfyUI 與 <code>h3-ncnn-vulkan</code>，而是在 <code>plan_produce</code> 依後端群組排程：先跑完所有 ComfyUI 鏡頭 → <code>stop()</code> sidecar → 再集中跑少數 Hero 鏡頭的 NCNN BF16。
+            </td>
+            <td>避免反覆停啟 Sidecar 與清倉 RAM；80% 鏡頭享 97s 高速，20% 關鍵鏡頭享 BF16 精度。</td>
+            <td>關鍵複雜動作、手部／多人物理互動與 32kHz 立體聲由 BF16 扛下，不承受 Q4 量化損耗。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-warn">
+      <strong>實作前驗證提醒（Guardrails）：</strong>
+      1) 若測試 <code>CacheDiT</code>、Sparse Attention 或 <code>OMNIXPU_ENABLE=1</code> 用於 LTX-2.5，務必比對「沙土／黏土破圖」與「&lt;40KB NaN 黑屏率（基準 5.3%）」；
+      2) 若嘗試簡化預覽圖（跳過 Audio VAE），需用現有 <code>scripts/e2e/compare_first_frame.py</code> 確認 LTX I2V 首幀誤差仍低於 <code>MAD &lt; 8</code>。
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

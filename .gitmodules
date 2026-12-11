@@ -1,0 +1,3 @@
+[submodule "deploy/comfyui/custom_nodes/ComfyUI-HyperFlow-Flash"]
+	path = deploy/comfyui/custom_nodes/ComfyUI-HyperFlow-Flash
+	url = https://github.com/Video-Rebirth/ComfyUI-HyperFlow-Flash.git

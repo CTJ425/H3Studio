@@ -1,0 +1,9 @@
+# Included by the /llm/ locations. ${LLM_API_KEY} is filled in by the nginx image at start (envsubst, LLM_ variables only).
+proxy_set_header Authorization "Bearer ${LLM_API_KEY}";
+proxy_set_header Host 127.0.0.1:8090;
+proxy_http_version 1.1;
+proxy_set_header Connection "";
+proxy_buffering off;          # stream replies token by token
+proxy_cache off;
+proxy_read_timeout 900s;      # loading a model plus a long reply
+proxy_send_timeout 900s;

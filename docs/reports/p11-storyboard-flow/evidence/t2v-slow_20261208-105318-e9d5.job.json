@@ -1,0 +1,62 @@
+{
+  "id": "20261208-105318-e9d5",
+  "spec": {
+    "backend": "ComfyUi",
+    "model_dir_override": null,
+    "diffusion_model": "ltx25_uncensored_v1.1-Q4_K_M.gguf",
+    "text_encoder": "gemma4_12b_ltx25_uncensored-Q4_K_M.gguf",
+    "video_vae": "ltx25_uncensored_video_vae.safetensors",
+    "audio_vae": "ltx25_uncensored_audio_vae.safetensors",
+    "mode": "T2va",
+    "segments": [
+      {
+        "prompt": "[VISUAL]\nA close-up cinematic 3D animation shot. A fluffy orange tabby kitten with bright eyes leaps gracefully from a nearby tree branch, landing softly next to the German Shepherd puppy. The puppy has velvety fur, floppy ears, and a small red collar. The two small animals sit together on the branch, their fur glowing under the warm golden hour sunlight. Dappled shadows from the leaves dance across their fur. The camera stays tight on their interaction as they share a peaceful moment in the lush backyard garden.\n\n[SPEECH]\nNone\n\n[SOUNDS]\nSoft rustle of leaves, distant birds chirping, soft paws landing on wood, unscored.",
+        "frames": 121
+      }
+    ],
+    "width": 640,
+    "height": 384,
+    "scheduler_points": null,
+    "seed": 1801893416403,
+    "rough_mode": "Exact",
+    "loras": [],
+    "keyframes": [],
+    "last_image": null,
+    "reference_audio": null,
+    "kv_cache_mib": null,
+    "output_format": "Webm",
+    "output_stem": "sb_sb179669_s003_f_98912"
+  },
+  "settings_snapshot": {
+    "exe_path": "G:\\h3\\h3-ncnn-vulkan-20261201-windows\\h3-ncnn-vulkan.exe",
+    "model_dir": "G:\\h3\\h3-ncnn-vulkan-20261201-windows\\models\\h3",
+    "lora_dir": null,
+    "comfy_model_dir": "G:\\comfy-models",
+    "comfy_api_url": "http://127.0.0.1:7821",
+    "comfy_profile": "Wildersa",
+    "comfy_opt_root": null,
+    "llm_exe_path": null,
+    "llm_model_path": "G:\\comfy-models\\llm\\gemma-4-12B-it-heretic-Q4_K_M.gguf",
+    "llm_use_gpu": true,
+    "gpu_index": 0,
+    "ram_budget_mib": 0,
+    "vram_budget_mib": 9216,
+    "weight_tmpdir": "G:\\h3\\tmp",
+    "output_dir": "G:\\h3\\out"
+  },
+  "command_display": "POST http://127.0.0.1:7821/prompt | mode=t2va | diffusion=ltx25_uncensored_v1.1-Q4_K_M.gguf | clip=gemma4_12b_ltx25_uncensored-Q4_K_M.gguf | vae=ltx25_uncensored_video_vae.safetensors | audio_vae=ltx25_uncensored_audio_vae.safetensors | 640x384x121 | seed=1801893416403",
+  "output_path": "G:\\h3\\out\\sb_sb179669_s003_f_98912.mp4",
+  "state": "Succeeded",
+  "created_at_ms": 1796698398917,
+  "started_at_ms": 1796698398922,
+  "finished_at_ms": 1796699355052,
+  "exit_code": 0,
+  "failure": null,
+  "last_progress": {
+    "stage": "ComfyUI SaveVideo",
+    "step": 8,
+    "total": 8,
+    "elapsed_ms": 954756,
+    "eta_ms": 0
+  }
+}

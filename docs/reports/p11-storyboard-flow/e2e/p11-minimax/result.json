@@ -1,0 +1,23 @@
+{
+  "scenario": "p11-minimax",
+  "model": "MiniMax-H3",
+  "steps": [],
+  "checks": [],
+  "ok": false,
+  "error": "page error: Error: no enabled button: 方案 B（推薦）\n    at Object.click (<anonymous>:20:21)\n    at <anonymous>:1:7",
+  "shots": [
+    {
+      "file": "01-comfy-not-running.png",
+      "note": "正在啟動／切換 ComfyUI 後端（首次約 15–30 秒）… 方案 B（推薦） 方案 A 外部 偵測中…",
+      "t_s": 5,
+      "bars": []
+    },
+    {
+      "file": "02-error.png",
+      "note": "page error: Error: no enabled button: 方案 B（推薦）\n    at Object.click (<anonymous>:20:21)\n    at <anonymous>:1:7",
+      "t_s": 6,
+      "bars": []
+    }
+  ],
+  "timeline": []
+}

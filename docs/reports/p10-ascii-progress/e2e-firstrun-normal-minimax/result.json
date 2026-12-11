@@ -1,0 +1,1406 @@
+{
+  "scenario": "normal-minimax",
+  "model": "MiniMax-H3",
+  "prompt": "小貓在爬樹，然後遇到樹上有北極熊",
+  "diffusion_model": "minimax_h3_fl2va_pruned-Q4_K.gguf",
+  "expand_seconds": 16,
+  "expanded_prompt": "A tiny, fluffy ginger kitten with wide, curious eyes clumsily scrambles up the rough, moss-covered bark of a towering ancient oak tree, its small claws scratching the wood as it wobbles with every leap. As the kitten reaches a sturdy branch, the camera pans smoothly to reveal a massive, majestic polar bear sitting calmly beside it, its thick white fur contrasting against the dark green leaves. The bear turns its head slowly, letting out a soft, low huff of breath that creates a small mist in the air, while the kitten freezes in a comical pose of shock. The scene is bathed in dappled golden sunlight filtering through the canopy, creating a whimsical and magical atmosphere. The camera performs a slow cinematic zoom-in on the pair's faces, capturing the surreal friendship. The audio features the rhythmic scratching of claws, the soft rustle of leaves, a gentle ambient forest breeze, and the deep, resonant breathing of the bear.",
+  "expand_toasts": [
+    "已完成 AI 擴寫（14.9s，已自動釋放顯存） ×",
+    "已完成 AI 擴寫（14.9s，已自動釋放顯存） ×"
+  ],
+  "expand_bar_gone": true,
+  "job_id": "20261208-094814-130e",
+  "render_seconds": 215,
+  "job_state": "Succeeded",
+  "output_path": "G:\\h3\\out\\h3_20261208-094814-130e_42.mp4",
+  "failure": null,
+  "job_seconds": 214,
+  "frames_requested": [
+    241
+  ],
+  "resolution": "640x352",
+  "ok": true,
+  "shots": [
+    {
+      "file": "01-form-filled.png",
+      "note": "填好中文提示詞",
+      "t_s": 3,
+      "bars": []
+    },
+    {
+      "file": "02-expand.png",
+      "note": "[                    ] 0% · 0s / ~30s",
+      "t_s": 3,
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 0s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ]
+    },
+    {
+      "file": "03-expand.png",
+      "note": "[>                   ] 7% · 2s / ~30s",
+      "t_s": 5,
+      "bars": [
+        {
+          "value": 8,
+          "tone": "normal",
+          "bar": "[>                   ]",
+          "label": "8% · 2s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ]
+    },
+    {
+      "file": "04-expand.png",
+      "note": "[=>                  ] 11% · 3s / ~30s",
+      "t_s": 6,
+      "bars": [
+        {
+          "value": 11,
+          "tone": "normal",
+          "bar": "[=>                  ]",
+          "label": "11% · 3s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ]
+    },
+    {
+      "file": "05-expand.png",
+      "note": "[==>                 ] 18% · 5s / ~30s",
+      "t_s": 8,
+      "bars": [
+        {
+          "value": 18,
+          "tone": "normal",
+          "bar": "[==>                 ]",
+          "label": "18% · 5s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ]
+    },
+    {
+      "file": "06-expand.png",
+      "note": "[===>                ] 21% · 6s / ~30s",
+      "t_s": 9,
+      "bars": [
+        {
+          "value": 22,
+          "tone": "normal",
+          "bar": "[===>                ]",
+          "label": "22% · 7s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ]
+    },
+    {
+      "file": "07-expand.png",
+      "note": "[====>               ] 25% · 8s / ~30s",
+      "t_s": 10,
+      "bars": [
+        {
+          "value": 25,
+          "tone": "normal",
+          "bar": "[====>               ]",
+          "label": "25% · 8s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ]
+    },
+    {
+      "file": "08-expand.png",
+      "note": "[=====>              ] 32% · 10s / ~30s",
+      "t_s": 12,
+      "bars": [
+        {
+          "value": 33,
+          "tone": "normal",
+          "bar": "[=====>              ]",
+          "label": "33% · 10s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ]
+    },
+    {
+      "file": "09-expand.png",
+      "note": "[======>             ] 36% · 11s / ~30s",
+      "t_s": 13,
+      "bars": [
+        {
+          "value": 36,
+          "tone": "normal",
+          "bar": "[======>             ]",
+          "label": "36% · 11s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ]
+    },
+    {
+      "file": "10-expand.png",
+      "note": "[=======>            ] 43% · 13s / ~30s",
+      "t_s": 16,
+      "bars": [
+        {
+          "value": 43,
+          "tone": "normal",
+          "bar": "[=======>            ]",
+          "label": "43% · 13s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ]
+    },
+    {
+      "file": "11-expand.png",
+      "note": "[========>           ] 47% · 14s / ~30s",
+      "t_s": 17,
+      "bars": [
+        {
+          "value": 47,
+          "tone": "normal",
+          "bar": "[========>           ]",
+          "label": "47% · 14s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ]
+    },
+    {
+      "file": "12-expand-done.png",
+      "note": "擴寫完成，進度條消失",
+      "t_s": 19,
+      "bars": []
+    },
+    {
+      "file": "13-before-enqueue.png",
+      "note": "241 幀 ≈ 10 秒",
+      "t_s": 21,
+      "bars": []
+    },
+    {
+      "file": "14-render.png",
+      "note": "[                    ] 0% · 經過 0:00 · 剩 計算中…",
+      "t_s": 31,
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:00 · 剩 計算中…",
+          "where": "queue"
+        }
+      ]
+    },
+    {
+      "file": "15-render.png",
+      "note": "[                    ] 0% · 經過 0:45 · 剩 計算中…",
+      "t_s": 76,
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:45 · 剩 計算中…",
+          "where": "queue"
+        }
+      ]
+    },
+    {
+      "file": "16-render.png",
+      "note": "[                    ] 0% · 經過 1:30 · 剩 計算中…",
+      "t_s": 121,
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:30 · 剩 計算中…",
+          "where": "queue"
+        }
+      ]
+    },
+    {
+      "file": "17-render.png",
+      "note": "[                    ] 0% · 經過 2:15 · 剩 計算中…",
+      "t_s": 167,
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:16 · 剩 計算中…",
+          "where": "queue"
+        }
+      ]
+    },
+    {
+      "file": "18-render.png",
+      "note": "[                    ] 0% · 經過 3:01 · 剩 計算中…",
+      "t_s": 212,
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 3:01 · 剩 計算中…",
+          "where": "queue"
+        }
+      ]
+    },
+    {
+      "file": "19-job-finished.png",
+      "note": "Succeeded",
+      "t_s": 245,
+      "bars": []
+    }
+  ],
+  "timeline": [
+    {
+      "t_s": 3,
+      "phase": "expand",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 0s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 4,
+      "phase": "expand",
+      "bars": [
+        {
+          "value": 3,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "3% · 1s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 5,
+      "phase": "expand",
+      "bars": [
+        {
+          "value": 7,
+          "tone": "normal",
+          "bar": "[>                   ]",
+          "label": "7% · 2s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 6,
+      "phase": "expand",
+      "bars": [
+        {
+          "value": 11,
+          "tone": "normal",
+          "bar": "[=>                  ]",
+          "label": "11% · 3s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 7,
+      "phase": "expand",
+      "bars": [
+        {
+          "value": 14,
+          "tone": "normal",
+          "bar": "[=>                  ]",
+          "label": "14% · 4s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 8,
+      "phase": "expand",
+      "bars": [
+        {
+          "value": 18,
+          "tone": "normal",
+          "bar": "[==>                 ]",
+          "label": "18% · 5s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 9,
+      "phase": "expand",
+      "bars": [
+        {
+          "value": 21,
+          "tone": "normal",
+          "bar": "[===>                ]",
+          "label": "21% · 6s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 10,
+      "phase": "expand",
+      "bars": [
+        {
+          "value": 25,
+          "tone": "normal",
+          "bar": "[====>               ]",
+          "label": "25% · 8s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 11,
+      "phase": "expand",
+      "bars": [
+        {
+          "value": 28,
+          "tone": "normal",
+          "bar": "[====>               ]",
+          "label": "28% · 9s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 12,
+      "phase": "expand",
+      "bars": [
+        {
+          "value": 32,
+          "tone": "normal",
+          "bar": "[=====>              ]",
+          "label": "32% · 10s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 13,
+      "phase": "expand",
+      "bars": [
+        {
+          "value": 36,
+          "tone": "normal",
+          "bar": "[======>             ]",
+          "label": "36% · 11s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 14,
+      "phase": "expand",
+      "bars": [
+        {
+          "value": 39,
+          "tone": "normal",
+          "bar": "[======>             ]",
+          "label": "39% · 12s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 16,
+      "phase": "expand",
+      "bars": [
+        {
+          "value": 43,
+          "tone": "normal",
+          "bar": "[=======>            ]",
+          "label": "43% · 13s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 17,
+      "phase": "expand",
+      "bars": [
+        {
+          "value": 47,
+          "tone": "normal",
+          "bar": "[========>           ]",
+          "label": "47% · 14s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 18,
+      "phase": "expand",
+      "bars": [
+        {
+          "value": 50,
+          "tone": "normal",
+          "bar": "[=========>          ]",
+          "label": "50% · 15s / ~30s",
+          "where": "expand-progress-0"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 19,
+      "phase": "expand",
+      "bars": [],
+      "banner": null
+    },
+    {
+      "t_s": 31,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:00 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 34,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:03 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 37,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:06 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 40,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:09 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 43,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:12 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 46,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:15 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 49,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:18 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 52,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:21 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 55,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:24 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 58,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:27 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 61,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:30 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 64,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:33 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 67,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:36 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 70,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:39 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 73,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:42 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 76,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:45 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 79,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:48 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 82,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:51 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 85,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:54 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 88,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 0:57 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 91,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:00 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 94,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:03 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 97,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:06 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 100,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:09 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 103,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:12 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 106,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:15 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 109,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:18 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 112,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:21 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 115,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:24 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 118,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:27 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 121,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:30 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 124,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:33 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 127,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:36 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 130,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:39 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 133,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:42 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 136,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:45 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 139,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:48 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 142,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:51 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 145,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:54 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 148,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 1:57 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 151,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:00 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 155,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:03 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 158,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:06 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 161,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:09 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 164,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:12 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 167,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:15 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 170,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:19 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 173,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:22 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 176,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:25 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 179,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:28 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 182,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:31 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 185,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:34 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 188,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:37 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 191,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:40 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 194,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:43 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 197,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:46 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 200,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:49 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 203,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:52 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 206,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:55 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 209,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 2:58 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 212,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 3:01 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 215,
+      "phase": "render",
+      "bars": [
+        {
+          "value": 0,
+          "tone": "normal",
+          "bar": "[                    ]",
+          "label": "0% · 經過 3:04 · 剩 計算中…",
+          "where": "queue"
+        }
+      ],
+      "banner": null
+    },
+    {
+      "t_s": 218,
+      "phase": "render",
+      "bars": [],
+      "banner": null
+    },
+    {
+      "t_s": 221,
+      "phase": "render",
+      "bars": [],
+      "banner": null
+    },
+    {
+      "t_s": 224,
+      "phase": "render",
+      "bars": [],
+      "banner": null
+    },
+    {
+      "t_s": 227,
+      "phase": "render",
+      "bars": [],
+      "banner": null
+    },
+    {
+      "t_s": 230,
+      "phase": "render",
+      "bars": [],
+      "banner": null
+    },
+    {
+      "t_s": 233,
+      "phase": "render",
+      "bars": [],
+      "banner": null
+    },
+    {
+      "t_s": 236,
+      "phase": "render",
+      "bars": [],
+      "banner": null
+    },
+    {
+      "t_s": 239,
+      "phase": "render",
+      "bars": [],
+      "banner": null
+    },
+    {
+      "t_s": 242,
+      "phase": "render",
+      "bars": [],
+      "banner": null
+    },
+    {
+      "t_s": 245,
+      "phase": "render",
+      "bars": [],
+      "banner": null
+    }
+  ]
+}
