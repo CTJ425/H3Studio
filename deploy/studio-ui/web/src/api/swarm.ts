@@ -62,7 +62,7 @@ export const api = {
   genJob: (jobId: string) => call<{ job: GenJob }>('H3StudioGenerateStatus', { job_id: jobId }),
   genCancel: (jobId: string) => call('H3StudioGenerateCancel', { job_id: jobId }),
   genRemove: (jobId: string) => call('H3StudioGenerateRemove', { job_id: jobId }),
-  systemStats: () => call<SystemStats>('H3StudioSystemStats'),
+  systemStats: (compact = false) => call<SystemStats>('H3StudioSystemStats', { compact }),
   translate: (texts: Record<string, string>, to: 'en' | 'zh', context: string, model: string) =>
     call<{ texts: Record<string, string> }>('H3StudioTranslate', { texts, to, context, model }),
   videoCancel: (jobId: string) => call('H3StudioStoryboardCancel', { job_id: jobId }),

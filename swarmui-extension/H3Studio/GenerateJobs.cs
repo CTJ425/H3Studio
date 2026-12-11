@@ -183,7 +183,7 @@ public static class GenerateJobs
                 {
                     job.Cancel.Token.ThrowIfCancellationRequested();
                     DateTimeOffset start = DateTimeOffset.Now;
-                    JObject result = await T2IAPI.GenerateText2Image(job.Session, 1, Input(job, i));
+                    JObject result = await GpuQueue.Generate(job.ID, job.Session, Input(job, i), i, total);
                     url = (result["images"] as JArray)?.Select(t => $"{t}").FirstOrDefault(u => job.Kind == "video" ? u.EndsWith(".mp4") : !u.EndsWith(".mp4"));
                     if (url is null)
                     {
@@ -374,6 +374,10 @@ public static class GenerateJobs
     {
         JObject result = JObject.FromObject(job);
         result["Position"] = GpuQueue.Position(job.ID);
+        if (GpuQueue.RunningEntry(job.ID) is GpuQueue.Entry live)
+        {
+            result["Live"] = new JObject() { ["percent"] = Math.Round(live.Percent, 3), ["part"] = live.Part, ["parts"] = live.Parts, ["step"] = Math.Round(live.Step, 3) };
+        }
         if (!full)
         {
             result.Remove("Log");

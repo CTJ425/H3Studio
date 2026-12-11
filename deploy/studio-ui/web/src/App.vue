@@ -5,6 +5,7 @@ import AppHeader from '@/components/AppHeader.vue'
 import KeyframeStep from '@/components/KeyframeStep.vue'
 import StoryStep from '@/components/StoryStep.vue'
 import StyleStep from '@/components/StyleStep.vue'
+import MonitorDock from '@/components/MonitorDock.vue'
 import { Toaster } from '@/components/ui/sonner'
 import VideoStep from '@/components/VideoStep.vue'
 import { restoreGen } from '@/gen'
@@ -62,6 +63,7 @@ onMounted(async () => {
         H3 Studio · MiniMax-H3 on SwarmUI · 內容只在你的電腦上處理
       </p>
     </main>
+    <MonitorDock v-show="view !== 'monitor'" />
     <Toaster position="top-center" rich-colors />
   </div>
 </template>

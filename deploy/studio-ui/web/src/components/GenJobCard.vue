@@ -33,6 +33,8 @@ const intoCurrent = computed(() => Math.max(0, elapsed.value - j.value.Durations
 const percent = computed(() => {
   if (j.value.State !== 'running')
     return j.value.State === 'done' ? 100 : 0
+  if (j.value.Live)
+    return Math.round(j.value.Live.percent * 100)
   const est = perOutput.value
   const part = est ? Math.min(0.95, intoCurrent.value / est) : 0
   return Math.round((j.value.Outputs.length + part) / total.value * 100)

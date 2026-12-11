@@ -176,7 +176,8 @@ public static class KeyframeGenerator
         {
             job.Cancel.Token.ThrowIfCancellationRequested();
             DateTimeOffset start = DateTimeOffset.Now;
-            JObject result = await T2IAPI.GenerateText2Image(job.Session, 1, (JObject)input.DeepClone());
+            int done = job.Todo.Count(i => i < job.Frames.Count && job.Frames[i] is not null);
+            JObject result = await GpuQueue.Generate(job.ID, job.Session, (JObject)input.DeepClone(), done, Math.Max(1, job.Todo.Count));
             string url = (result["images"] as JArray)?.Select(t => $"{t}").FirstOrDefault(u => !u.EndsWith(".mp4"));
             if (url is not null)
             {

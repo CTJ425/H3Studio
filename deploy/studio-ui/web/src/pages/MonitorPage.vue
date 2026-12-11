@@ -1,34 +1,23 @@
 <script setup lang="ts">
 import type { SystemStats } from '@/api/types'
 import { Activity, Pause, Play } from '@lucide/vue'
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { api } from '@/api/swarm'
+import { computed, ref, watch } from 'vue'
 import FillBar from '@/components/FillBar.vue'
 import Sparkline from '@/components/Sparkline.vue'
 import StatTile from '@/components/StatTile.vue'
 import { Button } from '@/components/ui/button'
 import { fmt } from '@/lib/time'
+import { monitor, watchStats } from '@/monitor'
 
-const stats = ref<SystemStats | null>(null)
-const error = ref('')
 const frozen = ref(false)
-let timer: number | undefined
-
-async function poll() {
-  clearTimeout(timer)
-  if (!frozen.value && document.visibilityState === 'visible') {
-    try {
-      stats.value = await api.systemStats()
-      error.value = ''
-    }
-    catch (e) {
-      error.value = (e as Error).message
-    }
-  }
-  timer = window.setTimeout(poll, 1000)
-}
-onMounted(poll)
-onBeforeUnmount(() => clearTimeout(timer))
+watchStats(true)
+/** What is shown: the live data, or what it was when 暫停 was pressed. */
+const stats = ref<SystemStats | null>(monitor.stats)
+watch(() => monitor.stats, (s) => {
+  if (!frozen.value)
+    stats.value = s
+})
+const error = computed(() => monitor.error)
 
 const now = computed(() => stats.value?.now)
 const hist = computed(() => stats.value?.history ?? [])
@@ -61,7 +50,7 @@ const KIND: Record<string, string> = { storyboard: '分鏡影片', keyframes: '�
 const STATE: Record<string, string> = { queued: '排隊', running: '執行中', done: '完成', failed: '失敗', cancelled: '已停止', interrupted: '中斷' }
 const headline = computed(() => {
   const parts: string[] = []
-  parts.push(running.value ? `GPU：${KIND[running.value.kind] ?? running.value.kind}「${running.value.title}」${waiting.value.length ? `，另有 ${waiting.value.length} 件排隊` : ''}` : 'GPU：閒置')
+  parts.push(running.value ? `GPU：${KIND[running.value.kind] ?? running.value.kind}「${running.value.title}」${Math.round(running.value.percent * 100)}%${waiting.value.length ? `，另有 ${waiting.value.length} 件排隊` : ''}` : 'GPU：閒置')
   const l = llm.value
   if (l)
     parts.push(`Gemma：${LLM_STATES.find(s => s.id === l.state)?.label ?? '連不到'}${llmPercent.value !== null ? ` · ${llmPercent.value}%` : ''}`)

@@ -439,7 +439,8 @@ public static class SystemMonitor
     }
 
     [API.APIDescription("Live machine load for the H3 Studio monitor: CPU, RAM, disk, GPU (load, VRAM, temperature, power), the local LLM (state, tokens/s, context), the GPU queue, recent jobs and a short history.", "\"now\": {...}, \"history\": [...]")]
-    public static async Task<JObject> H3StudioSystemStats(Session session)
+    public static async Task<JObject> H3StudioSystemStats(Session session,
+        [API.APIParameter("true = only the live values and the GPU queue (no history, requests or recent jobs), for the small floating indicator.")] bool compact = false)
     {
         LastAsked = DateTimeOffset.Now;
         lock (Sync)
@@ -459,12 +460,12 @@ public static class SystemMonitor
             result = new JObject()
             {
                 ["now"] = Latest.DeepClone(),
-                ["history"] = JArray.FromObject(History),
-                ["llm_requests"] = JArray.FromObject(Requests)
+                ["history"] = compact ? new JArray() : JArray.FromObject(History),
+                ["llm_requests"] = compact ? new JArray() : JArray.FromObject(Requests)
             };
         }
-        result["queue"] = new JArray(GpuQueue.Snapshot().Select(e => new JObject() { ["kind"] = e.Kind, ["id"] = e.ID, ["title"] = e.UserID == session.User.UserID ? e.Title : "（其他使用者）", ["queued"] = e.Queued, ["started"] = e.Started }));
-        result["recent"] = RecentJobs(session);
+        result["queue"] = new JArray(GpuQueue.Snapshot().Select(e => new JObject() { ["kind"] = e.Kind, ["id"] = e.ID, ["title"] = e.UserID == session.User.UserID ? e.Title : "（其他使用者）", ["queued"] = e.Queued, ["started"] = e.Started, ["percent"] = e.Started is null ? 0 : Math.Round(e.Percent, 3), ["part"] = e.Part, ["parts"] = e.Parts, ["step"] = Math.Round(e.Step, 3) }));
+        result["recent"] = compact ? new JArray() : RecentJobs(session);
         return result;
     }
 }

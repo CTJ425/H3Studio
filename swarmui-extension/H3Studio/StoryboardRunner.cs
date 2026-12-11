@@ -148,7 +148,7 @@ public static class StoryboardRunner
                 {
                     job.Cancel.Token.ThrowIfCancellationRequested();
                     DateTimeOffset start = DateTimeOffset.Now;
-                    JObject result = await T2IAPI.GenerateText2Image(job.Session, 1, ShotInput(job, i, init, end));
+                    JObject result = await GpuQueue.Generate(job.ID, job.Session, ShotInput(job, i, init, end), i, job.Shots.Count);
                     string url = (result["images"] as JArray)?.Select(t => $"{t}").FirstOrDefault(u => u.EndsWith(".mp4"));
                     if (url is not null)
                     {

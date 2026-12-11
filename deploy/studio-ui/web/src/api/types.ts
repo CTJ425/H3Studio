@@ -114,6 +114,8 @@ export interface GenJob {
   Finished: string | null
   /** 0 = running now, N = N jobs ahead, -1 = not queued. */
   Position: number
+  /** While running: live progress from SwarmUI (percent of the whole job and of the current step, 0..1). */
+  Live?: { percent: number, part: number, parts: number, step: number }
 }
 
 export interface Engine {
@@ -147,6 +149,8 @@ export interface SystemStats {
   }
   history: StatSample[]
   llm_requests: { Time: string, PromptTokens: number, OutputTokens: number, Seconds: number, TokensPerSecond: number }[]
-  queue: { kind: string, id: string, title: string, queued: string, started: string | null }[]
+  /** The running job first (started set), then the waiting ones. percent: the whole job 0..1, from SwarmUI's live progress;
+   *  part/parts: which image, frame or shot is being made (0-based); step: how far the current workflow node is, 0..1. */
+  queue: { kind: string, id: string, title: string, queued: string, started: string | null, percent: number, part: number, parts: number, step: number }[]
   recent: { kind: string, id: string, title: string, state: string, progress: string, created: string, seconds?: string | null }[]
 }
