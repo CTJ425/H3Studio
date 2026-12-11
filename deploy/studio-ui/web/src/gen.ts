@@ -7,6 +7,7 @@ import { go } from '@/nav'
 import { studio } from '@/studio'
 
 export type Kind = 'image' | 'video'
+export type ControlType = 'canny' | 'pose' | 'inpaint' | 'inpaint_canny'
 
 /** Settings of the 生圖 and 生影片 pages (kept in the browser) and their job lists (from the server). */
 export const gen = reactive({
@@ -30,6 +31,14 @@ export const gen = reactive({
     /** Optional first frame, and optional last frame (needs a first frame). */
     start: null as string | null,
     end: null as string | null,
+    /** Fun ControlNet: a video whose edges (canny) or body poses (pose) steer the clip. */
+    control: null as string | null,
+    controlName: '',
+    controlType: 'canny' as ControlType,
+    /** Inpaint area, "x,y,w,h" fractions of the frame. */
+    controlBox: '0.3,0,0.4,1',
+    controlStrength: 1,
+    controlStart: 0,
   },
   jobs: { image: [] as GenJob[], video: [] as GenJob[] },
   loaded: { image: false, video: false },
@@ -55,7 +64,7 @@ export function restoreGen(): void {
     catch {
       // An uploaded image can be large: keep everything else.
       for (const part of [data.image, data.video] as Record<string, unknown>[]) {
-        for (const k of ['reference', 'start', 'end']) {
+        for (const k of ['reference', 'start', 'end', 'control']) {
           if (`${part[k] ?? ''}`.startsWith('data:'))
             part[k] = null
         }
@@ -89,7 +98,7 @@ export async function refreshJobs(kind: Kind): Promise<void> {
   clearTimeout(timers[kind])
   try {
     const before = new Map(gen.jobs[kind].map(j => [j.ID, j.State]))
-    gen.jobs[kind] = (await api.genJobs(kind)).jobs
+    gen.jobs[kind] = (await api.genJobs(kind, kind === 'video' ? '!h3-ref2va' : '')).jobs
     gen.loaded[kind] = true
     for (const j of gen.jobs[kind]) {
       const was = before.get(j.ID)
@@ -159,6 +168,7 @@ export async function startVideo(): Promise<void> {
       params: { ...VIDEO_BASE, ...preset.params, width, height, seed: v.seed },
       ...(v.start ? { image: v.start } : {}),
       ...(v.start && v.end ? { end_image: v.end } : {}),
+      ...(v.control ? { control: { video: v.control, type: v.controlType, strength: v.controlStrength, start: v.controlStart, box: v.controlBox } } : {}),
     })
     toast.success(d.position > 0 ? `已排隊：前面還有 ${d.position} 件工作` : '已開始')
   }

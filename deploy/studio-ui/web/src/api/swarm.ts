@@ -1,4 +1,4 @@
-import type { Engine, GenJob, JobSummary, KeyframeJob, Plan, SavedStoryboard, Shot, Storyboard, SystemStats, VideoJob } from './types'
+import type { Engine, GenJob, JobSummary, KeyframeJob, Plan, RefDescription, SavedStoryboard, Shot, Storyboard, SystemStats, VideoJob } from './types'
 
 /** SwarmUI API through the same-origin nginx proxy (/API/ -> 127.0.0.1:7801). Every call carries a session id. */
 let sessionId: string | null = null
@@ -58,7 +58,9 @@ export const api = {
   videoJob: (jobId: string) => call<{ job: VideoJob }>('H3StudioStoryboardStatus', { job_id: jobId }),
   engines: () => call<{ engines: Engine[] }>('H3StudioEngines'),
   genStart: (body: object) => call<{ job_id: string, position: number }>('H3StudioGenerateStart', body),
-  genJobs: (kind: 'image' | 'video') => call<{ jobs: GenJob[] }>('H3StudioGenerateStatus', { kind }),
+  genJobs: (kind: 'image' | 'video', engine = '') => call<{ jobs: GenJob[] }>('H3StudioGenerateStatus', { kind, engine }),
+  refPrompt: (spec: object, loras: string) => call<{ prompt: string, params: Record<string, unknown> }>('H3StudioRefPrompt', { spec, loras }),
+  refDescribe: (media: string) => call<{ description: RefDescription }>('H3StudioRefDescribe', { media }),
   genJob: (jobId: string) => call<{ job: GenJob }>('H3StudioGenerateStatus', { job_id: jobId }),
   genCancel: (jobId: string) => call('H3StudioGenerateCancel', { job_id: jobId }),
   genRemove: (jobId: string) => call('H3StudioGenerateRemove', { job_id: jobId }),

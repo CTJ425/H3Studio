@@ -50,6 +50,7 @@ public class H3StudioExtension : Extension
 
     public override void OnInit()
     {
+        ControlVideo.Register();
         API.RegisterAPICall(H3StudioConcatVideos, true, PermConcatVideos);
         API.RegisterAPICall(StoryboardRunner.H3StudioStoryboardStart, true, PermStoryboard);
         API.RegisterAPICall(StoryboardRunner.H3StudioStoryboardStatus, false, PermStoryboard);
@@ -73,6 +74,8 @@ public class H3StudioExtension : Extension
         API.RegisterAPICall(GenerateJobs.H3StudioGenerateCancel, true, PermStoryboard);
         API.RegisterAPICall(GenerateJobs.H3StudioGenerateRemove, true, PermStoryboard);
         API.RegisterAPICall(SystemMonitor.H3StudioSystemStats, false, PermStoryboard);
+        API.RegisterAPICall(RefStudio.H3StudioRefPrompt, true, PermStoryboard);
+        API.RegisterAPICall(RefStudio.H3StudioRefDescribe, true, PermStoryboard);
         T2IEngine.PreGenerateEvent += DefaultH3TextEncoder;
         Logs.Init($"[H3 Studio] H3 text encoder order ({H3TextEncoderListFile}): {string.Join(", ", PreferredH3TextEncoders())}");
     }

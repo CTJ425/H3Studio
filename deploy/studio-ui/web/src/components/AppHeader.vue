@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { SavedStoryboard } from '@/api/types'
-import { Clapperboard, FilePlus2, Film, FolderOpen, ImageIcon, MessagesSquare, Save } from '@lucide/vue'
+import { Clapperboard, FilePlus2, Film, FolderOpen, ImageIcon, MessagesSquare, Save, Users } from '@lucide/vue'
 import { onMounted, ref } from 'vue'
 import { toast } from 'vue-sonner'
 import { api } from '@/api/swarm'
@@ -15,6 +15,7 @@ const TABS = [
   { id: 'studio', label: '分鏡製作', icon: Clapperboard },
   { id: 'image', label: '生圖', icon: ImageIcon },
   { id: 'video', label: '生影片', icon: Film },
+  { id: 'ref', label: '參考生成', icon: Users },
   { id: 'chat', label: '提示詞聊天', icon: MessagesSquare },
 ] as const
 const saved = ref<SavedStoryboard[]>([])

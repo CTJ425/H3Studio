@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { ChevronDown, Film, Loader2, Sparkles } from '@lucide/vue'
+import { ChevronDown, Film, Loader2, Move, Sparkles } from '@lucide/vue'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import GenJobCard from '@/components/GenJobCard.vue'
+import BoxPicker from '@/components/BoxPicker.vue'
 import ImageSlot from '@/components/ImageSlot.vue'
+import MediaSlot from '@/components/MediaSlot.vue'
 import PresetCombo from '@/components/PresetCombo.vue'
 import Segmented from '@/components/Segmented.vue'
 import { Button } from '@/components/ui/button'
@@ -10,10 +12,19 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
+import type { ControlType } from '@/gen'
 import { clipSeconds, gen, refreshJobs, size, startVideo, stopPolling } from '@/gen'
 import { CLIP_SECONDS, PRESETS, RESOLUTIONS } from '@/lib/presets'
 
 const advanced = ref(false)
+const controlOpen = ref(!!gen.video.control)
+const CONTROL_TYPES = [
+  { id: 'canny', label: '構圖＋動作', hint: '照參考影片的輪廓：構圖、動作、鏡頭都跟著，外觀照提示詞重畫' },
+  { id: 'pose', label: '只跟動作', hint: '只照參考影片的人體姿勢：背景、服裝、人物都可以完全換掉（第一次要下載姿勢模型，較慢）' },
+  { id: 'inpaint', label: '框內重畫', hint: '只重畫框起來的範圍（照提示詞），框外完全保留原片（實測框外保留 0.93）' },
+  { id: 'inpaint_canny', label: '框內重畫＋保留動作', hint: '框內照提示詞重畫，但保留原片的動作和輪廓；框外保留原片' },
+]
+const controlType = computed({ get: () => gen.video.controlType, set: v => (gen.video.controlType = v as ControlType) })
 const presetOptions = PRESETS.map(p => ({ id: p.id, label: p.label, hint: p.title }))
 const dims = computed(() => size(gen.video.res))
 const mode = computed(() => gen.video.start ? (gen.video.end ? '首尾畫面：從起始畫面動到結束畫面' : '從起始畫面開始動（圖生影片）') : '純文字生影片（T2V）')
@@ -43,6 +54,35 @@ function onKey(e: KeyboardEvent) {
           {{ mode }}
         </p>
       </div>
+      <Collapsible v-model:open="controlOpen" class="rounded-lg border border-foreground/5 p-3" data-testid="vid-control">
+        <CollapsibleTrigger as-child>
+          <Button variant="link" size="sm" class="h-6 px-0">
+            <Move /> 動作／構圖參考影片（ControlNet，選填）{{ gen.video.control ? '：已放影片' : '' }} <ChevronDown class="transition-transform" :class="controlOpen ? 'rotate-180' : ''" />
+          </Button>
+        </CollapsibleTrigger>
+        <CollapsibleContent class="space-y-3 pt-3">
+          <p class="text-xs text-muted-foreground">
+            放一段影片，新影片會照它的動作（和構圖）走，外觀、人物、場景照你的提示詞。要「換掉影片裡的人但保留其他一切」請用「參考生成 → 影片換角」。
+          </p>
+          <div class="flex flex-wrap items-start gap-4">
+            <MediaSlot v-model="gen.video.control" v-model:name="gen.video.controlName" kind="video" label="參考影片" :hint="`從第 ${gen.video.controlStart} 秒起取 ${clipSeconds()} 秒`" testid="vid-control-video" />
+            <div class="space-y-3">
+              <Segmented v-model="controlType" :options="CONTROL_TYPES" testid="vid-control-type" />
+              <p class="max-w-md text-xs text-muted-foreground">
+                {{ CONTROL_TYPES.find(t => t.id === gen.video.controlType)?.hint }}
+              </p>
+              <div class="flex flex-wrap items-center gap-2 text-sm">
+                <Label for="vid-control-strength">強度</Label>
+                <Input id="vid-control-strength" v-model.number="gen.video.controlStrength" type="number" min="0" max="2" step="0.1" class="h-8 w-20" data-testid="vid-control-strength" />
+                <Label for="vid-control-start">從第</Label>
+                <Input id="vid-control-start" v-model.number="gen.video.controlStart" type="number" min="0" step="0.5" class="h-8 w-20" />
+                <span>秒開始</span>
+              </div>
+              <BoxPicker v-if="gen.video.control && gen.video.controlType.startsWith('inpaint')" v-model="gen.video.controlBox" :src="gen.video.control" :width="dims[0]" :height="dims[1]" testid="vid-control-box" />
+            </div>
+          </div>
+        </CollapsibleContent>
+      </Collapsible>
       <div class="flex flex-wrap items-center gap-3">
         <span class="w-10 text-sm text-muted-foreground">模型</span>
         <Segmented v-model="gen.video.preset" :options="presetOptions" testid="vid-presets" />

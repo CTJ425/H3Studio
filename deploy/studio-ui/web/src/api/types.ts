@@ -115,7 +115,23 @@ export interface GenJob {
   /** 0 = running now, N = N jobs ahead, -1 = not queued. */
   Position: number
   /** While running: live progress from SwarmUI (percent of the whole job and of the current step, 0..1). */
-  Live?: { percent: number, part: number, parts: number, step: number }
+  Live?: { percent: number, part: number, parts: number, step: number, phase?: ComfyPhase | null }
+  /** Ref2VA jobs: the mode and what was given. */
+  /** Fun ControlNet steering: the control type and strength. */
+  Control?: { type: 'canny' | 'pose' | 'inpaint' | 'inpaint_canny', strength: number, box?: string } | null
+  Ref?: { mode: string, pictures: number, has_video: boolean, has_audio: boolean, keep_sound: boolean, join: boolean } | null
+}
+
+/** Gemma's look at a video or picture (H3StudioRefDescribe). */
+export interface RefDescription {
+  people: { where: string, looks: string }[]
+  scene: string
+  action: string
+  camera: string
+  sound: string
+  people_zh: string
+  scene_zh: string
+  action_zh: string
 }
 
 export interface Engine {

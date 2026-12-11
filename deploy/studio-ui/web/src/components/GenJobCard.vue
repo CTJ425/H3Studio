@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import type { GenJob } from '@/api/types'
-import { Clapperboard, Copy, Download, Film, Loader2, RotateCcw, Square, Trash2, UserRound } from '@lucide/vue'
+import { Clapperboard, Copy, Download, FastForward, Film, Loader2, RotateCcw, Square, Trash2, UserRound, Users } from '@lucide/vue'
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Progress } from '@/components/ui/progress'
 import { cancelJob, estimateSeconds, removeJob, reuse, useAsImageReference, useAsStoryboardReference, useAsVideoEnd, useAsVideoStart } from '@/gen'
+import { cancelRef, REF_MODES, removeRef, reuseRef, useClipForRef } from '@/ref'
 import { fmt } from '@/lib/time'
 
 const props = defineProps<{ job: GenJob }>()
@@ -59,6 +60,12 @@ const meta = computed(() => {
     parts.unshift(`${x.model}`.replace(/\.gguf$/, ''))
   if (j.value.HasImage)
     parts.push(j.value.Kind === 'image' ? '有參考圖' : j.value.HasEndImage ? '首尾畫面' : '有起始畫面')
+  if (j.value.Control)
+    parts.push(`ControlNet ${({ pose: '只跟動作', canny: '構圖＋動作', inpaint: '框內重畫', inpaint_canny: '框內重畫＋保留動作' } as Record<string, string>)[j.value.Control.type] ?? j.value.Control.type} ×${j.value.Control.strength}`)
+  if (j.value.Ref) {
+    parts.unshift(REF_MODES.find(m => m.id === j.value.Ref!.mode)?.label ?? j.value.Ref.mode)
+    parts.push(`${x.loras ? `${x.loras}`.split(',').length : 0} 個 LoRA · ${x.steps} 步`)
+  }
   return parts.join(' · ')
 })
 const created = computed(() => new Date(j.value.Created).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }))
@@ -93,6 +100,9 @@ async function copyPrompt() {
 
     <div v-if="j.Outputs.length" class="mt-3 grid gap-2" :class="j.Kind === 'image' ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-1'">
       <div v-for="(url, i) in j.Outputs" :key="url" class="group relative overflow-hidden rounded-lg border border-foreground/10 bg-black/30" data-testid="gen-output">
+        <p v-if="j.Ref?.join && j.Outputs.length > 1" class="border-b border-foreground/5 bg-background/70 px-2 py-1 text-xs text-muted-foreground" data-testid="gen-output-label">
+          {{ i === 0 ? '延長的部分' : '原片＋延長（接好的完整版）' }}
+        </p>
         <video v-if="j.Kind === 'video'" :key="url" :src="url" controls playsinline preload="metadata" class="max-h-[60vh] w-full" data-testid="gen-video" />
         <button v-else class="block w-full" @click="zoom = url">
           <img :src="url" loading="lazy" alt="" class="aspect-auto w-full object-cover">
@@ -101,6 +111,14 @@ async function copyPrompt() {
           <Button as="a" :href="url" :download="`h3_${j.ID}_${i + 1}${j.Kind === 'video' ? '.mp4' : '.png'}`" variant="ghost" size="xs" title="下載">
             <Download />
           </Button>
+          <template v-if="j.Kind === 'video'">
+            <Button variant="ghost" size="xs" title="從這段的最後接著拍（參考生成：影片延長）" data-testid="use-ref-extend" @click="useClipForRef(url, 'extend')">
+              <FastForward /> 延長
+            </Button>
+            <Button variant="ghost" size="xs" title="把這段裡的人換掉（參考生成：影片換角）" data-testid="use-ref-swap" @click="useClipForRef(url, 'swap')">
+              <Users /> 換角
+            </Button>
+          </template>
           <template v-if="j.Kind === 'image'">
             <Button variant="ghost" size="xs" title="當生影片的起始畫面" data-testid="use-video-start" @click="useAsVideoStart(url)">
               <Film /> 起始
@@ -120,17 +138,17 @@ async function copyPrompt() {
     </div>
 
     <div class="mt-2 flex flex-wrap gap-1">
-      <Button v-if="j.State === 'running' || j.State === 'queued'" variant="destructive" size="xs" data-testid="gen-cancel" @click="cancelJob(j.Kind, j.ID)">
+      <Button v-if="j.State === 'running' || j.State === 'queued'" variant="destructive" size="xs" data-testid="gen-cancel" @click="j.Ref ? cancelRef(j.ID) : cancelJob(j.Kind, j.ID)">
         <Square /> 停止
       </Button>
       <template v-else>
-        <Button variant="ghost" size="xs" data-testid="gen-reuse" @click="reuse(j)">
+        <Button variant="ghost" size="xs" data-testid="gen-reuse" @click="j.Ref ? reuseRef(j) : reuse(j)">
           <RotateCcw /> 用這組設定
         </Button>
         <Button variant="ghost" size="xs" @click="copyPrompt">
           <Copy /> 複製提示詞
         </Button>
-        <Button variant="ghost" size="xs" class="text-muted-foreground" data-testid="gen-remove" @click="removeJob(j.Kind, j.ID)">
+        <Button variant="ghost" size="xs" class="text-muted-foreground" data-testid="gen-remove" @click="j.Ref ? removeRef(j.ID) : removeJob(j.Kind, j.ID)">
           <Trash2 /> 從清單移除
         </Button>
       </template>

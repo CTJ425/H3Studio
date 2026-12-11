@@ -60,6 +60,13 @@ public static class GenerateJobs
             TakesImage = true,
             TakesEndImage = true
         },
+        [RefStudio.EngineID] = new()
+        {
+            ID = RefStudio.EngineID,
+            Kind = "video",
+            Label = "MiniMax-H3（Ref2VA 參考生成）",
+            Defaults = RefStudio.DefaultParams()
+        },
         // ["ltx25"] = new() { ID = "ltx25", Kind = "video", Label = "LTX-2.5", Defaults = ..., TakesImage = true } — H3StudioExtension.PrepareLtx already fills its local encoder and VAEs.
     };
 
@@ -96,8 +103,19 @@ public static class GenerateJobs
         public DateTimeOffset? Started;
         public DateTimeOffset? Finished;
 
+        /// <summary>Ref2VA jobs: mode and what was given ({mode, pictures, has_video, has_audio, keep_sound, join}); the media itself is not saved here.</summary>
+        public JObject Ref;
+
+        [JsonIgnore] public List<string> RefImages;
+        [JsonIgnore] public string RefVideo;
+        [JsonIgnore] public string RefAudio;
+        [JsonIgnore] public string SourceWav;
+        [JsonIgnore] public string SourceFull;
         [JsonIgnore] public string Image;
         [JsonIgnore] public string EndImage;
+        /// <summary>Fun ControlNet: {type, strength} when a control video steers this clip; the video itself is not saved here.</summary>
+        public JObject Control;
+        [JsonIgnore] public string ControlVideo;
         [JsonIgnore] public Session Session;
         [JsonIgnore] public CancellationTokenSource Cancel = new();
     }
@@ -143,6 +161,33 @@ public static class GenerateJobs
                 raw["promptimages"] = job.Image;
             }
             return raw;
+        }
+        if (job.Engine == RefStudio.EngineID)
+        {
+            raw["text2videoframes"] = RefStudio.Frames(job.Seconds);
+            if (job.RefImages?.Count > 0)
+            {
+                raw["promptimages"] = string.Join("|", job.RefImages);
+            }
+            if (job.RefVideo is not null)
+            {
+                raw["promptvideos"] = job.RefVideo;
+            }
+            if (job.RefAudio is not null)
+            {
+                raw["promptaudios"] = job.RefAudio;
+            }
+            return raw;
+        }
+        if (job.ControlVideo is not null)
+        {
+            raw["h3controlvideo"] = job.ControlVideo;
+            raw["h3controltype"] = $"{job.Control["type"]}";
+            raw["h3controlstrength"] = job.Control["strength"];
+            if (job.Control["box"] is not null)
+            {
+                raw["h3controlbox"] = job.Control["box"];
+            }
         }
         int frames = StoryboardPlanner.FramesFor(job.Seconds, raw["videofps"]?.Value<int>() ?? 24);
         if (job.Image is null)
@@ -202,10 +247,30 @@ public static class GenerateJobs
                         await Task.Delay(500, job.Cancel.Token);
                     }
                     double seconds = (DateTimeOffset.Now - start).TotalSeconds;
+                    string joined = null;
+                    if (job.Engine == RefStudio.EngineID)
+                    {
+                        if (job.Ref?["keep_sound"]?.Value<bool>() == true && job.SourceWav is not null)
+                        {
+                            url = await RefStudio.WithSourceSound(job.Session, url, job.SourceWav, userRoot);
+                            AddLog(job, "Put the source video's sound back on the clip.");
+                        }
+                        if (job.Ref?["join"]?.Value<bool>() == true && job.SourceFull is not null)
+                        {
+                            joined = await RefStudio.JoinContinuation(job.Session, job.SourceFull, url, userRoot, job.ID, job.Params["width"].Value<int>(), job.Params["height"].Value<int>());
+                            AddLog(job, joined is null ? "Could not join the source and the continuation." : "Joined the source video and the continuation.");
+                        }
+                    }
                     lock (job)
                     {
                         job.Outputs.Add(url);
                         job.Durations.Add(Math.Round(seconds, 1));
+                        if (joined is not null)
+                        {
+                            // Only an ffmpeg join: no generation time of its own.
+                            job.Outputs.Add(joined);
+                            job.Durations.Add(0);
+                        }
                     }
                     AddLog(job, $"Output {i + 1}/{total} done in {seconds:0}s.");
                 }
@@ -233,6 +298,10 @@ public static class GenerateJobs
             job.Finished = DateTimeOffset.Now;
             job.Image = null;
             job.EndImage = null;
+            job.RefImages = null;
+            job.RefVideo = null;
+            job.RefAudio = null;
+            job.ControlVideo = null;
             Save(job);
             gpu?.Dispose();
         }
@@ -253,7 +322,7 @@ public static class GenerateJobs
             return new JObject() { ["error"] = $"Unknown engine '{raw["engine"]}'. Known: {string.Join(", ", Engines.Keys)}." };
         }
         string prompt = $"{raw["prompt"]}".Trim();
-        if (prompt.Length == 0)
+        if (prompt.Length == 0 && engine.ID != RefStudio.EngineID)
         {
             return new JObject() { ["error"] = "prompt is required." };
         }
@@ -298,6 +367,27 @@ public static class GenerateJobs
                 return new JObject() { ["error"] = $"seconds must be 1-{MaxSeconds}." };
             }
         }
+        if (engine.ID == RefStudio.EngineID)
+        {
+            if (job.Seconds > 10)
+            {
+                return new JObject() { ["error"] = "Ref2VA clips are at most 10 seconds on this GPU." };
+            }
+            string refError = await PrepareRef(session, job, raw, given: raw["params"] as JObject);
+            if (refError is not null)
+            {
+                return new JObject() { ["error"] = refError };
+            }
+            if (job.Title.Length == 0)
+            {
+                job.Title = RefStudio.Modes[$"{raw["ref"]["mode"]}"].Label;
+            }
+            Jobs[job.ID] = job;
+            Save(job);
+            _ = Utilities.RunCheckedTask(() => Run(job));
+            await Task.Delay(50);
+            return new JObject() { ["job_id"] = job.ID, ["position"] = GpuQueue.Position(job.ID) };
+        }
         string image = $"{raw["image"]}".Trim(), end = $"{raw["end_image"]}".Trim();
         if (image.Length > 0)
         {
@@ -324,6 +414,35 @@ public static class GenerateJobs
                 return new JObject() { ["error"] = "end_image must be an image data URL or one of your own images." };
             }
         }
+        if (raw["control"] is JObject control && $"{control["video"]}".Trim() is { Length: > 0 } controlVideo)
+        {
+            if (engine.Kind != "video" || !engine.ID.StartsWith("h3"))
+            {
+                return new JObject() { ["error"] = "A control video works with the MiniMax-H3 video engine only." };
+            }
+            string type = $"{control["type"]}" is "pose" or "inpaint" or "inpaint_canny" ? $"{control["type"]}" : "canny";
+            double strength = Math.Clamp(control["strength"]?.Value<double>() ?? 1, 0, 2);
+            // Same 24 fps, size and frame grid as the clip, so every control frame lines up with a generated one.
+            (RefStudio.Source source, string error) = await RefStudio.PrepareVideo(session, controlVideo, job.ID + "_control", job.Seconds, control["start"]?.Value<double>() ?? 0, false, width, height);
+            if (error is not null)
+            {
+                return new JObject() { ["error"] = error };
+            }
+            // Never longer than the control clip (on the 17k+5 frame grid): every generated frame needs a control frame.
+            int controlFrames = 22;
+            while (controlFrames + 17 <= source.Seconds * 24 + 0.5)
+            {
+                controlFrames += 17;
+            }
+            job.Seconds = Math.Min(job.Seconds, controlFrames / 24.0);
+            job.ControlVideo = source.ClipDataUrl;
+            job.Control = new JObject() { ["type"] = type, ["strength"] = strength };
+            if (type.StartsWith("inpaint"))
+            {
+                double[] box = ControlVideo.ParseBox($"{control["box"]}");
+                job.Control["box"] = string.Join(",", box.Select(v => v.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)));
+            }
+        }
         job.HasImage = job.Image is not null;
         job.HasEndImage = job.EndImage is not null;
         Jobs[job.ID] = job;
@@ -331,6 +450,111 @@ public static class GenerateJobs
         _ = Utilities.RunCheckedTask(() => Run(job));
         await Task.Delay(50); // lets the job join the queue, so the position below is real
         return new JObject() { ["job_id"] = job.ID, ["position"] = GpuQueue.Position(job.ID) };
+    }
+
+    /// <summary>Ref2VA request -> job: the mode's LoRAs unless the request set its own, pictures, the cut source video and its sound, the voice clip.</summary>
+    static async Task<string> PrepareRef(Session session, Job job, JObject raw, JObject given)
+    {
+        if (raw["ref"] is not JObject spec || !RefStudio.Modes.TryGetValue($"{spec["mode"]}", out RefStudio.ModeInfo mode))
+        {
+            return $"ref.mode must be one of: {string.Join(", ", RefStudio.Modes.Keys)}.";
+        }
+        if (given?["loras"] is null)
+        {
+            foreach (JProperty p in RefStudio.ModeParams(mode.ID).Properties().Where(p => p.Name is "loras" or "loraweights" or "steps"))
+            {
+                job.Params[p.Name] = p.Value;
+            }
+        }
+        if ($"{job.Params["loras"]}" is "none" or "")
+        {
+            job.Params.Remove("loras");
+            job.Params.Remove("loraweights");
+        }
+        int width = job.Params["width"].Value<int>(), height = job.Params["height"].Value<int>();
+        JArray pictures = spec["pictures"] as JArray ?? [];
+        if (pictures.Count > 9)
+        {
+            return "At most 9 pictures.";
+        }
+        job.RefImages = [];
+        foreach (JToken picture in pictures)
+        {
+            // Long edge ~1024: enough for identity; every picture rides through every step, so bigger only costs time and memory.
+            string prepared = await KeyframeGenerator.PrepareImage(session, $"{picture["image"]}", 1024, 0);
+            if (prepared is null)
+            {
+                return "Each picture must be an image data URL or one of your own images.";
+            }
+            job.RefImages.Add(prepared);
+        }
+        if (mode.NeedsPicture && job.RefImages.Count == 0)
+        {
+            return $"{mode.Label} needs at least one picture.";
+        }
+        string video = $"{spec["video"]}".Trim();
+        double start = spec["start"]?.Value<double>() ?? 0;
+        if (video.Length > 0 && mode.TakesVideo)
+        {
+            (RefStudio.Source source, string error) = await RefStudio.PrepareVideo(session, video, job.ID, mode.ID == "extend" ? Math.Min(5, job.Seconds) : job.Seconds, start, mode.ID == "extend", width, height);
+            if (error is not null)
+            {
+                return error;
+            }
+            job.RefVideo = source.ClipDataUrl;
+            job.SourceWav = source.WavPath;
+            job.SourceFull = source.FullPath;
+            if (mode.ID is "swap" or "motion")
+            {
+                // The result follows the source: never ask for more than it has (the 17k+5 frame grid, rounded down).
+                int frames = 22;
+                while (frames + 17 <= source.Seconds * 24 + 0.5)
+                {
+                    frames += 17;
+                }
+                job.Seconds = Math.Min(job.Seconds, frames / 24.0);
+            }
+            // Swap: the source sound goes in as <Audio 1> so the mouth follows it.
+            if (mode.ID == "swap" && source.WavDataUrl is not null && spec["use_sound"]?.Value<bool>() != false)
+            {
+                job.RefAudio = source.WavDataUrl;
+            }
+        }
+        else if (mode.NeedsVideo)
+        {
+            return $"{mode.Label} needs a video.";
+        }
+        string audio = $"{spec["audio"]}".Trim();
+        if (audio.Length > 0)
+        {
+            (string wav, string error) = await RefStudio.PrepareAudio(session, audio, job.ID);
+            if (error is not null)
+            {
+                return error;
+            }
+            job.RefAudio = wav;
+        }
+        else if (mode.NeedsAudio)
+        {
+            return $"{mode.Label} needs a voice clip.";
+        }
+        job.Ref = new JObject()
+        {
+            ["mode"] = mode.ID,
+            ["pictures"] = job.RefImages.Count,
+            ["has_video"] = job.RefVideo is not null,
+            ["has_audio"] = job.RefAudio is not null,
+            ["keep_sound"] = mode.ID == "swap" && job.SourceWav is not null && spec["keep_sound"]?.Value<bool>() != false,
+            ["join"] = mode.ID == "extend" && spec["join"]?.Value<bool>() != false
+        };
+        if (job.Prompt.Length == 0 || spec["auto_prompt"]?.Value<bool>() == true)
+        {
+            JObject s = (JObject)spec.DeepClone();
+            s["has_audio"] = job.RefAudio is not null;
+            using CancellationTokenSource cancel = Utilities.TimedCancel(TimeSpan.FromMinutes(3));
+            job.Prompt = await RefStudio.BuildPrompt(s, $"{job.Params["loras"]}", cancel.Token);
+        }
+        return null;
     }
 
     /// <summary>Restores this user's saved jobs once per server run (read-only), so history survives a SwarmUI restart.</summary>
@@ -389,7 +613,8 @@ public static class GenerateJobs
     public static async Task<JObject> H3StudioGenerateStatus(Session session,
         [API.APIParameter("Optional job ID for one job with its log.")] string job_id = "",
         [API.APIParameter("Optional kind filter: image or video.")] string kind = "",
-        [API.APIParameter("How many jobs to list.")] int limit = 60)
+        [API.APIParameter("How many jobs to list.")] int limit = 60,
+        [API.APIParameter("Optional engine filter: an engine ID, or !ID to leave that engine out.")] string engine = "")
     {
         LoadSaved(session);
         if (!string.IsNullOrWhiteSpace(job_id))
@@ -400,7 +625,8 @@ public static class GenerateJobs
             }
             return new JObject() { ["job"] = Describe(job, true) };
         }
-        IEnumerable<Job> mine = Jobs.Values.Where(j => j.UserID == session.User.UserID && (kind == "" || j.Kind == kind)).OrderByDescending(j => j.Created).Take(Math.Clamp(limit, 1, 500));
+        IEnumerable<Job> mine = Jobs.Values.Where(j => j.UserID == session.User.UserID && (kind == "" || j.Kind == kind)
+            && (engine == "" || (engine.StartsWith('!') ? j.Engine != engine[1..] : j.Engine == engine))).OrderByDescending(j => j.Created).Take(Math.Clamp(limit, 1, 500));
         return new JObject() { ["jobs"] = new JArray(mine.Select(j => Describe(j, false))) };
     }
 

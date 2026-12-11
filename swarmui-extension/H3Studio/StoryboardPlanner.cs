@@ -95,7 +95,14 @@ public static class StoryboardPlanner
 
     /// <summary>Calls the LLM with a JSON schema and returns the parsed object.</summary>
     /// <param name="temperature">0.8 for writing; checks use 0 so the same storyboard always gets the same verdict.</param>
-    public static async Task<(JObject result, int tokens, double tokensPerSecond)> Chat(string model, string user, JObject schema, int maxTokens, CancellationToken cancel, double temperature = 0.8, string system = null)
+    public static Task<(JObject result, int tokens, double tokensPerSecond)> Chat(string model, string user, JObject schema, int maxTokens, CancellationToken cancel, double temperature = 0.8, string system = null)
+        => ChatCore(model, user, schema, maxTokens, cancel, temperature, system);
+
+    /// <summary>Like <see cref="Chat"/>, with a multimodal user message (text and image_url parts) for the vision model.</summary>
+    public static Task<(JObject result, int tokens, double tokensPerSecond)> ChatContent(JArray content, JObject schema, int maxTokens, CancellationToken cancel, double temperature = 0.3)
+        => ChatCore(null, content, schema, maxTokens, cancel, temperature, "You describe pictures and video frames precisely and factually for AI video prompts. Output only the JSON requested.");
+
+    static async Task<(JObject result, int tokens, double tokensPerSecond)> ChatCore(string model, JToken user, JObject schema, int maxTokens, CancellationToken cancel, double temperature, string system)
     {
         LlmSettings settings = LoadSettings();
         JObject body = new()

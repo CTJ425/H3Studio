@@ -54,6 +54,8 @@ services:
       - ./custom_nodes/h3_watchdog:/llm/ComfyUI/custom_nodes/h3_watchdog:ro
     environment:
       HOME: /data/home
+      # comfyui_controlnet_aux 前處理模型（DWPose、DepthAnything）下載位置：容器內的 custom_nodes 不可寫
+      AUX_ANNOTATOR_CKPTS_PATH: /data/home/annotators
       # 交接文件實測：reserve 2 偏緊、3 穩定（官方預設 4）
       OMNI_COMFYUI_RESERVE_VRAM_GB: "3"
       # 關閉 image 預設的 Qwen3.5-9B 提示詞增強，避免搶 12 GB VRAM

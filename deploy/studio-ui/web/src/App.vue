@@ -9,17 +9,20 @@ import MonitorDock from '@/components/MonitorDock.vue'
 import { Toaster } from '@/components/ui/sonner'
 import VideoStep from '@/components/VideoStep.vue'
 import { restoreGen } from '@/gen'
+import { restoreRef } from '@/ref'
 import { resolvedTheme } from '@/theme'
 import { view } from '@/nav'
 import ChatPage from '@/pages/ChatPage.vue'
 import GenImagePage from '@/pages/GenImagePage.vue'
 import GenVideoPage from '@/pages/GenVideoPage.vue'
 import MonitorPage from '@/pages/MonitorPage.vue'
+import RefPage from '@/pages/RefPage.vue'
 import { pollKeyframes, pollPlan, restore, studio } from '@/studio'
 import 'vue-sonner/style.css'
 
 restore()
 restoreGen()
+restoreRef()
 // The chat iframe stays loaded once opened, so switching pages does not cut off a reply.
 const chatOpened = ref(view.value === 'chat')
 watch(view, v => v === 'chat' && (chatOpened.value = true))
@@ -53,6 +56,7 @@ onMounted(async () => {
     <AppHeader />
     <GenImagePage v-if="view === 'image'" />
     <GenVideoPage v-if="view === 'video'" />
+    <RefPage v-if="view === 'ref'" />
     <MonitorPage v-if="view === 'monitor'" />
     <ChatPage v-if="chatOpened" v-show="view === 'chat'" />
     <main v-show="view === 'studio'" class="mx-auto flex max-w-5xl flex-col gap-5 px-4 py-6">

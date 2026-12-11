@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 
-export const VIEWS = ['studio', 'image', 'video', 'chat', 'monitor'] as const
+export const VIEWS = ['studio', 'image', 'video', 'ref', 'chat', 'monitor'] as const
 export type View = typeof VIEWS[number]
 
 function fromHash(): View {
