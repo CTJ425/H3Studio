@@ -1,0 +1,96 @@
+<div class="h3sb-wrap">
+    <h4>H3 分鏡</h4>
+    <div class="h3sb-quick">
+        <span>快捷設定（套用到 Generate 頁的模型與參數）：</span>
+        <span id="h3sb_quick_buttons"></span>
+        <span id="h3sb_quick_status" class="h3sb-status"></span>
+    </div>
+    <details class="h3sb-section" open>
+        <summary>① 用 LLM 寫分鏡（本機 llama.cpp，CPU）</summary>
+        <textarea id="h3sb_topic" class="h3sb-shots" rows="3" placeholder="主題，例如：一位 28 歲的日本女性傍晚在京都散步，從商店街走到鴨川河岸，寫實紀錄片風格"></textarea>
+        <textarea id="h3sb_outline" class="h3sb-shots" rows="4" placeholder="大綱（選填）：一行一段，照順序拍；可在前面加秒數，沒寫秒數的段落平分剩下的總長。例如&#10;20 | 在小咖啡店向店員點冰咖啡&#10;走到鴨川河岸，在長椅坐下看書&#10;在錦市場逛街試吃"></textarea>
+        <div class="h3sb-status">有填大綱就照大綱分段，主題可留空。② 分鏡表的「角色」「風格」「聲音」有填就照用：英文一字不改，中文會翻成英文並補上沒寫到的細節；空著的由 LLM 寫。</div>
+        <div class="h3sb-buttons">
+            <label>總長（秒）<input id="h3sb_total" type="number" min="4" max="3600" value="60" class="h3sb-num"></label>
+            <label>每鏡 <input id="h3sb_min" type="number" min="2" max="15" value="4" class="h3sb-num"> ~ <input id="h3sb_max" type="number" min="2" max="15" value="8" class="h3sb-num"> 秒</label>
+            <label>模型 <select id="h3sb_model"></select></label>
+            <button id="h3sb_plan" class="basic-button">寫分鏡</button>
+            <button id="h3sb_plan_cancel" class="basic-button" style="display:none">取消</button>
+            <span id="h3sb_plan_status" class="h3sb-status"></span>
+        </div>
+    </details>
+    <details class="h3sb-section" open>
+        <summary>② 分鏡表（可修改；角色描述會原樣放進每一鏡）</summary>
+        <div class="h3sb-buttons">
+            <button id="h3sb_import_file" class="basic-button">匯入檔案（JSON／TXT／CSV）</button>
+            <input id="h3sb_file" type="file" accept=".json,.txt,.csv" style="display:none">
+            <button id="h3sb_import_paste" class="basic-button">貼上文字匯入</button>
+            <button id="h3sb_export" class="basic-button">匯出 JSON</button>
+            <button id="h3sb_save" class="basic-button">存檔</button>
+            <select id="h3sb_saved"></select>
+            <button id="h3sb_load" class="basic-button">讀取</button>
+            <button id="h3sb_add" class="basic-button">新增一鏡</button>
+            <button id="h3sb_preview" class="basic-button">預覽提示詞</button>
+            <label title="先用 H3-Image 畫出每鏡的首尾影格，影片在兩張影格之間補間：角色長時間不飄移"><input id="h3sb_kf_mode" type="checkbox"> 關鍵影格模式</label>
+            <span id="h3sb_board_status" class="h3sb-status"></span>
+        </div>
+        <div id="h3sb_paste_box" style="display:none">
+            <textarea id="h3sb_paste" class="h3sb-shots" rows="6" placeholder="一行一鏡，行首可加秒數，例如：&#10;8s | A woman walks along a quiet street at dawn, realistic footage.&#10;也可以貼 CSV（秒數,接力,提示詞）或分鏡 JSON。"></textarea>
+            <div class="h3sb-buttons">
+                <label>沒寫秒數時每鏡 <input id="h3sb_default_seconds" type="number" min="2" max="15" value="8" class="h3sb-num"> 秒</label>
+                <label><input id="h3sb_paste_append" type="checkbox"> 接在現有分鏡後面</label>
+                <button id="h3sb_paste_apply" class="basic-button">匯入</button>
+            </div>
+        </div>
+        <div class="h3sb-meta">
+            <label>標題 <input id="h3sb_title" type="text"></label>
+            <label>角色 <textarea id="h3sb_character" rows="2"></textarea></label>
+            <label>風格 <input id="h3sb_style" type="text"></label>
+            <label>聲音 <input id="h3sb_audio" type="text"></label>
+            <label class="h3sb-kf-only">開場畫面 <textarea id="h3sb_start_frame" rows="2" placeholder="第一張關鍵影格的靜止畫面（英文），例如：She stands at the entrance of a narrow shopping lane, early afternoon light, medium-wide shot."></textarea></label>
+        </div>
+        <div id="h3sb_kf_panel" class="h3sb-kf-panel h3sb-kf-only">
+            <div class="h3sb-kf-ref">
+                <div id="h3sb_ref_thumb" class="h3sb-thumb h3sb-thumb-empty">沒有參考圖</div>
+                <div class="h3sb-buttons">
+                    <button id="h3sb_ref_upload" class="basic-button">上傳角色參考圖</button>
+                    <input id="h3sb_ref_file" type="file" accept="image/*" style="display:none">
+                    <button id="h3sb_ref_make" class="basic-button">用角色描述生成參考圖</button>
+                    <button id="h3sb_ref_clear" class="basic-button">清除參考圖</button>
+                </div>
+            </div>
+            <div class="h3sb-buttons">
+                <label>影格尺寸 <select id="h3sb_kf_size"><option value="1280x704" selected>1280×704（建議）</option><option value="960x544">960×544</option><option value="640x352">640×352（快）</option></select></label>
+                <button id="h3sb_kf_missing" class="basic-button">畫缺少的影格</button>
+                <button id="h3sb_kf_all" class="basic-button">全部重畫</button>
+                <button id="h3sb_kf_cancel" class="basic-button" style="display:none">取消</button>
+                <span id="h3sb_kf_status" class="h3sb-status"></span>
+            </div>
+            <div class="h3sb-kf-start"><span>開場影格（#0）</span><div id="h3sb_kf0"></div></div>
+        </div>
+        <table class="h3sb-table">
+            <thead><tr><th>#</th><th>秒</th><th title="從上一鏡最後一格接續">接力</th><th>場景（中文）</th><th>動作／提示詞</th><th>運鏡</th><th class="h3sb-kf-only" title="這一鏡最後一格的靜止畫面，也是下一鏡的開頭">結尾畫面</th><th class="h3sb-kf-only">影格</th><th></th></tr></thead>
+            <tbody id="h3sb_rows"></tbody>
+        </table>
+        <pre id="h3sb_prompts" class="h3sb-log" style="display:none"></pre>
+    </details>
+    <details class="h3sb-section" open>
+        <summary>③ 生成（沿用 Generate 頁的模型與參數；伺服器端執行，關掉網頁也會繼續）</summary>
+        <div class="h3sb-buttons">
+            <label><input id="h3sb_chain" type="checkbox" checked> 接力（勾掉則每鏡都從文字重新生成）</label>
+            <label title="直接決定影片解析度，不受 Generate 頁的比例／邊長影響">解析度
+                <select id="h3sb_res">
+                    <option value="640x352" selected>640×352（預設，最穩）</option>
+                    <option value="960x544">960×544（精修，每鏡約 2.9 倍時間）</option>
+                    <option value="">跟隨 Generate 頁</option>
+                </select>
+            </label>
+            <button id="h3sb_run" class="basic-button">開始生成影片</button>
+            <span id="h3sb_run_mode" class="h3sb-status"></span>
+            <span id="h3sb_status" class="h3sb-status"></span>
+        </div>
+        <h5>工作列表（點一下看詳細）</h5>
+        <div id="h3sb_jobs" class="h3sb-jobs"></div>
+        <div id="h3sb_detail" class="h3sb-detail"></div>
+    </details>
+</div>
