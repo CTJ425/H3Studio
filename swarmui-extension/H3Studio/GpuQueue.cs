@@ -144,7 +144,14 @@ public static class GpuQueue
                 outputs.Add(obj);
             }
         }
-        await T2IAPI.GenT2I_Internal(session, (1, input, new T2IAPI.SharedGenT2IData(), 0), take, false);
+        try
+        {
+            await T2IAPI.GenT2I_Internal(session, (1, input, new T2IAPI.SharedGenT2IData(), 0), take, false);
+        }
+        finally
+        {
+            ComfyPhase.Clear();
+        }
         Dictionary<int, string> images = [];
         HashSet<int> discards = [];
         foreach (JObject obj in outputs)

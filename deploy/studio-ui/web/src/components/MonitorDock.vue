@@ -4,7 +4,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import FillBar from '@/components/FillBar.vue'
 import Sparkline from '@/components/Sparkline.vue'
 import { fmt } from '@/lib/time'
-import { KIND_LABEL, LLM_STATES, monitor, PART_LABEL, TEMP_BAD, TEMP_WARN, watchStats } from '@/monitor'
+import { KIND_LABEL, LLM_STATES, monitor, PART_LABEL, TEMP_BAD, TEMP_WARN, watchStats, PHASE_GPU_IDLE, phaseShort } from '@/monitor'
 import { go } from '@/nav'
 
 /** The floating load indicator: a small pill (what the GPU and Gemma are doing), and a panel with a little more. Drag it anywhere. */
@@ -132,7 +132,19 @@ const running = computed(() => s.value?.queue.find(q => q.started) ?? null)
 const waiting = computed(() => s.value?.queue.filter(q => !q.started).length ?? 0)
 const jobPercent = computed(() => running.value ? Math.round(running.value.percent * 100) : 0)
 /** A job holds the GPU but the GPU is not computing: SwarmUI/ComfyUI is loading a model (or preparing inputs). */
-const gpuWaiting = computed(() => !!running.value && (gpu.value?.load ?? 0) < 5)
+const gpuWaiting = computed(() => !!(running.value || phase.value) && (gpu.value?.load ?? 0) < 5)
+/** What ComfyUI is doing now (also for generations started outside H3 Studio, e.g. straight in SwarmUI). */
+const phase = computed(() => s.value?.comfy ?? null)
+const phaseNote = computed(() => {
+  const p = phase.value
+  if (!p || !gpuWaiting.value)
+    return ''
+  if (PHASE_GPU_IDLE.has(p.phase))
+    return p.phase === 'restart'
+      ? '切換生圖／影片模型時會重開 ComfyUI，再重新讀取模型（約 1～4 分鐘），這段 GPU 不運算，使用率接近 0% 是正常的。'
+      : '這一步主要在讀硬碟或搬資料，GPU 不運算，使用率接近 0% 是正常的。'
+  return ''
+})
 const temp = computed(() => gpu.value?.temp_pkg)
 const tempLevel = computed(() => temp.value === undefined ? 'ok' : temp.value >= TEMP_BAD ? 'bad' : temp.value >= TEMP_WARN ? 'warn' : 'ok')
 const llmActive = computed(() => ['reading', 'generating', 'loading'].includes(llm.value?.state ?? ''))
@@ -166,7 +178,9 @@ const pillLabel = computed(() => {
     return '監控離線'
   const parts: string[] = []
   if (running.value)
-    parts.push(`${KIND_LABEL[running.value.kind] ?? running.value.kind} ${jobPercent.value}%${gpuWaiting.value ? ' · 載入模型' : ''}${waiting.value ? ` · 排隊 ${waiting.value}` : ''}`)
+    parts.push(`${KIND_LABEL[running.value.kind] ?? running.value.kind} ${jobPercent.value}%${phase.value ? ` · ${phaseShort(phase.value)}` : gpuWaiting.value ? ' · 載入模型' : ''}${waiting.value ? ` · 排隊 ${waiting.value}` : ''}`)
+  else if (phase.value)
+    parts.push(`ComfyUI ${phaseShort(phase.value)}`)
   if (llmText.value)
     parts.push(llmText.value)
   if (!parts.length)
@@ -244,12 +258,28 @@ const n = (v: number | undefined, d = 0) => v === undefined || v === null ? '—
               {{ KIND_LABEL[running.kind] ?? running.kind }}「{{ running.title }}」
             </p>
             <FillBar :percent="jobPercent" />
-            <p v-if="gpuWaiting" class="text-muted-foreground" data-testid="dock-gpu-waiting">
-              GPU 待命中：正在載入模型或準備資料（剛切換生圖／影片模型時約 1～4 分鐘），這段時間 GPU 使用率接近 0%，進度也會停住。
+            <p v-if="phase" class="flex justify-between gap-2" data-testid="dock-phase">
+              <span class="truncate">目前：{{ phase.label }}</span>
+              <span class="shrink-0 font-mono text-muted-foreground tabular-nums">{{ phase.seconds }} 秒</span>
+            </p>
+            <p v-if="phaseNote || (gpuWaiting && !phase)" class="text-muted-foreground" data-testid="dock-gpu-waiting">
+              {{ phaseNote || 'GPU 待命中：正在載入模型或準備資料，這段時間 GPU 使用率接近 0%，進度也會停住。' }}
             </p>
             <p class="flex justify-between font-mono text-muted-foreground tabular-nums">
               <span>{{ jobPercent }}%{{ partText ? ` · ${partText}` : '' }}{{ running.step > 0 && running.step < 1 ? ` · 這一步 ${Math.round(running.step * 100)}%` : '' }}</span>
               <span>{{ elapsed }}</span>
+            </p>
+          </template>
+          <template v-else-if="phase">
+            <p class="text-muted-foreground">
+              SwarmUI 直接送出的工作（不在 H3 Studio 的排隊裡）
+            </p>
+            <p class="flex justify-between gap-2" data-testid="dock-phase">
+              <span class="truncate">目前：{{ phase.label }}</span>
+              <span class="shrink-0 font-mono text-muted-foreground tabular-nums">{{ phase.seconds }} 秒</span>
+            </p>
+            <p v-if="phaseNote" class="text-muted-foreground" data-testid="dock-gpu-waiting">
+              {{ phaseNote }}
             </p>
           </template>
           <p v-else class="text-muted-foreground">

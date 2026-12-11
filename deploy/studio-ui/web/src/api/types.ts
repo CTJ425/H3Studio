@@ -153,4 +153,15 @@ export interface SystemStats {
    *  part/parts: which image, frame or shot is being made (0-based); step: how far the current workflow node is, 0..1. */
   queue: { kind: string, id: string, title: string, queued: string, started: string | null, percent: number, part: number, parts: number, step: number }[]
   recent: { kind: string, id: string, title: string, state: string, progress: string, created: string, seconds?: string | null }[]
+  /** What ComfyUI is doing now (null when idle): phase id, a Chinese label, the node class, sampler step n of steps, seconds in this phase. */
+  comfy?: ComfyPhase | null
+}
+
+export interface ComfyPhase {
+  phase: 'restart' | 'prepare' | 'load' | 'encode' | 'input' | 'sample_load' | 'sample' | 'decode' | 'upscale' | 'save' | 'finishing' | 'node'
+  label: string
+  node?: string | null
+  step: number
+  steps: number
+  seconds: number
 }

@@ -7,7 +7,7 @@ import Sparkline from '@/components/Sparkline.vue'
 import StatTile from '@/components/StatTile.vue'
 import { Button } from '@/components/ui/button'
 import { fmt } from '@/lib/time'
-import { monitor, watchStats } from '@/monitor'
+import { monitor, watchStats, PHASE_GPU_IDLE } from '@/monitor'
 
 const frozen = ref(false)
 watchStats(true)
@@ -117,7 +117,7 @@ const n = (v: number | undefined, d = 0) => v === undefined || v === null ? '—
         <StatTile title="Gemma 速度" :value="`${n(llm?.tokens_per_second, 1)} tok/s`" :sub="llm?.state === 'generating' ? '現在' : '產生時才有數字'" testid="tile-speed">
           <Sparkline :values="series('TokensPerSecond')" :times="times" :max="30" unit="tok/s" :digits="1" />
         </StatTile>
-        <StatTile title="GPU 負載" :value="`${n(gpu?.load)} %`" :sub="!gpu ? '找不到 GPU' : running && (gpu.load ?? 0) < 5 ? '有工作，但 GPU 待命：載入模型中' : `${gpu.name} · ${gpu.freq_mhz} / ${gpu.freq_max_mhz} MHz`" testid="tile-gpu">
+        <StatTile title="GPU 負載" :value="`${n(gpu?.load)} %`" :sub="!gpu ? '找不到 GPU' : stats?.comfy ? `目前：${stats.comfy.label}${(gpu.load ?? 0) < 5 && PHASE_GPU_IDLE.has(stats.comfy.phase) ? '（不需 GPU 運算）' : ''}` : running && (gpu.load ?? 0) < 5 ? '有工作，但 GPU 待命：載入模型中' : `${gpu.name} · ${gpu.freq_mhz} / ${gpu.freq_max_mhz} MHz`" testid="tile-gpu">
           <Sparkline :values="series('Gpu')" :times="times" :max="100" unit="%" />
         </StatTile>
         <StatTile title="VRAM" :value="gpu ? `${n(gpu.vram_used_gb, 1)} / ${n(gpu.vram_total_gb, 1)} GB` : '—'" sub="ComfyUI 佔用" testid="tile-vram">

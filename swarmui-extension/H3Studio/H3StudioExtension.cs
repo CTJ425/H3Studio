@@ -214,6 +214,7 @@ public class H3StudioExtension : Extension
         }
         foreach (ComfyUIAPIAbstractBackend backend in Program.Backends.RunningBackendsOfType<ComfyUIAPIAbstractBackend>())
         {
+            ComfyPhase.Set("restart", "切換模型種類：重新啟動 ComfyUI");
             if (RestartComfy(backend))
             {
                 Logs.Info($"[H3 Studio] Model family changed ({previous} -> {family}); restarted ComfyUI at {backend.APIAddress} into a fresh process.");
@@ -348,6 +349,7 @@ public class H3StudioExtension : Extension
     public static void DefaultH3TextEncoder(T2IEngine.PreGenerationEventParams evt)
     {
         T2IParamInput input = evt.UserInput;
+        ComfyPhase.Attach(input);
         SkipH3VideoInitPass(input);
         ReconnectIfComfyRestarted();
         FreeVramOnFamilySwitch(input);

@@ -86,6 +86,29 @@ export const LLM_STATES = [
   { id: 'reading', label: '讀取' },
   { id: 'generating', label: '產生中' },
 ] as const
+/** Short phase names for the pill; the panel shows the full label. */
+export const PHASE_SHORT: Record<string, string> = {
+  restart: '重啟 ComfyUI',
+  prepare: '準備中',
+  load: '讀模型檔',
+  encode: '理解提示詞',
+  input: '準備輸入',
+  sample_load: '載入模型',
+  decode: '解碼',
+  upscale: '放大',
+  save: '存檔',
+  finishing: '存檔',
+  node: '處理中',
+}
+/** Phases in which the GPU does not compute (or barely), so a load near 0% is expected. */
+export const PHASE_GPU_IDLE = new Set(['restart', 'prepare', 'load', 'input', 'sample_load', 'save', 'finishing'])
+
+export function phaseShort(p: { phase: string, step: number, steps: number } | null | undefined) {
+  if (!p)
+    return ''
+  return p.phase === 'sample' ? `取樣 ${p.step}/${p.steps}` : PHASE_SHORT[p.phase] ?? '處理中'
+}
+
 /** GPU package temperature from which the indicator warns (°C), and from which it is serious. */
 export const TEMP_WARN = 85
 export const TEMP_BAD = 95

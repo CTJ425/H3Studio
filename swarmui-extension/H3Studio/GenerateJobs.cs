@@ -376,7 +376,7 @@ public static class GenerateJobs
         result["Position"] = GpuQueue.Position(job.ID);
         if (GpuQueue.RunningEntry(job.ID) is GpuQueue.Entry live)
         {
-            result["Live"] = new JObject() { ["percent"] = Math.Round(live.Percent, 3), ["part"] = live.Part, ["parts"] = live.Parts, ["step"] = Math.Round(live.Step, 3) };
+            result["Live"] = new JObject() { ["percent"] = Math.Round(live.Percent, 3), ["part"] = live.Part, ["parts"] = live.Parts, ["step"] = Math.Round(live.Step, 3), ["phase"] = ComfyPhase.ToJson() };
         }
         if (!full)
         {

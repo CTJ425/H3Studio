@@ -465,6 +465,7 @@ public static class SystemMonitor
             };
         }
         result["queue"] = new JArray(GpuQueue.Snapshot().Select(e => new JObject() { ["kind"] = e.Kind, ["id"] = e.ID, ["title"] = e.UserID == session.User.UserID ? e.Title : "（其他使用者）", ["queued"] = e.Queued, ["started"] = e.Started, ["percent"] = e.Started is null ? 0 : Math.Round(e.Percent, 3), ["part"] = e.Part, ["parts"] = e.Parts, ["step"] = Math.Round(e.Step, 3) }));
+        result["comfy"] = ComfyPhase.ToJson();
         result["recent"] = compact ? new JArray() : RecentJobs(session);
         return result;
     }
