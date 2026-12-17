@@ -48,6 +48,12 @@ async function preview() {
   showPrompt.value = true
 }
 
+// After Gemma fills the fields, build the prompt from them so the 提示詞 box is filled too.
+async function look() {
+  if (await describe())
+    await preview()
+}
+
 const pictureLabel = (i: number) => s.mode === 'motion' ? (i === 0 ? '人物照片' : '場景（選填）') : s.mode === 'voice' ? '人物照片' : `圖 ${i + 1}`
 </script>
 
@@ -136,8 +142,8 @@ const pictureLabel = (i: number) => s.mode === 'motion' ? (i === 0 ? '人物照�
         <label v-if="s.mode === 'extend'" class="flex items-center gap-2 text-sm"><input v-model="s.join" type="checkbox" data-testid="ref-join"> 另外輸出「原片＋延長」接好的完整版</label>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <Button variant="outline" size="sm" :disabled="s.describing" data-testid="ref-describe" @click="describe">
-          <Loader2 v-if="s.describing" class="animate-spin" /><Eye v-else /> 讓 Gemma 看影片幫我填
+        <Button variant="outline" size="sm" :disabled="s.describing || s.building" data-testid="ref-describe" @click="look">
+          <Loader2 v-if="s.describing || s.building" class="animate-spin" /><Eye v-else /> 讓 Gemma 看影片幫我填
         </Button>
         <span class="text-xs text-muted-foreground">中文就可以，送出前會自動翻成英文提示詞。</span>
       </div>

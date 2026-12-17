@@ -213,17 +213,22 @@ export async function buildPrompt(): Promise<void> {
   }
 }
 
-/** Gemma looks at the video (or the first picture) and fills in who/where/what. */
-export async function describe(): Promise<void> {
-  const media = refState.video ?? usedPictures()[0]?.image
+/**
+ * Gemma looks at the video (or the first picture) and fills in who/where/what; when the mode has a
+ * "character" field (the person in the photo), it also looks at the photo to describe them.
+ * Returns true when something was described, so the page can rebuild the prompt from the new fields.
+ */
+export async function describe(): Promise<boolean> {
+  const s = refState
+  const photo = usedPictures()[0]?.image ?? null
+  const media = (['swap', 'motion', 'extend'].includes(s.mode) ? s.video : null) ?? photo
   if (!media) {
     toast.error('先放一段影片或一張圖。')
-    return
+    return false
   }
-  refState.describing = true
+  s.describing = true
   try {
     const d = (await api.refDescribe(media)).description
-    const s = refState
     if (s.mode === 'swap') {
       const people = d.people ?? []
       if (!s.who && people.length > 1)
@@ -235,13 +240,21 @@ export async function describe(): Promise<void> {
       s.action = s.action || d.action_zh
     if (s.mode !== 'swap')
       s.scene = s.scene || d.scene_zh
-    toast.success(`Gemma 看完了：${d.people_zh || d.scene_zh}`.slice(0, 120))
+    // The new character is the person in the photo, not in the video.
+    let who = ''
+    if (['swap', 'motion', 'voice'].includes(s.mode) && !s.character.trim() && photo) {
+      who = media === photo ? d.people_zh : (await api.refDescribe(photo)).description.people_zh
+      s.character = who
+    }
+    toast.success(`Gemma 看完了：${who || d.people_zh || d.scene_zh}`.slice(0, 120))
+    return true
   }
   catch (e) {
     toast.error(`Gemma 描述失敗：${(e as Error).message}`)
+    return false
   }
   finally {
-    refState.describing = false
+    s.describing = false
   }
 }
 
