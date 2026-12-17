@@ -1,7 +1,7 @@
 # H3 Studio — Linux（Debian 13）環境交接文件（2026-12-09）
 
 > **定位**：記錄 Windows → Debian 13 重建後的**實際狀態、實測結論、已知問題與建議事項**。  
-> 與舊文件的關係：`MASTER-HANDOFF-DEBIAN-REBUILD.md`（Windows 時期的踩坑與模型清單）仍有效，但「建置步驟」以本文件為準；`LINUX-REWRITE-PLAN.md`（Rust 重寫計畫）暫緩，部分決策已被本文件取代（見 §7）。
+> 與舊文件的關係：[`archive/MASTER-HANDOFF-DEBIAN-REBUILD.md`](archive/MASTER-HANDOFF-DEBIAN-REBUILD.md)（Windows 時期的踩坑與模型清單）仍有效，但「建置步驟」以本文件為準；[`archive/LINUX-REWRITE-PLAN.md`](archive/LINUX-REWRITE-PLAN.md)（Rust 重寫計畫）暫緩，部分決策已被本文件取代（見 §7）。
 
 ---
 

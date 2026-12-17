@@ -1,5 +1,5 @@
 # H3 Studio 單頁介面（Vue 3 + TypeScript + Vite + shadcn-vue）。
-# 映像分兩段：Node 建置前端 → nginx 提供 dist/，並把 /API/、/View/ 轉給本機 SwarmUI（127.0.0.1:7801）、/llm/ 轉給 llama.cpp（127.0.0.1:8090），同源呼叫不用處理 CORS。
+# 映像分兩段：Node 建置前端 → nginx 提供 dist/，並把 /API/、/View/ 轉給本機 SwarmUI（127.0.0.1:7801）、/chat/ 轉給 llama.cpp（127.0.0.1:8090），同源呼叫不用處理 CORS。
 # llama.cpp 的 API key 從 ../llm/.env（LLM_API_KEY）讀入，只在 nginx 裡加到請求上，不進映像、也不給瀏覽器。
 # 改了 web/ 之後：docker compose up -d --build
 # 外部連線（唯一入口，tailnet only）：sudo tailscale serve --bg --https=443 http://127.0.0.1:7802

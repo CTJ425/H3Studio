@@ -1,6 +1,6 @@
 # H3 Studio — Linux（Debian 13）Rust 重寫計畫
 
-> **2026-12-09 更新**：本計畫暫緩。ComfyUI Docker 部署已完成；LLM 改為 Docker（llm-scaler-vllm 或 llama.cpp Vulkan image）、移除 AI Playground。修正對照見 [LINUX-HANDOFF-2026-12-09.md §7](LINUX-HANDOFF-2026-12-09.md)。
+> **2026-12-09 更新**：本計畫暫緩。ComfyUI Docker 部署已完成；LLM 改為 Docker（llm-scaler-vllm 或 llama.cpp Vulkan image）、移除 AI Playground。修正對照見 [LINUX-HANDOFF-2026-12-09.md §7](../LINUX-HANDOFF-2026-12-09.md)。
 
 > **日期**：2026-12-09  
 > **背景**：原 Windows 版原始碼（`C:\Users\Ivan\Documents\SideProject\h3image`）因資料遺失已不存在，只剩 `docs/`。本文件盤點「什麼還在、什麼要重做」，並給出在 Linux 上用 Rust 重寫的架構調整與施作步驟。  

@@ -1,4 +1,4 @@
-"""Apples-to-apples benchmark against Windows records (docs/reports/*).
+"""Apples-to-apples benchmark against Windows records (docs/archive/reports/*).
 
 Windows baselines:
   MiniMax-H3 640x352x241, 4 steps, Turbo+MysticV5: 214-254 s/job (p10 e2e normal-minimax)
