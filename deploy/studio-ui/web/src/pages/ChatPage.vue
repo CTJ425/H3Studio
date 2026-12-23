@@ -40,7 +40,7 @@ const custom = ref(localStorage.getItem(CUSTOM) ?? '')
 const current = ref<ModeId>('prompt')
 /** The chat UI reads its settings once, when it starts, so a mode change loads a fresh copy: it loads hidden behind
  *  the one on screen, and replaces it only once its message box is there, so the switch shows no blank page. */
-const frames = ref<{ id: number, src: string }[]>([{ id: 0, src: '/chat/' }])
+const frames = ref<{ id: number, src: string }[]>([{ id: 0, src: 'chat/' }])
 const active = ref(0)
 const switching = ref(false)
 const elements = new Map<number, HTMLIFrameElement>()
@@ -72,7 +72,7 @@ function detect() {
 
 onMounted(async () => {
   try {
-    const props = await (await fetch('/chat/props')).json()
+    const props = await (await fetch('chat/props')).json()
     promptWriter.value = `${(props.ui_settings ?? props.webui_settings)?.systemMessage ?? ''}`
   }
   catch {}
@@ -115,7 +115,7 @@ async function pick(id: ModeId) {
   localStorage.setItem(OVERRIDES, JSON.stringify([...set]))
   current.value = id
   // A new conversation, in a freshly loaded UI so it reads the setting again.
-  frames.value = [...frames.value.filter(f => f.id === active.value), { id: nextId++, src: '/chat/#/' }]
+  frames.value = [...frames.value.filter(f => f.id === active.value), { id: nextId++, src: 'chat/#/' }]
   switching.value = true
 }
 
@@ -262,7 +262,7 @@ function saveCustom() {
       </Button>
       <span class="hidden xl:inline">選模式會開一個新對話；舊對話保留原本的系統提示，從左邊清單可以回去。</span>
       <div class="flex-1" />
-      <a href="/chat/" target="_blank" class="flex items-center gap-1 hover:text-foreground">
+      <a href="chat/" target="_blank" class="flex items-center gap-1 hover:text-foreground">
         <ExternalLink class="size-3.5" /> 新分頁開啟
       </a>
     </div>

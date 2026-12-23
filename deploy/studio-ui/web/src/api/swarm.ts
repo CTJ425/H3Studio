@@ -4,7 +4,7 @@ import type { Engine, GenJob, JobSummary, KeyframeJob, Plan, RefDescription, Sav
 let sessionId: string | null = null
 
 export async function newSession(): Promise<void> {
-  const r = await fetch('/API/GetNewSession', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+  const r = await fetch('API/GetNewSession', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
   const d = await r.json()
   if (!d.session_id)
     throw new Error(d.error || '無法建立 SwarmUI 連線')
@@ -14,7 +14,7 @@ export async function newSession(): Promise<void> {
 export async function call<T = Record<string, unknown>>(name: string, body: object = {}, retry = true): Promise<T> {
   if (!sessionId)
     await newSession()
-  const r = await fetch(`/API/${name}`, {
+  const r = await fetch(`API/${name}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ session_id: sessionId, ...body }),

@@ -35,7 +35,7 @@ export function syncChatSetting(): void {
     }
   }
   catch {}
-  for (const frame of document.querySelectorAll<HTMLIFrameElement>('iframe[src^="/chat/"]')) {
+  for (const frame of document.querySelectorAll<HTMLIFrameElement>('iframe[src^="chat/"], iframe[src^="/chat/"]')) {
     try {
       applyThemeTo(frame.contentDocument)
     }

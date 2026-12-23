@@ -74,7 +74,7 @@ GPU 在載入模型時負載接近 0% 是正常的，指示器會直接說明，
 
 ```mermaid
 flowchart LR
-    B["瀏覽器<br/>（電腦或手機）"] -->|Tailscale HTTPS 443| N["h3-studio-ui<br/>nginx + Vue 介面<br/>127.0.0.1:7802"]
+    B["瀏覽器<br/>（電腦或手機）"] -->|Tailscale HTTPS 443<br/>/h3studio| N["h3-studio-ui<br/>nginx + Vue 介面<br/>127.0.0.1:7802"]
     N -->|/API/、/View/| S["SwarmUI<br/>+ H3Studio extension<br/>127.0.0.1:7801"]
     N -->|/chat/| L["llama.cpp<br/>Gemma4（純 CPU）<br/>127.0.0.1:8090"]
     S -->|工作流| C["ComfyUI<br/>intel/llm-scaler-omni<br/>Intel Arc B580<br/>127.0.0.1:8188"]
@@ -115,11 +115,11 @@ systemctl --user restart swarmui          # 啟動時會重新編譯 extension
 # 4. 網頁介面（改了 web/ 之後也是這一行）
 cd deploy/studio-ui && docker compose up -d --build
 
-# 5. 對外只開 Tailscale
-sudo tailscale serve --bg --https=443 http://127.0.0.1:7802
+# 5. 對外只開 Tailscale（以子路徑 /h3studio 分享，可與同機其他服務共用 443）
+sudo tailscale serve --bg --set-path=/h3studio http://127.0.0.1:7802
 ```
 
-所有服務只綁 `127.0.0.1`，唯一的對外入口是 Tailscale（只有自己的 tailnet 連得到）。
+所有服務只綁 `127.0.0.1`，唯一的對外入口是 Tailscale（`https://<主機>.<tailnet>.ts.net/h3studio`，只有自己的 tailnet 連得到）。前端採用相對路徑建置，可同時相容本機根路徑 `http://127.0.0.1:7802/` 與任意反向代理子路徑。
 
 ## 目錄
 
